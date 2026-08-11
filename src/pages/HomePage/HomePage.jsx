@@ -1,8 +1,19 @@
+import Hero from '../../sections/home/Hero/Hero'
+import About from '../../sections/home/About/About'
+import Skills from '../../sections/home/Skills/Skills'
+import FeaturedProjects from '../../sections/home/FeaturedProjects/FeaturedProjects'
+import Education from '../../sections/home/Education/Education'
+import Contact from '../../sections/home/Contact/Contact'
+
 function HomePage() {
   return (
     <main>
-      <h1>João Fernandes Carvalho</h1>
-      <p>Backend-focused developer with full-stack foundations.</p>
+      <Hero />
+      <About />
+      <Skills />
+      <FeaturedProjects />
+      <Education />
+      <Contact />
     </main>
   )
 }
