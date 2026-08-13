@@ -1,3 +1,5 @@
+import { projects } from './projects'
+
 export const homeNavigation = [
   {
     id: 'home',
@@ -26,14 +28,15 @@ export const projectNavigation = [
     label: 'All Projects',
     to: '/projects',
   },
-  {
-    label: 'GIAS',
-    to: '/projects/gias-inventory-management',
-  },
-  {
-    label: 'Photo Organizer',
-    to: '/projects/photo-organizer',
-  },
+
+  ...projects
+    .filter(
+      (project) => project.showInNavigation,
+    )
+    .map((project) => ({
+      label: project.shortTitle,
+      to: `/projects/${project.slug}`,
+    })),
 ]
 
 export const cvNavigation = [

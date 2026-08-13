@@ -1,0 +1,44 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.filter,
+.active {
+  min-height: 40px;
+
+  padding-inline: var(--space-md);
+
+  border:
+    1px solid var(--color-border);
+
+  border-radius: var(--radius-full);
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition-default),
+    color var(--transition-default),
+    border-color var(--transition-default);
+}
+
+.filter {
+  background: var(--color-surface);
+
+  color: var(--color-text-secondary);
+}
+
+.filter:hover {
+  border-color: var(--color-primary);
+
+  color: var(--color-text);
+}
+
+.active {
+  background: var(--color-primary);
+
+  border-color: var(--color-primary);
+
+  color: white;
+}

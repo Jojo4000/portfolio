@@ -1,0 +1,40 @@
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: var(--space-xl);
+
+  margin-bottom: var(--space-xl);
+}
+
+.viewAll {
+  color: var(--color-primary-light);
+
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.viewAll:hover {
+  color: var(--color-text);
+}
+
+.grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(min(320px, 100%), 1fr)
+    );
+
+  gap: var(--space-xl);
+}
+
+@media (max-width: 700px) {
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
