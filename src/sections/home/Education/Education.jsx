@@ -1,3 +1,10 @@
+import SectionHeader from '../../../components/common/SectionHeader/SectionHeader'
+import EducationCard from '../../../components/education/EducationCard/EducationCard'
+
+import { education } from '../../../data/education'
+
+import styles from './Education.module.css'
+
 function Education() {
   return (
     <section
@@ -5,14 +12,22 @@ function Education() {
       className="home-section"
     >
       <div className="container">
-        <h2 className="section-title">
-          Education
-        </h2>
+        <SectionHeader
+          eyebrow="Education"
+          title="Learning and academic background"
+          description="My academic path and the computer science foundations supporting my software development work."
+        />
 
-        <p className="section-description">
-          Computer Engineering student at
-          Universidade Aberta.
-        </p>
+        <div className={styles.timeline}>
+          {education.map(
+            (item) => (
+              <EducationCard
+                key={item.id}
+                item={item}
+              />
+            ),
+          )}
+        </div>
       </div>
     </section>
   )

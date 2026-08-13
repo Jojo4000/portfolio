@@ -1,0 +1,35 @@
+.header {
+  max-width: 760px;
+
+  margin-bottom: var(--space-xl);
+}
+
+.eyebrow {
+  margin-bottom: var(--space-sm);
+
+  color: var(--color-primary-light);
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.header h2 {
+  margin-bottom: var(--space-md);
+
+  font-size:
+    clamp(2rem, 5vw, 3.2rem);
+
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.description {
+  margin-bottom: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 1.05rem;
+}

@@ -1,0 +1,7 @@
+.timeline {
+  position: relative;
+
+  display: grid;
+
+  gap: var(--space-xl);
+}

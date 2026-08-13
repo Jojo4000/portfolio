@@ -1,3 +1,9 @@
+import SectionHeader from '../../../components/common/SectionHeader/SectionHeader'
+
+import { profile } from '../../../data/profile'
+
+import styles from './About.module.css'
+
 function About() {
   return (
     <section
@@ -5,16 +11,45 @@ function About() {
       className="home-section"
     >
       <div className="container">
-        <h2 className="section-title">
-          About Me
-        </h2>
+        <SectionHeader
+          eyebrow="About"
+          title="A little about me"
+          description="My background, current direction and approach to software development."
+        />
 
-        <p className="section-description">
-          I'm a Computer Engineering student
-          focused on backend development,
-          software architecture and building
-          complete applications.
-        </p>
+        <div className={styles.layout}>
+          <div className={styles.content}>
+            {profile.about.map(
+              (paragraph) => (
+                <p key={paragraph}>
+                  {paragraph}
+                </p>
+              ),
+            )}
+          </div>
+
+          <aside
+            className={styles.highlights}
+            aria-label="Profile highlights"
+          >
+            {profile.highlights.map(
+              (highlight) => (
+                <div
+                  key={highlight.label}
+                  className={styles.highlight}
+                >
+                  <span>
+                    {highlight.label}
+                  </span>
+
+                  <strong>
+                    {highlight.value}
+                  </strong>
+                </div>
+              ),
+            )}
+          </aside>
+        </div>
       </div>
     </section>
   )
