@@ -1,0 +1,161 @@
+.page {
+  min-height: 100vh;
+}
+
+.hero {
+  padding:
+    var(--space-2xl)
+    0
+    var(--space-3xl);
+
+  border-bottom:
+    1px solid var(--color-border);
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgb(139 123 216 / 12%),
+      transparent 45%
+    );
+}
+
+.back {
+  display: inline-block;
+
+  margin-bottom: var(--space-2xl);
+
+  color: var(--color-text-secondary);
+}
+
+.back:hover {
+  color: var(--color-text);
+}
+
+.meta {
+  display: flex;
+  gap: var(--space-sm);
+
+  margin-bottom: var(--space-md);
+
+  color: var(--color-primary-light);
+
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 900px;
+
+  margin-bottom: var(--space-lg);
+
+  font-size:
+    clamp(2.5rem, 7vw, 4.8rem);
+
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.summary {
+  max-width: 750px;
+
+  margin-bottom: var(--space-xl);
+
+  color: var(--color-text-secondary);
+
+  font-size: 1.15rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+
+  padding-inline: 1.4rem;
+
+  border-radius: var(--radius-md);
+
+  font-weight: 700;
+}
+
+.primaryButton {
+  background: var(--color-primary);
+
+  color: white;
+}
+
+.secondaryButton {
+  border:
+    1px solid var(--color-border);
+
+  background: var(--color-surface);
+}
+
+.content {
+  display: grid;
+
+  gap: var(--space-2xl);
+
+  max-width: 900px;
+
+  padding-block: var(--space-3xl);
+}
+
+.content section {
+  padding-bottom: var(--space-xl);
+
+  border-bottom:
+    1px solid var(--color-border);
+}
+
+.content h2 {
+  margin-bottom: var(--space-md);
+
+  font-size: 1.7rem;
+}
+
+.content p,
+.features {
+  color: var(--color-text-secondary);
+}
+
+.features {
+  display: grid;
+
+  gap: var(--space-sm);
+
+  padding-left: 1.25rem;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--space-sm);
+}
+
+.notFound {
+  display: flex;
+  align-items: center;
+
+  min-height:
+    calc(100vh - var(--navbar-height));
+
+  padding-block: var(--space-3xl);
+}
+
+.eyebrow {
+  color: var(--color-primary);
+
+  font-weight: 800;
+}
