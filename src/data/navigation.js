@@ -42,12 +42,12 @@ export const projectNavigation = [
 export const cvNavigation = [
   {
     label: 'English CV',
-    href: '/cv/Joao_Fernandes_CV_EN.pdf',
-    fileName: 'Joao_Fernandes_CV_EN.pdf',
+    href: '/cv/Joao_Fernandes_Carvalho_CV_EN.pdf',
+    fileName: 'Joao_Fernandes_Carvalho_CV_EN.pdf',
   },
   {
     label: 'CV em Português',
-    href: '/cv/Joao_Fernandes_CV_PT.pdf',
-    fileName: 'Joao_Fernandes_CV_PT.pdf',
+    href: '/cv/Joao_Fernandes_Carvalho_CV_PT.pdf',
+    fileName: 'Joao_Fernandes_Carvalho_CV_PT.pdf',
   },
 ]

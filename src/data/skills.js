@@ -1,5 +1,20 @@
 export const skillGroups = [
   {
+    id: 'data',
+    title: 'Data & Analytics',
+
+    description:
+      'Technologies I use for working with structured data, data processing and data-driven software solutions.',
+
+    technologies: [
+      'Python',
+      'SQL',
+      'SQLite',
+      'JSON',
+    ],
+  },
+
+  {
     id: 'backend',
     title: 'Backend Development',
 
@@ -7,24 +22,10 @@ export const skillGroups = [
       'Programming languages and technologies I use to build application logic and structured software.',
 
     technologies: [
+      'Python',
       'C#',
       '.NET',
-      'Python',
       'Java',
-    ],
-  },
-
-  {
-    id: 'data',
-    title: 'Data & Storage',
-
-    description:
-      'Technologies used for working with structured data and application persistence.',
-
-    technologies: [
-      'SQL',
-      'SQLite',
-      'JSON',
     ],
   },
 
@@ -48,7 +49,7 @@ export const skillGroups = [
     title: 'Tools & Workflow',
 
     description:
-      'Development tools currently used in my projects and workflow.',
+      'Development tools currently used in my projects and software development workflow.',
 
     technologies: [
       'Git',

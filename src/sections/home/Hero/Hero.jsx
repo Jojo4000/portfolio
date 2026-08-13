@@ -20,15 +20,16 @@ function Hero() {
         </h1>
 
         <h2>
-          Backend-focused developer
+          Data & Python-focused developer
           <br />
-          with full-stack foundations.
+          with backend and full-stack foundations.
         </h2>
 
         <p className={styles.description}>
-          I build practical and well-structured
-          software solutions using C#, .NET,
-          Python, SQL, React and JavaScript.
+          I build practical, data-driven software
+          using Python, SQL, C#, .NET, React and
+          JavaScript, with a growing focus on
+          data analytics.
         </p>
 
         <div className={styles.actions}>

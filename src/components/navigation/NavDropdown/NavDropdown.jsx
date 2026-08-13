@@ -10,11 +10,23 @@ function NavDropdown({
   onClose,
   children,
 }) {
+  function handlePointerEnter(event) {
+    if (event.pointerType === 'mouse') {
+      onOpen()
+    }
+  }
+
+  function handlePointerLeave(event) {
+    if (event.pointerType === 'mouse') {
+      onClose()
+    }
+  }
+
   return (
     <div
       className={styles.dropdown}
-      onMouseEnter={onOpen}
-      onMouseLeave={onClose}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
     >
       <button
         className={`
