@@ -74,6 +74,18 @@
     visibility var(--transition-default);
 }
 
+.menu::before {
+  position: absolute;
+
+  right: 0;
+  bottom: 100%;
+  left: 0;
+
+  height: 0.75rem;
+
+  content: "";
+}
+
 .menuOpen {
   opacity: 1;
   visibility: visible;
@@ -143,5 +155,9 @@
 
   .menuOpen {
     display: flex;
+  }
+
+  .menu::before {
+    display: none;
   }
 }

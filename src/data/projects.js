@@ -14,7 +14,7 @@ export const projects = [
       'The project was developed with a structured architecture that separates presentation, application logic and data access responsibilities.',
     ],
 
-    status: 'Improving',
+    status: 'Completed',
 
     filterTags: ['C#'],
 
@@ -61,7 +61,7 @@ export const projects = [
       'The application focuses on safe file operations by generating a preview before executing changes and by avoiding accidental overwrites.',
     ],
 
-    status: 'Completed',
+    status: 'Improving',
 
     filterTags: ['Python'],
 
