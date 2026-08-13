@@ -1,3 +1,10 @@
+import SectionHeader from '../../../components/common/SectionHeader/SectionHeader'
+import SkillGroup from '../../../components/skills/SkillGroup/SkillGroup'
+
+import { skillGroups } from '../../../data/skills'
+
+import styles from './Skills.module.css'
+
 function Skills() {
   return (
     <section
@@ -5,14 +12,22 @@ function Skills() {
       className="home-section"
     >
       <div className="container">
-        <h2 className="section-title">
-          Skills
-        </h2>
+        <SectionHeader
+          eyebrow="Skills"
+          title="Technologies and tools"
+          description="The technologies I currently use across backend development, data, frontend foundations and software development workflows."
+        />
 
-        <p className="section-description">
-          C#, .NET, Python, SQL, React,
-          JavaScript, HTML, CSS, Git and GitHub.
-        </p>
+        <div className={styles.grid}>
+          {skillGroups.map(
+            (skillGroup) => (
+              <SkillGroup
+                key={skillGroup.id}
+                skillGroup={skillGroup}
+              />
+            ),
+          )}
+        </div>
       </div>
     </section>
   )
