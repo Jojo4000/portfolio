@@ -3,6 +3,8 @@ export const projects = [
     id: 'gias',
     slug: 'gias-inventory-management',
 
+    githubRepoName: 'gestor_inventario-analise_Stock_-T4-',
+
     title: 'GIAS — Inventory and Stock Management',
     shortTitle: 'GIAS',
 
@@ -49,6 +51,8 @@ export const projects = [
   {
     id: 'photo-organizer',
     slug: 'photo-organizer',
+
+    githubRepoName: 'Organizer',
 
     title: 'Photo Organizer CLI',
     shortTitle: 'Photo Organizer',

@@ -4,10 +4,17 @@ import {
 } from 'react-router'
 
 import TechnologyBadge from '../../components/common/TechnologyBadge/TechnologyBadge'
+import GitHubRepoMeta from '../../components/projects/GitHubRepoMeta/GitHubRepoMeta'
 
 import {
   getProjectBySlug,
 } from '../../data/projects'
+
+import {
+  GITHUB_USERNAME,
+} from '../../config/github'
+
+import useGitHubRepositories from '../../hooks/useGitHubRepositories'
 
 import styles from './ProjectDetailPage.module.css'
 
@@ -17,6 +24,13 @@ function ProjectDetailPage() {
   const project =
     getProjectBySlug(projectSlug)
 
+  const {
+    repositoriesByName,
+    isLoading: isGitHubLoading,
+  } = useGitHubRepositories(
+    GITHUB_USERNAME,
+  )
+
   if (!project) {
     return (
       <main className={styles.notFound}>
@@ -25,7 +39,9 @@ function ProjectDetailPage() {
             404
           </p>
 
-          <h1>Project not found</h1>
+          <h1>
+            Project not found
+          </h1>
 
           <p>
             The requested project does not
@@ -40,6 +56,19 @@ function ProjectDetailPage() {
     )
   }
 
+  const githubRepository =
+    project.githubRepoName
+      ? repositoriesByName[
+          project
+            .githubRepoName
+            .toLowerCase()
+        ]
+      : null
+
+  const repositoryUrl =
+    githubRepository?.url ??
+    project.repositoryUrl
+
   return (
     <main className={styles.page}>
       <section className={styles.hero}>
@@ -52,19 +81,28 @@ function ProjectDetailPage() {
           </Link>
 
           <div className={styles.meta}>
-            <span>{project.status}</span>
+            <span>
+              {project.status}
+            </span>
           </div>
 
-          <h1>{project.title}</h1>
+          <h1>
+            {project.title}
+          </h1>
 
           <p className={styles.summary}>
             {project.summary}
           </p>
 
+          <GitHubRepoMeta
+            repository={githubRepository}
+            isLoading={isGitHubLoading}
+          />
+
           <div className={styles.actions}>
             <a
               className={styles.primaryButton}
-              href={project.repositoryUrl}
+              href={repositoryUrl}
               target="_blank"
               rel="noreferrer"
             >
@@ -73,7 +111,9 @@ function ProjectDetailPage() {
 
             {project.liveUrl && (
               <a
-                className={styles.secondaryButton}
+                className={
+                  styles.secondaryButton
+                }
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -89,7 +129,9 @@ function ProjectDetailPage() {
         className={`container ${styles.content}`}
       >
         <section>
-          <h2>Overview</h2>
+          <h2>
+            Overview
+          </h2>
 
           {project.description.map(
             (paragraph) => (
@@ -101,7 +143,9 @@ function ProjectDetailPage() {
         </section>
 
         <section>
-          <h2>Main Features</h2>
+          <h2>
+            Main Features
+          </h2>
 
           <ul className={styles.features}>
             {project.features.map(
@@ -115,7 +159,9 @@ function ProjectDetailPage() {
         </section>
 
         <section>
-          <h2>Technologies</h2>
+          <h2>
+            Technologies
+          </h2>
 
           <div className={styles.technologies}>
             {project.technologies.map(
@@ -131,7 +177,9 @@ function ProjectDetailPage() {
 
         {project.architecture && (
           <section>
-            <h2>Architecture</h2>
+            <h2>
+              Architecture
+            </h2>
 
             <p>
               {project.architecture}
