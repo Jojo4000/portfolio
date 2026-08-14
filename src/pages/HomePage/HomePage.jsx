@@ -6,8 +6,11 @@ import Skills from '../../sections/home/Skills/Skills'
 import FeaturedProjects from '../../sections/home/FeaturedProjects/FeaturedProjects'
 import Education from '../../sections/home/Education/Education'
 import Contact from '../../sections/home/Contact/Contact'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 
 function HomePage() {
+  useDocumentTitle(
+    'João Fernandes Carvalho | Data & Python Portfolio')
   return (
     <main>
       <Hero />

@@ -12,11 +12,16 @@ import {
   GITHUB_USERNAME,
 } from '../../config/github'
 
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import useGitHubRepositories from '../../hooks/useGitHubRepositories'
 
 import styles from './ProjectsPage.module.css'
 
 function ProjectsPage() {
+  useDocumentTitle(
+    'Projects | João Fernandes Carvalho',
+  )
+
   const [
     activeFilter,
     setActiveFilter,

@@ -14,6 +14,7 @@ import {
   GITHUB_USERNAME,
 } from '../../config/github'
 
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import useGitHubRepositories from '../../hooks/useGitHubRepositories'
 
 import styles from './ProjectDetailPage.module.css'
@@ -23,6 +24,12 @@ function ProjectDetailPage() {
 
   const project =
     getProjectBySlug(projectSlug)
+
+  useDocumentTitle(
+    project
+      ? `${project.title} | João Fernandes Carvalho`
+      : 'Project Not Found | João Fernandes Carvalho',
+  )
 
   const {
     repositoriesByName,
