@@ -1,16 +1,183 @@
-# React + Vite
+# João Fernandes Carvalho — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal software development portfolio built with React and Vite.
 
-Currently, two official plugins are available:
+The website presents my projects, technical skills, education and professional profile, with a current focus on **Data, Python and Data Analytics**, alongside backend development and full-stack foundations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Responsive single-page portfolio
+- Dark and light themes
+- Persistent theme preference
+- Responsive desktop and mobile navigation
+- Dynamic project pages with React Router
+- Project filtering
+- GitHub REST API integration
+- Live repository metadata
+- API loading and error handling
+- Browser-side API caching
+- Scroll progress indicator
+- Back-to-top navigation
+- Reveal animations
+- Reduced-motion accessibility support
+- Downloadable English and Portuguese CVs
+- Responsive design for desktop, tablet and mobile
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Featured Projects
 
-## Expanding the ESLint configuration
+### Photo Organizer CLI
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Python command-line application for safely organizing photographs using metadata and duplicate detection.
+
+Main areas:
+
+- Python
+- EXIF metadata
+- Duplicate detection
+- Safe file operations
+- Testing
+
+### GIAS — Inventory and Stock Management
+
+Inventory management application developed in C# for managing products, stock movements and inventory analysis.
+
+Main areas:
+
+- C#
+- .NET
+- MVC architecture
+- Inventory management
+- Data persistence
+
+## Tech Stack
+
+### Frontend
+
+- React
+- JavaScript
+- HTML
+- CSS
+- CSS Modules
+- React Router
+- Vite
+
+### Data & Backend
+
+- Python
+- SQL
+- SQLite
+- JSON
+- C#
+- .NET
+- Java
+
+### Tools
+
+- Git
+- GitHub
+- Visual Studio
+- Visual Studio Code
+
+## GitHub API Integration
+
+The portfolio consumes the GitHub REST API to enrich curated project information with live repository metadata such as:
+
+- Primary language
+- Stars
+- Forks
+- Last push date
+- Repository URL
+
+The application includes loading states, error handling, caching and fallback data so that portfolio content remains available even when live GitHub metadata cannot be loaded.
+
+## Project Architecture
+
+The application follows a modular component-based frontend architecture with lightweight layered separation.
+
+```text
+src/
+├── app/
+├── components/
+├── config/
+├── data/
+├── hooks/
+├── layouts/
+├── pages/
+├── sections/
+├── services/
+└── styles/
+
+Portfolio content is separated from external API data:
+
+```text
+projects.js
+    +
+GitHub REST API
+    ↓
+React UI
+```
+
+## Running Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Jojo4000/portfolio.git
+```
+
+Enter the project:
+
+```bash
+cd portfolio
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Production Build
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview it locally:
+
+```bash
+npm run preview
+```
+
+## Quality Checks
+
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+## Deployment
+
+The portfolio is prepared for deployment with Vercel and connected to the GitHub repository for automatic deployments.
+
+Live website:
+
+**URL WILL BE ADDED AFTER THE FIRST PRODUCTION DEPLOYMENT**
+
+## Author
+
+**João Fernandes Carvalho**
+
+Porto, Portugal
+
+- GitHub: `Jojo4000`
+- Focus: Data, Python, Data Analytics and Software Development

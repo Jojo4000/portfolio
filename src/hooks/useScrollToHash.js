@@ -23,8 +23,14 @@ function useScrollToHash() {
     }
 
     requestAnimationFrame(() => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)',).matches
+
       section.scrollIntoView({
-        behavior: 'smooth',
+        behavior:
+        prefersReducedMotion
+        ? 'auto'
+        : 'smooth',
+
         block: 'start',
       })
     })

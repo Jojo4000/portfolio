@@ -2,37 +2,37 @@
 <html lang="en">
   <head>
     <script>
-  (() => {
-    const systemTheme =
-      window.matchMedia(
-        '(prefers-color-scheme: light)'
-      ).matches
-        ? 'light'
-        : 'dark'
+      (() => {
+      const systemTheme =
+        window.matchMedia(
+          '(prefers-color-scheme: light)'
+        ).matches
+          ? 'light'
+          : 'dark'
 
-    let theme = systemTheme
+      let theme = systemTheme
 
-    try {
-      const storedTheme =
-        localStorage.getItem(
-          'portfolio-theme'
-        )
+      try {
+        const storedTheme =
+          localStorage.getItem(
+            'portfolio-theme'
+          )
 
-      if (
-        storedTheme === 'light' ||
-        storedTheme === 'dark'
-      ) {
-        theme = storedTheme
+        if (
+          storedTheme === 'light' ||
+          storedTheme === 'dark'
+        ) {
+          theme = storedTheme
+        }
+      } catch {
+        // Use system preference when
+        // browser storage is unavailable.
       }
-    } catch {
-      // Use system preference when
-      // browser storage is unavailable.
-    }
 
-    document.documentElement.dataset.theme =
-      theme
-  })()
-</script>
+      document.documentElement.dataset.theme =
+        theme
+      })()
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
