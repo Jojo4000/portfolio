@@ -61,13 +61,38 @@
   white-space: nowrap;
 }
 
+.githubNotice {
+  margin:
+    calc(var(--space-xl) * -0.4)
+    0
+    var(--space-xl);
+
+  padding:
+    var(--space-sm)
+    var(--space-md);
+
+  border:
+    1px solid var(--color-border);
+
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.85rem;
+}
+
 .grid {
   display: grid;
 
   grid-template-columns:
     repeat(
       auto-fit,
-      minmax(min(320px, 100%), 1fr)
+      minmax(
+        min(320px, 100%),
+        1fr
+      )
     );
 
   gap: var(--space-xl);
@@ -77,5 +102,10 @@
   .toolbar {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .githubNotice {
+    margin-top:
+      calc(var(--space-lg) * -0.3);
   }
 }

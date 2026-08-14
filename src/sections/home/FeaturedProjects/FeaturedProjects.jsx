@@ -2,7 +2,15 @@ import { Link } from 'react-router'
 
 import ProjectCard from '../../../components/projects/ProjectCard/ProjectCard'
 
-import { projects } from '../../../data/projects'
+import {
+  projects,
+} from '../../../data/projects'
+
+import {
+  GITHUB_USERNAME,
+} from '../../../config/github'
+
+import useGitHubRepositories from '../../../hooks/useGitHubRepositories'
 
 import styles from './FeaturedProjects.module.css'
 
@@ -11,6 +19,13 @@ function FeaturedProjects() {
     projects.filter(
       (project) => project.featured,
     )
+
+  const {
+    repositoriesByName,
+    isLoading: isGitHubLoading,
+  } = useGitHubRepositories(
+    GITHUB_USERNAME,
+  )
 
   return (
     <section
@@ -26,8 +41,9 @@ function FeaturedProjects() {
 
             <p className="section-description">
               A selection of projects that
-              represent my current software
-              development work.
+              represent my current work in
+              Python, data and software
+              development.
             </p>
           </div>
 
@@ -41,12 +57,29 @@ function FeaturedProjects() {
 
         <div className={styles.grid}>
           {featuredProjects.map(
-            (project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-              />
-            ),
+            (project) => {
+              const githubRepository =
+                project.githubRepoName
+                  ? repositoriesByName[
+                      project
+                        .githubRepoName
+                        .toLowerCase()
+                    ]
+                  : null
+
+              return (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  githubRepository={
+                    githubRepository
+                  }
+                  isGitHubLoading={
+                    isGitHubLoading
+                  }
+                />
+              )
+            },
           )}
         </div>
       </div>

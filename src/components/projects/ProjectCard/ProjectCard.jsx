@@ -1,10 +1,19 @@
 import { Link } from 'react-router'
 
 import TechnologyBadge from '../../common/TechnologyBadge/TechnologyBadge'
+import GitHubRepoMeta from '../GitHubRepoMeta/GitHubRepoMeta'
 
 import styles from './ProjectCard.module.css'
 
-function ProjectCard({ project }) {
+function ProjectCard({
+  project,
+  githubRepository,
+  isGitHubLoading = false,
+}) {
+  const repositoryUrl =
+    githubRepository?.url ??
+    project.repositoryUrl
+
   return (
     <article className={styles.card}>
       <div className={styles.visual}>
@@ -25,9 +34,13 @@ function ProjectCard({ project }) {
       </div>
 
       <div className={styles.content}>
-        <h3>{project.title}</h3>
+        <h3>
+          {project.title}
+        </h3>
 
-        <p>{project.summary}</p>
+        <p>
+          {project.summary}
+        </p>
 
         <div
           className={styles.technologies}
@@ -43,6 +56,11 @@ function ProjectCard({ project }) {
           )}
         </div>
 
+        <GitHubRepoMeta
+          repository={githubRepository}
+          isLoading={isGitHubLoading}
+        />
+
         <div className={styles.actions}>
           <Link
             className={styles.detailsLink}
@@ -53,7 +71,7 @@ function ProjectCard({ project }) {
 
           <a
             className={styles.repositoryLink}
-            href={project.repositoryUrl}
+            href={repositoryUrl}
             target="_blank"
             rel="noreferrer"
           >

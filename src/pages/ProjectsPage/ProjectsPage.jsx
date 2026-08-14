@@ -8,6 +8,12 @@ import {
   projects,
 } from '../../data/projects'
 
+import {
+  GITHUB_USERNAME,
+} from '../../config/github'
+
+import useGitHubRepositories from '../../hooks/useGitHubRepositories'
+
 import styles from './ProjectsPage.module.css'
 
 function ProjectsPage() {
@@ -15,6 +21,14 @@ function ProjectsPage() {
     activeFilter,
     setActiveFilter,
   ] = useState('All')
+
+  const {
+    repositoriesByName,
+    isLoading: isGitHubLoading,
+    error: githubError,
+  } = useGitHubRepositories(
+    GITHUB_USERNAME,
+  )
 
   const visibleProjects =
     activeFilter === 'All'
@@ -34,13 +48,15 @@ function ProjectsPage() {
             Portfolio
           </p>
 
-          <h1>Projects</h1>
+          <h1>
+            Projects
+          </h1>
 
           <p className={styles.description}>
             A selection of software projects
-            focused on backend development,
-            problem solving and practical
-            applications.
+            focused on data, Python, backend
+            development, problem solving and
+            practical applications.
           </p>
         </div>
       </section>
@@ -51,7 +67,9 @@ function ProjectsPage() {
             <ProjectFilter
               filters={projectFilters}
               activeFilter={activeFilter}
-              onFilterChange={setActiveFilter}
+              onFilterChange={
+                setActiveFilter
+              }
             />
 
             <span className={styles.count}>
@@ -63,14 +81,40 @@ function ProjectsPage() {
             </span>
           </div>
 
+          {githubError && (
+            <p className={styles.githubNotice}>
+              Live GitHub metadata is
+              temporarily unavailable.
+              Portfolio data is still
+              available.
+            </p>
+          )}
+
           <div className={styles.grid}>
             {visibleProjects.map(
-              (project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                />
-              ),
+              (project) => {
+                const githubRepository =
+                  project.githubRepoName
+                    ? repositoriesByName[
+                        project
+                          .githubRepoName
+                          .toLowerCase()
+                      ]
+                    : null
+
+                return (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    githubRepository={
+                      githubRepository
+                    }
+                    isGitHubLoading={
+                      isGitHubLoading
+                    }
+                  />
+                )
+              },
             )}
           </div>
         </div>
