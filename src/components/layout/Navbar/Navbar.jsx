@@ -21,6 +21,8 @@ import useActiveSection from '../../../hooks/useActiveSection'
 
 import styles from './Navbar.module.css'
 
+import ThemeToggle from '../../common/ThemeToggle/ThemeToggle'
+
 function Navbar() {
   const location = useLocation()
   const activeSection = useActiveSection()
@@ -257,6 +259,9 @@ function Navbar() {
           >
             Contact
           </Link>
+          <div className={styles.themeControl}>
+            <ThemeToggle />
+          </div>
         </div>
       </nav>
     </header>

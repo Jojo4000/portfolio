@@ -5,7 +5,7 @@
 
   height: var(--navbar-height);
 
-  background: rgb(13 17 23 / 88%);
+  background: var(--navbar-background);
 
   border-bottom:
     1px solid rgb(48 54 61 / 70%);
@@ -195,4 +195,15 @@
     background:
       var(--color-surface-hover);
   }
+
+  .themeControl {
+  padding:
+    var(--space-sm)
+    var(--space-md);
+  }
+}
+
+.themeControl {
+  display: flex;
+  align-items: center;
 }

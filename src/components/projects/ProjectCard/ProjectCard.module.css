@@ -23,7 +23,7 @@
   transform: translateY(-5px);
 
   border-color:
-    rgb(139 123 216 / 65%);
+    rgb( var(--color-primary-rgb) / 65%);
 
   box-shadow: var(--shadow-soft);
 }
@@ -42,7 +42,7 @@
   background:
     radial-gradient(
       circle at top right,
-      rgb(139 123 216 / 22%),
+      rgb( var(--color-primary-rgb) / 22%),
       transparent 55%
     ),
     var(--color-background-secondary);
@@ -80,8 +80,7 @@
 
   border-radius: var(--radius-full);
 
-  background:
-    rgb(13 17 23 / 85%);
+  background: var(--color-overlay-surface);
 
   color: var(--color-text-secondary);
 

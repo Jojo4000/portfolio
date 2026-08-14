@@ -8,20 +8,34 @@
 
 html {
   scroll-behavior: smooth;
+
+  background:
+    var(--color-background);
 }
 
 body {
   margin: 0;
+
   min-width: 320px;
   min-height: 100vh;
 
-  background: var(--color-background);
-  color: var(--color-text);
+  background:
+    var(--color-background);
 
-  font-family: var(--font-family);
+  color:
+    var(--color-text);
+
+  font-family:
+    var(--font-family);
+
   line-height: 1.6;
 
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing:
+    antialiased;
+
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
 }
 
 body,
@@ -32,6 +46,7 @@ a {
 
 a {
   color: inherit;
+
   text-decoration: none;
 }
 
@@ -39,8 +54,15 @@ button {
   border: 0;
 }
 
+button,
+a {
+  -webkit-tap-highlight-color:
+    transparent;
+}
+
 img {
   display: block;
+
   max-width: 100%;
 }
 
@@ -51,37 +73,76 @@ p {
   margin-top: 0;
 }
 
+:focus-visible {
+  outline:
+    2px solid
+    var(--color-primary);
+
+  outline-offset: 4px;
+}
+
 .container {
-  width: min(
-    calc(100% - 2rem),
-    var(--container-width)
-  );
+  width:
+    min(
+      calc(100% - 2rem),
+      var(--container-width)
+    );
 
   margin-inline: auto;
 }
 
 .home-section {
   min-height: 70vh;
-  padding-block: var(--space-3xl);
+
+  padding-block:
+    var(--space-3xl);
 
   scroll-margin-top:
-    calc(var(--navbar-height) + 1rem);
+    calc(
+      var(--navbar-height) +
+      1rem
+    );
 }
 
 .section-title {
-  margin-bottom: var(--space-lg);
+  margin-bottom:
+    var(--space-lg);
 
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-size:
+    clamp(
+      1.8rem,
+      4vw,
+      2.5rem
+    );
 }
 
 .section-description {
   max-width: 700px;
 
-  color: var(--color-text-secondary);
+  color:
+    var(--color-text-secondary);
+
   font-size: 1.05rem;
 }
 
 ::selection {
-  background: var(--color-primary);
+  background:
+    var(--color-primary);
+
   color: white;
+}
+
+
+/* Respect the user's motion preference */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
 }

@@ -1,20 +1,4 @@
 :root {
-  /* Colors */
-  --color-background: #0d1117;
-  --color-background-secondary: #111720;
-
-  --color-surface: #161b22;
-  --color-surface-hover: #1c2430;
-
-  --color-text: #f0f6fc;
-  --color-text-secondary: #9da7b3;
-
-  --color-primary: #8b7bd8;
-  --color-primary-light: #a99ce5;
-  --color-primary-dark: #6f60c2;
-
-  --color-border: #30363d;
-
   /* Typography */
   --font-family:
     Inter,
@@ -43,9 +27,88 @@
   --radius-lg: 18px;
   --radius-full: 999px;
 
-  /* Effects */
-  --shadow-soft: 0 10px 30px rgb(0 0 0 / 15%);
-
+  /* Transitions */
   --transition-fast: 150ms ease;
   --transition-default: 200ms ease;
+}
+
+
+/* =========================
+   DARK THEME
+   ========================= */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-background: #0d1117;
+  --color-background-secondary: #111720;
+
+  --color-surface: #161b22;
+  --color-surface-hover: #1c2430;
+
+  --color-text: #f0f6fc;
+  --color-text-secondary: #9da7b3;
+
+  --color-primary: #8b7bd8;
+  --color-primary-light: #a99ce5;
+  --color-primary-dark: #6f60c2;
+  --color-primary-rgb: 139 123 216;
+
+  /*
+   * Secondary accent creates a subtle
+   * connection with the light theme.
+   */
+  --color-accent-secondary: #d58a45;
+
+  --color-border: #30363d;
+
+  --navbar-background:
+    rgb(13 17 23 / 88%);
+
+  --color-overlay-surface:
+    rgb(13 17 23 / 88%);
+
+  --shadow-soft:
+    0 10px 30px rgb(0 0 0 / 15%);
+}
+
+
+/* =========================
+   LIGHT THEME
+   ========================= */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-background: #f5f0e8;
+  --color-background-secondary: #eee7dc;
+
+  --color-surface: #fffdf9;
+  --color-surface-hover: #f7ecdd;
+
+  --color-text: #27231f;
+  --color-text-secondary: #70675f;
+
+  --color-primary: #d96c22;
+  --color-primary-light: #e98a47;
+  --color-primary-dark: #b94f12;
+  --color-primary-rgb: 217 108 34;
+
+  /*
+   * Purple remains a very subtle link
+   * to the dark identity.
+   */
+  --color-accent-secondary: #7b68c8;
+
+  --color-border: #d7cec2;
+
+  --navbar-background:
+    rgb(245 240 232 / 90%);
+
+  --color-overlay-surface:
+    rgb(255 253 249 / 92%);
+
+  --shadow-soft:
+    0 12px 30px rgb(72 56 40 / 12%);
 }

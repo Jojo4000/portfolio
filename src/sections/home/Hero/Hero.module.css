@@ -22,7 +22,7 @@
   background:
     radial-gradient(
       circle,
-      rgb(139 123 216 / 18%) 0%,
+      rgb( var(--color-primary-rgb) / 18%),
       transparent 70%
     );
 
