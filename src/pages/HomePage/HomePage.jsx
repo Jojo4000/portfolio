@@ -1,3 +1,5 @@
+import Reveal from '../../components/common/Reveal/Reveal'
+
 import Hero from '../../sections/home/Hero/Hero'
 import About from '../../sections/home/About/About'
 import Skills from '../../sections/home/Skills/Skills'
@@ -9,11 +11,26 @@ function HomePage() {
   return (
     <main>
       <Hero />
-      <About />
-      <Skills />
-      <FeaturedProjects />
-      <Education />
-      <Contact />
+
+      <Reveal>
+        <About />
+      </Reveal>
+
+      <Reveal delay={60}>
+        <Skills />
+      </Reveal>
+
+      <Reveal delay={80}>
+        <FeaturedProjects />
+      </Reveal>
+
+      <Reveal delay={80}>
+        <Education />
+      </Reveal>
+
+      <Reveal delay={80}>
+        <Contact />
+      </Reveal>
     </main>
   )
 }

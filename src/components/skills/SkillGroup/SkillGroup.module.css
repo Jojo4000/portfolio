@@ -22,7 +22,7 @@
   transform: translateY(-4px);
 
   border-color:
-    rgb(139 123 216 / 60%);
+    rgb( var(--color-primary-rgb) / 60%);
 }
 
 .card h3 {
