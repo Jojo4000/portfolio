@@ -3,43 +3,116 @@
   <head>
     <script>
       (() => {
-      const systemTheme =
-        window.matchMedia(
-          '(prefers-color-scheme: light)'
-        ).matches
-          ? 'light'
-          : 'dark'
+        const systemTheme =
+          window.matchMedia(
+            '(prefers-color-scheme: light)',
+          ).matches
+            ? 'light'
+            : 'dark'
 
-      let theme = systemTheme
+        let theme = systemTheme
 
-      try {
-        const storedTheme =
-          localStorage.getItem(
-            'portfolio-theme'
-          )
+        try {
+          const storedTheme =
+            localStorage.getItem(
+              'portfolio-theme',
+            )
 
-        if (
-          storedTheme === 'light' ||
-          storedTheme === 'dark'
-        ) {
-          theme = storedTheme
+          if (
+            storedTheme === 'light' ||
+            storedTheme === 'dark'
+          ) {
+            theme = storedTheme
+          }
+        } catch {
+          // Use system preference when
+          // browser storage is unavailable.
         }
-      } catch {
-        // Use system preference when
-        // browser storage is unavailable.
-      }
 
-      document.documentElement.dataset.theme =
-        theme
+        document.documentElement.dataset.theme =
+          theme
       })()
     </script>
+
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="theme-color"
+      content="#0d1117"
+    />
+
+    <meta
+      name="description"
+      content="Portfolio of João Fernandes Carvalho, a Computer Engineering student focused on Data, Python, Data Analytics and software development."
+    />
+
+    <meta
+      name="author"
+      content="João Fernandes Carvalho"
+    />
+
+    <meta
+      name="robots"
+      content="index, follow"
+    />
+
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <meta
+      property="og:title"
+      content="João Fernandes Carvalho | Data, Python & Software Development"
+    />
+
+    <meta
+      property="og:description"
+      content="Computer Engineering student focused on Data, Python, Data Analytics, backend development and practical software projects."
+    />
+
+    <meta
+      property="og:site_name"
+      content="João Fernandes Carvalho Portfolio"
+    />
+
+    <meta
+      name="twitter:card"
+      content="summary"
+    />
+
+    <meta
+      name="twitter:title"
+      content="João Fernandes Carvalho | Portfolio"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Data, Python, Data Analytics and software development portfolio."
+    />
+
+    <title>
+      João Fernandes Carvalho | Data & Python Portfolio
+    </title>
   </head>
+
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+
+    <script
+      type="module"
+      src="/src/main.jsx"
+    ></script>
   </body>
 </html>

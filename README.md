@@ -106,6 +106,7 @@ src/
 ├── sections/
 ├── services/
 └── styles/
+```
 
 Portfolio content is separated from external API data:
 
@@ -151,7 +152,7 @@ Create a production build:
 npm run build
 ```
 
-Preview it locally:
+Preview the production build locally:
 
 ```bash
 npm run preview
