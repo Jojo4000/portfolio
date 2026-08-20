@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://portfolio-tau-virid-09t9khf8hz.vercel.app/sitemap.xml

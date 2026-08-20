@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+>
+  <url>
+    <loc>https://portfolio-tau-virid-09t9khf8hz.vercel.app/</loc>
+  </url>
+
+  <url>
+    <loc>https://portfolio-tau-virid-09t9khf8hz.vercel.app/projects</loc>
+  </url>
+
+  <url>
+    <loc>https://portfolio-tau-virid-09t9khf8hz.vercel.app/projects/photo-organizer</loc>
+  </url>
+
+  <url>
+    <loc>https://portfolio-tau-virid-09t9khf8hz.vercel.app/projects/gias-inventory-management</loc>
+  </url>
+
+  <url>
+    <loc>https://portfolio-tau-virid-09t9khf8hz.vercel.app/projects/portfolio</loc>
+  </url>
+</urlset>

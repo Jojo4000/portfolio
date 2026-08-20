@@ -49,6 +49,22 @@ Main areas:
 - Inventory management
 - Data persistence
 
+### Personal Developer Portfolio
+
+Responsive React application created to present my projects, technical skills, education and professional profile.
+
+Main areas:
+
+- React
+- JavaScript
+- CSS Modules
+- React Router
+- Vite
+- GitHub REST API
+- Responsive design
+- Dark and light themes
+- Vercel deployment
+
 ## Tech Stack
 
 ### Frontend
@@ -168,11 +184,11 @@ npm run lint
 
 ## Deployment
 
-The portfolio is prepared for deployment with Vercel and connected to the GitHub repository for automatic deployments.
+The portfolio is deployed with Vercel and connected to the GitHub repository for automatic production deployments from the `main` branch.
 
 Live website:
 
-**URL WILL BE ADDED AFTER THE FIRST PRODUCTION DEPLOYMENT**
+https://portfolio-tau-virid-09t9khf8hz.vercel.app/
 
 ## Author
 
