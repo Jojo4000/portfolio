@@ -24,7 +24,7 @@ const initialPose = index => ({
   angle: [-0.17,0.12,0.18,-0.13,0.06,-0.08][index],
 })
 export function createPhotoOrganizer(parent) {
-  const tray = material(0x344354), folder = material(0xde9b50), tabs = material(0xf2bd77)
+  const tray = material(0x344354), tabs = material(0xf2bd77)
   box(parent, 1.56, 0.12, 1.46, -0.82, 0.10, 0.20, tray)
   box(parent, 1.56, 0.24, 0.09, -0.82, 0.24, 0.90, tray)
   box(parent, 0.09, 0.24, 1.46, -1.56, 0.24, 0.20, tray)
