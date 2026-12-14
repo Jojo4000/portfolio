@@ -35,7 +35,7 @@ try{
  await page.locator('canvas').waitFor({state:'visible',timeout:30000})
  assert.ok(await page.locator('canvas').evaluate(canvas=>!!canvas.getContext('webgl2')))
  await top();await page.getByLabel('Qualidade gráfica').selectOption('balanced')
- mark('Developer Lab 2.0 — vista ampla');await wait(2500)
+ mark('Developer Lab 2.1 — vista ampla');await wait(2500)
  await click('Apresentar bancada');mark('Apresentação cinematográfica');await wait(4800)
  await click('01 · Organizar');mark('Destaque 1 — navegação');await wait(1800)
  await click('Pré-visualizar');mark('Photo Organizer — plano');await wait(2400)

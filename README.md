@@ -1,71 +1,55 @@
-# Developer Lab 2.1 — Do dado à interface
+# João Fernandes Carvalho — Portfolio | Developer Lab 2.1
 
-**João Fernandes Carvalho · Computação Gráfica · Universidade Aberta · segunda avaliação, 2026/27**
+Personal software engineering portfolio built with React, Vite and Three.js. Classic portfolio with projects, CVs and GitHub metadata, plus an interactive real-time 3D laboratory for exploring three conceptual demonstrations.
 
-Portefólio de engenharia informática em tempo real: uma bancada contínua com três estações — Organizar (Photo Organizer), Controlar (GI&AS) e Apresentar (Portfolio). A navegação é parte da peça gráfica: a seleção de objetos ou de botões desloca e orienta uma câmara perspetiva em Three.js/WebGL. As três demonstrações são maquetes conceptuais com dados sintéticos; não executam Python/C# nem transferem ficheiros reais.
+**Website:** [Portefólio](https://portfolio-tau-virid-09t9khf8hz.vercel.app/) · [Developer Lab](https://portfolio-tau-virid-09t9khf8hz.vercel.app/experience)
 
-## Executar a entrega
+## Developer Lab — Do dado à interface
 
-**Requisitos:** Node.js 24.x com npm, ligação à Internet para a instalação inicial das dependências e browser atual com WebGL 2 e aceleração gráfica disponível. Não são necessárias chaves API, credenciais, Python, .NET nem o Git instalado. O acesso aos metadados GitHub é opcional.
+Computação Gráfica · Universidade Aberta · 2026/27. A bancada representa três fluxos: Organizar (Photo Organizer), Controlar (GI&AS) e Apresentar (Portfolio). A navegação é parte da peça gráfica: a seleção desloca e orienta uma câmara perspetiva em Three.js/WebGL. São maquetes conceptuais com dados sintéticos; não executam Python/C# nem transferem ficheiros reais.
 
-1. Extrair o ZIP para uma pasta e abrir um terminal nessa pasta (a que contém package.json).
-2. Executar este único comando, que instala as versões bloqueadas e inicia o servidor:
+- Arquitetura modular imersiva, iluminação por estação, materiais/texturas procedurais e placas metálicas com tipografia de alta resolução.
+- Raycasting, navegação por teclado, deep links, animação cinematográfica opcional, redução de movimento e alternativa HTML se WebGL falhar.
+- Três níveis de qualidade e diagnóstico gráfico; vista ampla/compacta e tema partilhado com a versão clássica.
+- O portefólio clássico preserva filtros, páginas de projeto, CVs, metadados GitHub, cache e fallback.
+
+## Executar localmente / Run locally
+
+Requisitos: Node.js 24.x, npm, browser atual com WebGL 2 e ligação à Internet para a instalação inicial. Não são necessárias chaves API, credenciais, Python, .NET ou Git para correr a cópia ZIP.
+
+Abrir o terminal na pasta que contém package.json e executar o único comando documentado:
 
 ```bash
 npm start
 ```
 
-3. Abrir **http://127.0.0.1:5173/experience**. A página inicial clássica está em http://127.0.0.1:5173/. Se a porta 5173 estiver ocupada, fechar o outro servidor ou executar npm ci e npm run dev -- --port 5174. Manter o terminal aberto; Ctrl+C termina o servidor.
-
-Depois da primeira instalação, npm run dev é suficiente. Se o browser não suportar WebGL, permanece disponível a alternativa HTML e o portefólio clássico. Internet não é necessária para as demonstrações após instalar as dependências; a API GitHub pode falhar sem impedir a consulta dos projetos.
+Abrir http://127.0.0.1:5173/experience (clássico: http://127.0.0.1:5173/). O comando instala as dependências bloqueadas e inicia Vite. Ctrl+C termina o servidor. Após instalação, npm run dev é suficiente. Se 5173 estiver ocupada, fechar o outro servidor ou usar npm ci e npm run dev -- --port 5174. Sem WebGL, continuam disponíveis as demos HTML e as páginas clássicas. Internet não é necessária para as demos após instalar as dependências; a API GitHub é opcional.
 
 ## Explorar
 
-- /experience: vista geral. Clicar/tocar numa estação 3D ou usar os botões (Tab/Enter). Apresentar bancada é opcional; Vista geral regressa ao enquadramento inicial.
-- /experience?station=photo-organizer: escolher Ano/Local, Pré-visualizar, Executar organização, Reiniciar. Seis cartões, cinco originais e um duplicado.
+- /experience: selecionar estações por clique/toque/teclado; Apresentar bancada é opcional; Vista geral regressa ao enquadramento inicial.
+- /experience?station=photo-organizer: escolher Ano/Local, Pré-visualizar, Executar organização, Reiniciar. Seis cartões, um duplicado.
 - /experience?station=gias: adicionar/retirar caixas, observar quantidade, alerta e histórico. Capacidade de seis.
-- /experience?station=portfolio: selecionar um nó 3D ou um botão; relações entre dados locais, metadados e UI.
-- Escolher qualidade automática/reduzida/equilibrada/elevada; Mostrar métricas ativa diagnóstico. Pausar animações e preferência de movimento reduzido limitam efeitos; a seleção explícita continua disponível.
-- Portefólio clássico preserva projetos, filtros, temas persistentes, metadados com cache/fallback e CVs. Não confundir a ligação de produção na main com a versão desta entrega.
+- /experience?station=portfolio: selecionar um nó 3D ou botão; relações conceptuais entre dados, metadados e UI.
+- Qualidade gráfica, Mostrar métricas, Vista compacta, Tema claro, Pausar animações. O diagnóstico é observado no browser, não garantia de FPS.
 
-## Estrutura e verificação
+## Arquitetura e qualidade
 
-- src/features/experience3d/: cena e ambiente, navegação, picking, estações, modelos de dados, GLSL/partículas e desempenho.
-- src/data/projects.js: catálogo original; a UI clássica e o laboratório partilham os identificadores.
-- npm run lint; npm run build; npm test (58 testes Node). npm run preview permite servir a compilação, após build.
-- CI em Node 24, Chromium headless com WebGL 2, testes de regressão e npm audit. Ver [validação](docs/FASE7_VALIDACAO.md) e [evidência](docs/ENTREGA/EVIDENCIA.md).
-- Sem backend próprio. React controla o estado; Three.js atualiza os objetos por tempo decorrido e chama renderer.render(scene,camera). As métricas são do browser real, não FPS garantidos.
+src/features/experience3d/ contém cena, ambiente, navegação, picking, estações, modelos de dados, GLSL/partículas e desempenho. src/data/projects.js partilha identificadores do catálogo original. React controla estado; Three.js atualiza objetos por tempo decorrido e chama renderer.render(scene,camera). Sem backend próprio.
 
-## Entrega e leitura
+```bash
+npm run lint
+npm run build
+npm test
+```
 
-- [Três destaques técnicos](docs/ENTREGA/DESTAQUES.md): navegação, shader/fluxos, otimização.
-- [Registo do processo](docs/DEVLOG.md) e [evidência de testes](docs/ENTREGA/EVIDENCIA.md).
-- [Autoria, IA, recursos e licenças](docs/ENTREGA/AUTORIA_E_LICENCAS.md). A contribuição individual e data dos projetos anteriores requerem confirmação do autor antes da submissão.
-- [Guião de vídeo](docs/ENTREGA/GUIAO_VIDEO.md), [preparação oral](docs/ENTREGA/DEFESA_ORAL.md) e [checklist](docs/ENTREGA/CHECKLIST.md).
-- O ZIP preparado pelo workflow inclui VIDEO_APRESENTACAO.mp4, avisos de licenças extraídos das dependências, manifestos e relatórios. A gravação é uma demonstração automatizada da aplicação real, sem voz, não um vídeo gerado por IA nem uma filmagem de interação humana. Rever antes de submeter.
+58 testes Node. GitHub Actions valida instalação bloqueada, lint, build, Chromium WebGL2, regressões, segurança e orçamento gráfico. A main é a branch de publicação no Vercel. Em pushes à main e à branch imersiva, a comparação gráfica e o empacotamento são executados após os checks aplicáveis; pull requests para main verificam código, browser e segurança. A publicação da release 2.1.0 depende de todos os jobs bem-sucedidos da main.
 
-Branch experimental: feature/immersive-lab-environment. A main e a entrega F8 continuam intactas. [README do portefólio anterior](docs/README_PORTFOLIO_ORIGINAL.md).
+## Entrega académica e documentação
 
-## Branch experimental — Fase 9.1
+- [Três destaques técnicos](docs/ENTREGA/DESTAQUES.md), [registo de desenvolvimento](docs/DEVLOG.md), [evidência](docs/ENTREGA/EVIDENCIA.md) e [evolução imersiva](docs/FASE9_AMBIENTE_IMERSIVO.md).
+- [Autoria, IA e licenças](docs/ENTREGA/AUTORIA_E_LICENCAS.md), [guião do vídeo](docs/ENTREGA/GUIAO_VIDEO.md), [defesa oral](docs/ENTREGA/DEFESA_ORAL.md), [checklist](docs/ENTREGA/CHECKLIST.md).
+- [ZIP 2.1 validado antes da integração](https://github.com/Jojo4000/portfolio/actions/runs/49400749574/artifacts/16814380358), commit a08719c5320b906565b3a2fa768563b2ea70cb5f, vídeo automatizado real de 83,17 s, 2 488 013 bytes. O workflow de publicação volta a empacotar o commit integrado. Os artifacts têm retenção limitada; conservar cópia local.
+- O ZIP inclui código, documentação, vídeo real automatizado sem narração, avisos de licenças, relatório de auditoria e identificação do commit. A autoria individual e as datas dos trabalhos anteriores precisam de confirmação pelo autor. Rever o vídeo e o conteúdo dos CVs antes de submeter. Nenhuma submissão académica é automática.
 
-Esta versão explora a arquitetura imersiva posterior e pavimento técnico. A entrega académica validada permanece na branch feature/interactive-3d-portfolio (commit 67f129704422b6847e985e23052956558bbf7c29). Nesta branch, npm test inclui cinco testes de arquitetura adicionais; CI compara as poses com a Fase 8. Ver [notas da Fase 9](docs/FASE9_AMBIENTE_IMERSIVO.md).
-
-### Fase 9.2 experimental
-
-Iluminação localizada por estação, luminárias traseiras, paletas claro/escuro e luzes de apoio ajustadas à qualidade. O fundo usa Lambert para controlar o custo; a bancada permanece PBR. Ver notas da Fase 9. Testes e comparação em CI.
-
-### Fase 9.3 experimental
-
-Materiais PBR centralizados, texturas procedurais pequenas controladas por qualidade, frisos e instancing da bancada. O modo reduzido não usa os novos mapas. Ver documentação da Fase 9 e comparação no GitHub Actions.
-
-### Fase 9.4 experimental
-
-Sinalética integrada em 3D (atlas procedural), racks passivos e diagramas de fundo, detalhes ajustáveis ao perfil gráfico. A narrativa INPUT / PROCESS / OUTPUT é conceptual. Sem mudanças nas demos ou luzes. Ver documentação da Fase 9 e comparação no GitHub Actions.
-
-### Fase 9.5 — acabamento final
-
-A vista ampla é predefinida; Vista compacta repõe a altura anterior. Tema claro usa a mesma preferência persistente do portefólio clássico. Câmara ajustada à arquitetura e sinalética; FOV 42°, navegação 1,2 s e apresentação 4,2 s mantidos. CI compara F8 e F9.5 em resolução igual, guarda capturas e métricas, e só após aprovação de verify/browser/security/compare gera o novo ZIP Efolio_B_Developer_Lab_2_0.zip com vídeo real. O pacote anterior continua disponível. Não substituir nem submeter automaticamente. Rever vídeo e completar declaração de autoria antes de entrega.
-
-### Fase 9.6 — placas premium
-
-Placas tridimensionais chanfradas e inclinadas com tipografia procedural de alta resolução, faixa cromática e fixações. A entrega 2.1 será gerada após validação; a 2.0 e a Fase 8 permanecem disponíveis.
+Histórico preservado: [Fase 8](https://github.com/Jojo4000/portfolio/tree/feature/interactive-3d-portfolio), [Developer Lab 2.0](https://github.com/Jojo4000/portfolio/tree/cf32f1195eb8fca3951d3dc921ea1b2d71bd97ba) e [README anterior](docs/README_PORTFOLIO_ORIGINAL.md). [Notas da release](docs/RELEASE_2_1.md).

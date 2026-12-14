@@ -80,3 +80,7 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 
 ## 14/12/2026 — Fase 9.6: placas premium
 - 9.5 validada, pacote 2.0 e vídeo 80,625 s preservados. Utilizador pediu melhoria da qualidade das placas. Implementadas faces procedurais de alta resolução e geometria chanfrada inclinada, parafusos instanciados, shader reposicionado. Referência visual gerada por IA usada apenas para inspiração. Quatro testes, comparação e pacote 2.1 condicionados à CI. ChatGPT assistiu na implementação.
+
+## 14/12/2026 — Fase 10: preparação da publicação estável
+- Utilizador aprovou o acabamento 2.1 e autorizou integrar na main. F9.6 confirmada run 49400749574: 58 testes, browser, segurança, comparação e entrega; 163 chamadas/4508 triângulos high, ZIP 2 488 013 bytes e vídeo 83,17 s. Mediana software high 9,23 e low 21,29; limites conhecidos.
+- Revisão das diferenças main→branch: sem divergências e sem alterações aos CVs/ativos ou dados dos projetos. Mantido runtime e versões de dependências. Versão 2.1.0 sincronizada no manifesto/lockfile, README e documentos revistos com evidência real; autoria pessoal continua por confirmar. CI reutiliza npm test, valida main e PRs para main, e release 2.1.0 condicionada aos checks da main com permissão de escrita isolada. Pacotes anteriores preservados. Sem submissão académica automática; ChatGPT assistiu na revisão e integração.

@@ -49,3 +49,6 @@ O autor escolheu a direção ambiente imersivo e autorizou as subfases 9.1–9.5
 
 ## Placas 2.1
 Referência visual gerada pelo ChatGPT/ImageGen a pedido de melhoria das placas; não integrada como imagem/textura no código. ChatGPT implementou geometria e tipografia procedurais com fontes do sistema e testes. Sem ativos externos novos.
+
+## Integração estável 2.1.0
+O utilizador aprovou o acabamento e autorizou a integração na main. ChatGPT assistiu na revisão de documentação, configuração CI e integração. As contribuições/datas dos projetos anteriores continuam a requerer preenchimento pelo autor; não foram inferidas nem assinadas.

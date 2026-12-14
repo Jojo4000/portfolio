@@ -4,6 +4,10 @@ on:
     branches:
       - feature/interactive-3d-portfolio
       - feature/immersive-lab-environment
+      - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,32 +28,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Navigation and raycasting tests
-        run: node --test tests/developer-lab-navigation.test.mjs
-
-      - name: Demonstration tests
-        run: node --test tests/developer-lab-demos.test.mjs
-
-      - name: Visual configuration tests
-        run: node --test tests/developer-lab-look.test.mjs
-
-      - name: Shader and effects logic tests
-        run: node --test tests/developer-lab-effects.test.mjs
-
-      - name: Performance logic tests
-        run: node --test tests/developer-lab-performance.test.mjs
-      - name: Architecture geometry and clearance tests
-        run: node --test tests/developer-lab-architecture.test.mjs
-      - name: Immersive lighting tests
-        run: node --test tests/developer-lab-lighting.test.mjs
-      - name: Procedural material and instancing tests
-        run: node --test tests/developer-lab-materials.test.mjs
-      - name: Environmental signage and background tests
-        run: node --test tests/developer-lab-background.test.mjs
-      - name: Final camera composition tests
-        run: node --test tests/developer-lab-polish.test.mjs
-      - name: Station panel geometry and texture tests
-        run: node --test tests/developer-lab-panels.test.mjs
+      - name: Run all unit tests (single source in package.json)
+        run: npm test
 
   browser:
     runs-on: ubuntu-24.04
@@ -103,7 +83,7 @@ jobs:
 
   delivery:
     needs: [verify, browser, security, compare]
-    if: github.ref == 'refs/heads/feature/immersive-lab-environment' && success()
+    if: (github.ref == 'refs/heads/feature/immersive-lab-environment' || github.ref == 'refs/heads/main') && success()
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
@@ -159,7 +139,7 @@ jobs:
           retention-days: 7
 
   compare:
-    if: github.ref == 'refs/heads/feature/immersive-lab-environment'
+    if: github.ref == 'refs/heads/feature/immersive-lab-environment' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -189,3 +169,24 @@ jobs:
           path: lab-comparison-results/
           if-no-files-found: warn
           retention-days: 7
+
+  release:
+    needs: [verify, browser, security, compare, delivery]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && success()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish stable release v2.1.0 once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(node -p "require('./package.json').version")" = "2.1.0" || { echo "Not the v2.1.0 release; skipping."; exit 0; }
+          if gh release view v2.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v2.1.0 already exists; existing release and tag left unchanged."
+            exit 0
+          fi
+          printf '\nValidated workflow: https://github.com/%s/actions/runs/%s\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> docs/RELEASE_2_1.md
+          gh release create v2.1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Developer Lab 2.1.0" --notes-file docs/RELEASE_2_1.md
