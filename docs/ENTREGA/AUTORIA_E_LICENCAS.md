@@ -6,18 +6,23 @@ A peça avaliada é a experiência Developer Lab em `/experience`, desenvolvida 
 ## Autoria e papel
 **Autor do portefólio submetido:** João Fernandes Carvalho. O portefólio clássico já existia antes desta avaliação. A experiência Developer Lab foi desenvolvida incrementalmente em dezembro de 2026 para Computação Gráfica, a partir do portefólio anterior.
 
-Ao longo do desenvolvimento, recorri ao ChatGPT para explorar diferentes hipóteses, avaliar soluções e apoiar substancialmente a implementação do código, a realização de testes e a identificação e resolução de erros. A ferramenta apoiou também a automatização e a documentação do projeto. A escolha do conceito, a definição dos objetivos e a aprovação das sucessivas versões ficaram a meu cargo.
+## Projetos anteriores apresentados no Developer Lab
 
-| Projeto anterior | Informação verificável | Papel e data a completar pelo autor antes da entrega |
-|---|---|---|
-| Photo Organizer CLI | Repositório Organizer; README identifica AF3–AF7 de Programação por Objetos. | Indicar ano/semestre, módulos e testes concretamente realizados, se individual ou equipa. |
-| GI&AS | Catálogo original descreve C#/.NET, MVC, movimentos de stock e inventário. | Indicar ano/semestre, composição da equipa se aplicável e responsabilidade individual concreta. |
-| Personal Developer Portfolio | Portefólio pessoal React/Vite, repositório de João, existente antes de 14/12/2026. | Indicar data de desenvolvimento anterior e assistência utilizada nessa versão. |
+| Projeto anterior | Descrição e tecnologias | Unidade curricular / período | Participação |
+|---|---|---|---|
+| [Photo Organizer CLI](https://github.com/Jojo4000/Organizer) | Organizador de fotografias em Python, com interface de linha de comandos. Percorre pastas, extrai metadados EXIF/GPS, identifica duplicados exatos e semelhantes, organiza por data ou localização, apresenta um plano prévio e executa operações após confirmação. Aplica encapsulamento, herança, composição, polimorfismo, Strategy e testes. | Programação por Objetos — Universidade Aberta, ano letivo 2025/2026 (AF3–AF7; desenvolvimento documentado entre novembro de 2025 e fevereiro de 2026). | Desenvolvimento e evolução do projeto académico nas atividades formativas: modelação, regras de organização, planeamento de operações e testes. Confirmar se o trabalho foi integralmente individual e delimitar os contributos próprios antes de submeter. |
+| [GI&AS — Gestor de Inventário e Análise de Stock](https://github.com/Jojo4000/gestor_inventario-analise_Stock_-T4-) | Aplicação em C#/.NET 8, com arquitetura MVC, destinada à gestão de produtos, movimentos de stock, quantidades disponíveis, alertas de stock mínimo e relatórios. Organizada em controllers, services, repositories, interfaces e vistas de consola. | Laboratório de Desenvolvimento de Software (LDS) — Universidade Aberta, 2025/2026, 2.º semestre; contexto pedagógico SimProgramming, equipa T4 (projeto documentado em junho de 2026). | Trabalho em equipa. Liderei a equipa T4 e participei na coordenação, planeamento, integração, revalidação da coerência e funcionamento da aplicação, documentação, relatório e apresentação. |
+| [Personal Developer Portfolio](https://github.com/Jojo4000/portfolio/tree/29e2f39105a1946c7b08bb5ed593d99f5748a735) | Portefólio pessoal desenvolvido em React e Vite para apresentar projetos, competências, formação e percurso profissional. Inclui navegação por React Router, catálogo de projetos, integração da API GitHub, temas claro/escuro, CVs e publicação no Vercel. | Projeto pessoal, extracurricular, desenvolvido em agosto de 2026, antes do e-fólio B de Computação Gráfica. Não está associado a uma unidade curricular específica nos registos consultados. | Definição e evolução do portefólio pessoal, organização dos conteúdos, revisão das páginas e publicação. Constitui a base preexistente sobre a qual foi integrada a nova experiência Developer Lab. |
 
-Não foram inferidos papéis individuais pelo facto de um repositório estar na conta do autor. Não assinar esta declaração como completa sem preencher os pontos acima. A maquete 3D não incorpora os programas Python/C# nem bibliotecas dessas aplicações; liga às páginas do catálogo e aos projetos reais.
+As descrições e os períodos acima baseiam-se nos registos anteriores de desenvolvimento e nos repositórios dos projetos. A associação de LDS a Laboratório de Desenvolvimento de Software é corroborada pela documentação pedagógica da Universidade Aberta sobre SimProgramming. A modalidade individual do Photo Organizer e os detalhes da assistência utilizada nos projetos anteriores devem ser confirmados pelo autor. As demonstrações tridimensionais representam os projetos de forma conceptual, com dados sintéticos; não incorporam nem executam os programas originais em Python ou C#.
 
 ## IA
-ChatGPT (OpenAI), 13–14/12/2026: apoio à auditoria, conceito, arquitetura, implementação incremental de Three.js/GLSL e React, comentários, testes, integração GitHub, correção de dependências, notas técnicas, guião e automatização da gravação. Decisões do utilizador e limitações estão no DEVLOG. Não se declara utilização de outras ferramentas de IA sem confirmação. O vídeo automatizado, quando gerado, grava a aplicação real com Playwright/Chromium, sem voz sintética.
+
+**ChatGPT (OpenAI), 13–14/12/2026 — apoio ao desenvolvimento do Developer Lab.**
+
+Ao longo do desenvolvimento, recorri ao ChatGPT para explorar diferentes hipóteses, avaliar soluções e apoiar substancialmente a implementação do código, a realização de testes e a identificação e resolução de erros. A ferramenta apoiou também a automatização e a documentação do projeto. A escolha do conceito, a definição dos objetivos e a aprovação das sucessivas versões ficaram a meu cargo.
+
+O registo do processo e das decisões encontra-se em [DEVLOG.md](../DEVLOG.md). O vídeo de apresentação resulta de uma gravação automatizada da aplicação real através de Playwright/Chromium, sem voz sintética.
 
 ## Dependências diretas (versões do lockfile)
 | Biblioteca | Versão bloqueada | Licença declarada no pacote | Uso |
