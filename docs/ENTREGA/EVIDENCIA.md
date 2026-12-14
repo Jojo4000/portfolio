@@ -50,3 +50,6 @@ Todos os jobs verify/browser/security/compare/delivery concluídos com sucesso. 
 | FPS mediano low | 20,95 | 21,29 |
 
 Três amostras curtas por perfil em Chromium software, não benchmark controlado de hardware. Orçamento 185 chamadas/6000 triângulos cumprido. Não se afirma ganho de FPS global: high caiu nesta comparação. O aumento de resolução das placas também aumenta os dados de textura apesar da redução da contagem. A fase de integração não altera código de runtime ou versões de dependências; ajusta versionamento, documentação e workflow. O commit publicado é validado novamente na main. Revisão humana e autoria anterior continuam por confirmar.
+
+## Release oficial 2.1.0
+Run [49409970561](https://github.com/Jojo4000/portfolio/actions/runs/49409970561): verify, browser, security, compare, delivery e release aprovados. Merge ec7f973d5790bc94b623577746ddeebed693bc1a. [ZIP integrado](https://github.com/Jojo4000/portfolio/actions/runs/49409970561/artifacts/16816178465), 2 563 603 bytes, vídeo 74,875 s, instalação limpa e teste ZIP aprovados. A revisão de âmbito e dos três destaques é exclusivamente documental; não modifica o runtime nem a tag v2.1.0. A nova gravação, se criada, terá os próprios tempos em video-timeline.json.

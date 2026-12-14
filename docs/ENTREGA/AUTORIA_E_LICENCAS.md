@@ -1,5 +1,8 @@
 # Declaração de autoria, ferramentas e recursos — a rever pelo autor
 
+## Âmbito: trabalho anterior versus trabalho desta avaliação
+A peça avaliada é a experiência Developer Lab em `/experience`, desenvolvida incrementalmente para esta avaliação sobre o portefólio clássico já existente. A homepage, o catálogo, os CVs e os projetos anteriores são conteúdo de suporte e não são apresentados como trabalho gráfico novo. A cena, a navegação por câmara e raycasting, os estados visuais interativos, os efeitos GLSL, os materiais e a otimização constituem a componente gráfica nova, com assistência substancial de IA. O código de referência anterior à experiência está em https://github.com/Jojo4000/portfolio/tree/29e2f39105a1946c7b08bb5ed593d99f5748a735. Os papéis individuais e as datas dos trabalhos anteriores devem ser confirmados pelo autor.
+
 ## Autoria e papel
 **Autor do portefólio submetido:** João Fernandes Carvalho. O portefólio clássico já existia antes desta avaliação. A experiência Developer Lab foi desenvolvida incrementalmente em dezembro de 2026 para Computação Gráfica, a partir do portefólio anterior.
 
