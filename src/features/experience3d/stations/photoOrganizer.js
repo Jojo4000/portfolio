@@ -1,37 +1,92 @@
 import * as THREE from 'three'
-import { box, group, material } from '../scene/primitives.js'
+import { box, group, material, dynamicLabel } from '../scene/primitives.js'
+import { PHOTOS, makePhotoPlan, initialPhoto } from '../demos/photoModel.js'
 
-function photograph(parent, x, y, z, angle, sky, mountain) {
-  const card = group(parent, x, y, z)
-  // Rotação no eixo Z, em radianos; cria a impressão de cartões desalinhados.
-  card.rotation.z = angle
+const DURATION = 0.9 // segundos por fotografia
+const LIFT = 0.48 // arco vertical em unidades do mundo
+function photograph(parent, photo) {
+  const card = group(parent)
   const border = material(0xf0e9dd)
   const canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = 192
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Canvas 2D indisponível para as fotografias.')
-  ctx.fillStyle = sky; ctx.fillRect(0, 0, 256, 192)
+  ctx.fillStyle = photo.sky; ctx.fillRect(0, 0, 256, 192)
   ctx.fillStyle = '#f9d79b'; ctx.beginPath(); ctx.arc(196, 44, 18, 0, Math.PI * 2); ctx.fill()
-  ctx.fillStyle = mountain; ctx.beginPath(); ctx.moveTo(0, 192); ctx.lineTo(67, 63); ctx.lineTo(126, 152); ctx.lineTo(190, 90); ctx.lineTo(256, 192); ctx.fill()
+  ctx.fillStyle = photo.mountain; ctx.beginPath(); ctx.moveTo(0, 192); ctx.lineTo(67, 63); ctx.lineTo(126, 152); ctx.lineTo(190, 90); ctx.lineTo(256, 192); ctx.fill()
   const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace
-  box(card, 0.87, 0.68, 0.045, 0, 0, 0, border)
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.54), new THREE.MeshBasicMaterial({ map: texture }))
-  face.position.set(0, 0.026, 0.025); card.add(face)
+  box(card, 0.57, 0.46, 0.045, 0, 0, 0, border)
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.49, 0.35), new THREE.MeshBasicMaterial({ map: texture }))
+  face.position.set(0, 0.018, 0.025); card.add(face)
+  return { card, border }
 }
+const initialPose = index => ({
+  position: new THREE.Vector3(-1.30 + (index % 2)*0.55, 0.48 + Math.floor(index/2)*0.17, 0.72 - Math.floor(index/2)*0.37),
+  angle: [-0.17,0.12,0.18,-0.13,0.06,-0.08][index],
+})
 export function createPhotoOrganizer(parent) {
   const tray = material(0x344354), folder = material(0xde9b50), tabs = material(0xf2bd77)
   box(parent, 1.56, 0.12, 1.46, -0.82, 0.10, 0.20, tray)
   box(parent, 1.56, 0.24, 0.09, -0.82, 0.24, 0.90, tray)
   box(parent, 0.09, 0.24, 1.46, -1.56, 0.24, 0.20, tray)
   box(parent, 0.09, 0.24, 1.46, -0.08, 0.24, 0.20, tray)
-  photograph(parent, -1.08, 0.53, 0.10, -0.22, '#9bbecf', '#456e76')
-  photograph(parent, -0.73, 0.58, 0.20, 0.14, '#eab48c', '#805a72')
-  photograph(parent, -0.48, 0.50, 0.52, -0.13, '#adc2ae', '#4b7061')
-  // Pastas verticais: abas são volumes reais, não texto sobreposto à página.
-  for (let i = 0; i < 3; i++) {
-    const z = -0.40 + i * 0.48
-    box(parent, 1.15, 0.76, 0.10, 0.86, 0.45, z, folder)
-    box(parent, 0.42, 0.16, 0.10, 0.55, 0.91, z, tabs)
-    box(parent, 0.76, 0.055, 0.06, 0.86, 0.47, z + 0.07, tabs)
+  const cards = PHOTOS.map((photo,i) => {
+    const item = photograph(parent,photo), pose = initialPose(i)
+    item.card.position.copy(pose.position); item.card.rotation.z = pose.angle
+    return { ...item, id: photo.id, home: pose, target: pose, motion: null }
+  })
+  const folders = []
+  // As três pastas ficam lado a lado: destinos visíveis, sem ocultar as fotografias.
+  for (let i=0;i<3;i++) {
+    const x = 0.26+i*0.57
+    const base = material(i===2 ? 0x9b5054 : 0xde9b50)
+    const panel = box(parent, 0.54, 0.61, 0.10, x, 0.38, -0.30, base)
+    box(parent, 0.23, 0.12, 0.10, x-0.10, 0.73, -0.30, i===2 ? base : tabs)
+    box(parent, 0.54, 0.10, 1.18, x, 0.12, 0.20, tray)
+    const title = dynamicLabel(parent, '', x, 0.21, 0.80, 0.53, 0.14)
+    folders.push({ x, panel, title })
   }
-  box(parent, 1.35, 0.10, 1.52, 0.86, 0.08, 0.08, tray)
+  let state
+  function setState(next) {
+    if (state === next) return
+    state = next
+    const plan = makePhotoPlan(next.rule)
+    const slots = new Map()
+    folders.forEach((folder,i)=>{
+      const entry=plan.groups[i]
+      folder.title.setText(next.stage==='idle' ? entry.name : entry.name+' '+entry.count)
+      folder.panel.material.emissive.setHex(next.stage==='preview' ? (i===2?0x401015:0x49310a) : 0)
+    })
+    cards.forEach((item,i)=>{
+      const row = plan.rows.find(row=>row.id===item.id)
+      item.border.color.setHex(next.stage!=='idle' && row.duplicate ? 0xf06b75 : 0xf0e9dd)
+      let destination=item.home
+      if(next.stage==='organized'){
+        const folderIndex=plan.groups.findIndex(entry=>entry.name===row.destination)
+        const slot=slots.get(folderIndex)??0
+        slots.set(folderIndex,slot+1)
+        destination={position:new THREE.Vector3(folders[folderIndex].x,0.52+slot*0.24,0.35-slot*0.11),angle:0}
+      }
+      item.target=destination
+      // Partir da pose real permite interromper uma organização com reset sem saltos.
+      if(item.card.position.distanceTo(destination.position)<1e-8 && Math.abs(item.card.rotation.z-destination.angle)<1e-8){item.motion=null;return}
+      item.motion={ from:item.card.position.clone(), angle:item.card.rotation.z, elapsed: -i*0.09 }
+    })
+  }
+  function update(dt,{paused=false,reduced=false}={}){
+    for(const item of cards){
+      if(!item.motion)continue
+      const m=item.motion
+      if(reduced){item.card.position.copy(item.target.position);item.card.rotation.z=item.target.angle;item.motion=null;continue}
+      if(paused)continue
+      m.elapsed+=dt
+      const t=Math.max(0,Math.min(1,m.elapsed/DURATION))
+      const u=t*t*(3-2*t)
+      item.card.position.lerpVectors(m.from,item.target.position,u)
+      item.card.position.y+=LIFT*Math.sin(Math.PI*u)
+      item.card.rotation.z=THREE.MathUtils.lerp(m.angle,item.target.angle,u)
+      if(t>=1)item.motion=null
+    }
+  }
+  setState(initialPhoto())
+  return { setState, update }
 }

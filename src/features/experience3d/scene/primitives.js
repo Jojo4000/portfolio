@@ -32,3 +32,21 @@ export function label(parent, text, x, y, z, width = 2.8, height = 0.3, color = 
   parent.add(mesh)
   return mesh
 }
+
+// A textura é criada uma única vez. Atualizar o texto não cria materiais nem texturas novas.
+export function dynamicLabel(parent, text, x, y, z, width, height, color = '#f0eff7') {
+  const mesh = label(parent, text, x, y, z, width, height, color)
+  const texture = mesh.material.map
+  const canvas = texture.image
+  const ctx = canvas.getContext('2d')
+  let previousText = text, previousColor = color
+  function setText(next, nextColor = color) {
+    if (next === previousText && nextColor === previousColor) return
+    previousText = next; previousColor = nextColor
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.fillStyle = nextColor
+    ctx.fillText(next, canvas.width / 2, canvas.height / 2, canvas.width - 28)
+    texture.needsUpdate = true
+  }
+  return { mesh, setText }
+}

@@ -21,3 +21,11 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - Câmara com smoothstep de 1,2 s, posição e alvo interpolados, recuo frontal e redirecionamento a partir da pose atual. Pausa da sinalização e movimento reduzido. Sem novas dependências.
 - Oito testes Node de navegação/raycasting acrescentados à CI; resultados a verificar no GitHub Actions. Teste visual WebGL e interação real ainda não confirmados.
 - Geometrias e materiais das três estações preservados. Demonstrações adiadas para a Fase 3. ChatGPT assistiu na implementação, documentação e testes.
+
+## 14/12/2026 — Fase 3: demonstrações
+- CI da Fase 2 (run 49192649364) aprovada: npm ci, lint, build e oito testes.
+- Photo Organizer: seis fotografias, regra ano/local, preview, duplicado separado, execução animada e reset.
+- GI&AS: stock fictício 0–6, caixas visíveis, contador dinâmico, alerta e histórico de movimentos.
+- Portfolio: grafo de três módulos e duas relações conceptuais, seleção em 3D ou HTML e informação complementar.
+- Estado React separado das representações Three.js; recursos reutilizados, pausa e movimento reduzido respeitados. Sem dependências novas. Ajustámos as pastas da estação Photo e o indicador de stock para tornar as demonstrações legíveis.
+- Acrescentados oito testes Node, incluindo construção de geometrias com Canvas2D simulado. Resultados a confirmar na CI; inspeção real WebGL, vídeo e medições pendentes. ChatGPT assistiu na implementação, documentação e testes.

@@ -24,14 +24,14 @@ export function disposeScene(scene) {
   for (const geometry of geometries) geometry.dispose()
   scene.clear()
 }
-export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onSelect = () => {}, onArrival = () => {}, onDeparture = () => {} } = {}) {
+export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onSelect = () => {}, onArrival = () => {}, onDeparture = () => {}, onModule = () => {} } = {}) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 90)
   let renderer, observer, raf = 0, disposed = false, failed = false
   let setEnvironmentTheme = () => {}
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const navigation = createCameraController(camera, { onArrival })
-  const indicators = [], roots = [], outlines = []
+  const indicators = [], roots = [], outlines = [], demos = new Map()
   let unbindPicking = () => {}, hovered = null, paused = false
   const onContextLost = event => { event.preventDefault(); fail(new Error('O contexto WebGL foi perdido. Recarrega a página ou regressa ao clássico.')) }
   function dispose() {
@@ -93,12 +93,15 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
       box(root, 3.47, 0.36, 0.13, 0, 0.24, 1.33, material(0x242b3d))
       label(root, station.label.toUpperCase(), 0, 0.24, 1.402, 3.35, 0.30)
       const objects = group(root, 0, 0.12, -0.05)
-      builders[i](objects)
+      demos.set(station.projectId,builders[i](objects))
       const light = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), bar.clone())
       light.position.set(1.59, 0.45, 1.30); root.add(light); indicators.push(light.material)
     })
     scene.updateMatrixWorld(true)
-    unbindPicking = createPicking(renderer.domElement, camera, roots, { onSelect, onHover: id => { hovered = id } })
+    unbindPicking = createPicking(renderer.domElement, camera, roots, { onSelect, onHover: id => { hovered = id }, onModule: (station,module) => {
+      if(navigation.selected!==station||navigation.moving)return false
+      onModule(module);return true
+    } })
     // O tempo de navegação não depende do FPS. A pausa afeta apenas a sinalização decorativa.
     let last = null, elapsed = 0
     function frame(now) {
@@ -117,6 +120,8 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
           outlines[i].outline.material.color.setHex(active ? 0xffffff : STATIONS[i].accent)
           outlines[i].bar.color.setHex(active ? 0xffffff : STATIONS[i].accent)
         })
+        // O estado vem de React; apenas posições/cores mudam por fotograma.
+        for(const demo of demos.values())demo.update?.(Math.min(dt,0.1),{paused,reduced:reduceMotion.matches})
         renderer.render(scene, camera)
         raf = requestAnimationFrame(frame)
       } catch (error) { fail(error) }
@@ -137,5 +142,9 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
       return navigation.select(id, { immediate: reduceMotion.matches })
     },
     setPaused(value) { paused = Boolean(value) },
+    setDemoState(id,state) {
+      if(disposed)return
+      try{demos.get(id)?.setState(state)}catch(error){fail(error)}
+    },
   }
 }

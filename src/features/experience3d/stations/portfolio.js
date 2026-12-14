@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { box, material, group } from '../scene/primitives.js'
+import { box, material, group, label } from '../scene/primitives.js'
+import { MODULES, EDGES, relatedModules, initialPortfolio } from '../demos/portfolioModel.js'
 export function createPortfolio(parent) {
   const frame = material(0x3e4659, 0.5, 0.2), screen = material(0x171b31), violet = new THREE.MeshBasicMaterial({ color: 0xbba5ff }), blue = new THREE.MeshBasicMaterial({color:0x79c6d5})
   box(parent, 1.89, 0.10, 0.78, -0.42, 0.08, 0.08, frame)
@@ -13,9 +14,30 @@ export function createPortfolio(parent) {
   const keyboard = group(parent, -0.42, 0.15, 0.79); keyboard.rotation.x = -0.08
   box(keyboard, 1.62, 0.10, 0.49, 0, 0, 0, frame)
   for (let row=0; row<3; row++) for(let col=0; col<10; col++) box(keyboard, 0.11, 0.025, 0.10, -0.65+col*0.145, 0.065, -0.15+row*0.145, screen)
-  const nodes = [[0.65,0.56,0.35],[1.38,0.88,0.35],[1.03,1.52,0.35]]
-  for (const p of nodes) box(parent,0.31,0.31,0.31,...p,violet)
-  const vertices = [nodes[0],nodes[1],nodes[1],nodes[2],nodes[2],nodes[0]].map(p=>new THREE.Vector3(...p))
-  const graph = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(vertices),new THREE.LineBasicMaterial({color:0x9ca5fc}))
-  parent.add(graph)
+  const positions = [[0.63,0.60,0.35],[1.38,0.88,0.35],[1.02,1.50,0.35]]
+  const nodes = MODULES.map((module,i)=>{
+    const node=group(parent,...positions[i])
+    node.userData.demoModule=module.id
+    const surface=new THREE.MeshBasicMaterial({color:0xbba5ff})
+    box(node,0.44,0.38,0.34,0,0,0,surface)
+    label(node,module.label,0,0,0.18,0.43,0.17,'#171b31')
+    return {id:module.id,node,surface}
+  })
+  const edges=EDGES.map(([a,b])=>{
+    const points=[a,b].map(id=>new THREE.Vector3(...positions[MODULES.findIndex(module=>module.id===id)]))
+    const edge=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:0x9ca5fc}))
+    parent.add(edge)
+    return {a,b,edge}
+  })
+  function setState(state){
+    const connected=relatedModules(state.module)
+    nodes.forEach(({id,node,surface})=>{
+      const active=state.module===id
+      node.scale.setScalar(active?1.14:1)
+      surface.color.setHex(active?0xf0ac66:!state.module||connected.includes(id)?0xbba5ff:0x62677b)
+    })
+    edges.forEach(({a,b,edge})=>edge.material.color.setHex(!state.module||[a,b].includes(state.module)?0xf0ac66:0x45495b))
+  }
+  setState(initialPortfolio())
+  return {setState}
 }

@@ -25,3 +25,6 @@ jobs:
 
       - name: Navigation and raycasting tests
         run: node --test tests/developer-lab-navigation.test.mjs
+
+      - name: Demonstration tests
+        run: node --test tests/developer-lab-demos.test.mjs

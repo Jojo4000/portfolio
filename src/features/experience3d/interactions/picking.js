@@ -10,7 +10,7 @@ export function pointerToNdc(clientX, clientY, rect) {
   return new THREE.Vector2(x * 2 - 1, 1 - y * 2)
 }
 
-export function createPicking(canvas, camera, roots, { onSelect, onHover }) {
+export function createPicking(canvas, camera, roots, { onSelect, onHover, onModule = () => false }) {
   const raycaster = new THREE.Raycaster()
   const rootIds = new Map(roots.map(root => [root, root.name]))
   let down = null, hovered = null
@@ -23,11 +23,15 @@ export function createPicking(canvas, camera, roots, { onSelect, onHover }) {
     // A raiz de cada estação identifica o projeto; as linhas de contorno são ignoradas.
     for (const hit of raycaster.intersectObjects(roots, true)) {
       if (!hit.object.isMesh || hit.object.userData.ignorePicking) continue
-      let node = hit.object
+      let node = hit.object, module = null, visible = true, station = null
       while (node) {
-        if (rootIds.has(node)) return rootIds.get(node)
-        node = node.parent
+        // Raycaster pode devolver meshes invisíveis; ignorar caixas de stock ocultas.
+        if (!node.visible) visible=false
+        if (node.userData.demoModule) module=node.userData.demoModule
+        if (rootIds.has(node)) station=rootIds.get(node)
+        node=node.parent
       }
+      if(visible && station)return {station,module}
     }
     return null
   }
@@ -37,7 +41,7 @@ export function createPicking(canvas, camera, roots, { onSelect, onHover }) {
     canvas.style.cursor = id ? 'pointer' : ''
     onHover(id)
   }
-  function move(event) { if (event.pointerType !== 'touch') hover(pick(event)) }
+  function move(event) { if (event.pointerType !== 'touch') hover(pick(event)?.station ?? null) }
   function start(event) {
     if (!event.isPrimary || event.button !== 0) return
     down = { id: event.pointerId, x: event.clientX, y: event.clientY }
@@ -48,8 +52,8 @@ export function createPicking(canvas, camera, roots, { onSelect, onHover }) {
     down = null
     // Um arrastamento/scroll não equivale a uma seleção.
     if (moved > 9) return
-    const id = pick(event)
-    if (id) onSelect(id)
+    const hit = pick(event)
+    if (hit && !(hit.module && onModule(hit.station,hit.module))) onSelect(hit.station)
   }
   function cancel() { down = null; hover(null) }
   const listeners = [['pointermove', move], ['pointerdown', start], ['pointerup', end], ['pointerleave', cancel], ['pointercancel', cancel]]
