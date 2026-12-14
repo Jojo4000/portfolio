@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { box, material } from '../scene/primitives.js'
+import { box, material, instancedBoxes } from '../scene/primitives.js'
 import { getLabLook, SHADOW } from '../data/labLook.js'
 
 export function createLabEnvironment(scene) {
@@ -33,7 +33,7 @@ export function createLabEnvironment(scene) {
     box(scene, 0.68, 0.018, 0.035, x, 0.011, 2.85, track)
   }
   // Marcas de escala no chão: orientação discreta, não uma ligação de dados.
-  for(let i=0;i<13;i++) box(scene,0.035,0.018,i%4===0?0.25:0.12,-6+i,0.011,3.35,track)
+  instancedBoxes(scene,Array.from({length:13},(_,i)=>[0.035,0.018,i%4===0?0.25:0.12,-6+i,0.011,3.35]),track)
   const hemi = new THREE.HemisphereLight(0xe4eaff, 0x77717f, 2.0)
   const key = new THREE.DirectionalLight(0xffe6c6, 3.1)
   key.position.set(-5, 9, 6)
@@ -62,5 +62,17 @@ export function createLabEnvironment(scene) {
     fill.intensity=look.fill
     grid.material.transparent = true
   }
-  return { setTheme }
+  function setShadowSize(size){
+    key.castShadow=size>0
+    if(size>0&&key.shadow.mapSize.x!==size){
+      key.shadow.map?.dispose()
+      key.shadow.map=null
+      key.shadow.mapSize.set(size,size)
+    }else if(!size&&key.shadow.map){
+      key.shadow.map.dispose()
+      key.shadow.map=null
+    }
+    key.shadow.needsUpdate=true
+  }
+  return { setTheme, setShadowSize }
 }

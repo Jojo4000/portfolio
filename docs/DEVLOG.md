@@ -40,3 +40,8 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - CI da Fase 4 aprovada (run 49245051602): npm ci, lint, build e 19 testes.
 - Shader GLSL próprio para a faixa de ativação, partículas pré-alocadas derivadas dos estados e apresentação cinematográfica opcional. Respeitam pausa e movimento reduzido; não simulam integrações reais.
 - Cinco testes novos, sem dependências adicionais. Validação GPU/GLSL e inspeção visual ainda pendentes; auditoria das dependências continua pendente. ChatGPT assistiu na implementação, comentários e testes.
+
+## 14/12/2026 — Fase 6: desempenho
+- CI da Fase 5 aprovada (run 49268298217): npm ci, lint, build e 24 testes.
+- Qualidade automática/manual, orçamento de píxeis, instancing, sombras invalidadas sob pedido, suspensão do RAF e diagnóstico medido. Sem alterações às dependências de runtime.
+- Sete testes novos e job de browser Chromium com screenshots/JSON; ferramenta Playwright isolada no runner. Resultados a confirmar na execução. Auditoria de vulnerabilidades ainda pendente. ChatGPT assistiu na implementação e testes.

@@ -50,3 +50,17 @@ export function dynamicLabel(parent, text, x, y, z, width, height, color = '#f0e
   }
   return { mesh, setText }
 }
+
+// Uma geometria unitária e um material para N caixas estáticas; as matrizes
+// de instância guardam escala (dimensões) e translação (posição) individuais.
+export function instancedBoxes(parent,entries,material){
+  const mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),material,entries.length)
+  const matrix=new THREE.Matrix4()
+  entries.forEach(([w,h,d,x,y,z],i)=>{
+    matrix.makeScale(w,h,d);matrix.setPosition(x,y,z);mesh.setMatrixAt(i,matrix)
+  })
+  mesh.instanceMatrix.needsUpdate=true
+  mesh.computeBoundingSphere()
+  parent.add(mesh)
+  return mesh
+}

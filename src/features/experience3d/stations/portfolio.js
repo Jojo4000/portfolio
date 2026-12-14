@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { box, material, group, label } from '../scene/primitives.js'
+import { box, material, group, label, instancedBoxes } from '../scene/primitives.js'
 import { MODULES, EDGES, relatedModules, initialPortfolio } from '../demos/portfolioModel.js'
 export function createPortfolio(parent) {
   const frame = material(0x3e4659, 0.5, 0.2), screen = material(0x171b31), violet = new THREE.MeshBasicMaterial({ color: 0xbba5ff }), blue = new THREE.MeshBasicMaterial({color:0x79c6d5})
@@ -15,7 +15,7 @@ export function createPortfolio(parent) {
   // Teclado inclinado, em radianos no eixo X, e teclas simplificadas.
   const keyboard = group(parent, -0.42, 0.15, 0.79); keyboard.rotation.x = -0.08
   box(keyboard, 1.62, 0.10, 0.49, 0, 0, 0, frame)
-  for (let row=0; row<3; row++) for(let col=0; col<10; col++) box(keyboard, 0.11, 0.025, 0.10, -0.65+col*0.145, 0.065, -0.15+row*0.145, screen)
+  instancedBoxes(keyboard,Array.from({length:30},(_,i)=>[0.11,0.025,0.10,-0.65+(i%10)*0.145,0.065,-0.15+Math.floor(i/10)*0.145]),screen)
   const positions = [[0.63,0.60,0.35],[1.38,0.88,0.35],[1.02,1.50,0.35]]
   const nodes = MODULES.map((module,i)=>{
     const node=group(parent,...positions[i])

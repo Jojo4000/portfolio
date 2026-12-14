@@ -92,5 +92,5 @@ export function createPhotoOrganizer(parent) {
     }
   }
   setState(initialPhoto())
-  return { setState, update }
+  return { setState, update, get moving(){return cards.some(item=>item.motion!==null)} }
 }

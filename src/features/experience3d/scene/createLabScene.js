@@ -8,6 +8,9 @@ import { configureLabShadows } from '../environment/configureLabShadows.js'
 import { createStationScan } from '../effects/stationScan.js'
 import { createDataFlow } from '../effects/dataFlow.js'
 import { getFlowPaths } from '../effects/flowModel.js'
+import { renderSettings } from '../performance/quality.js'
+import { createFrameLoop } from '../performance/frameLoop.js'
+import { createMetricsSampler } from '../performance/metrics.js'
 import { createPhotoOrganizer } from '../stations/photoOrganizer.js'
 import { createGias } from '../stations/gias.js'
 import { createPortfolio } from '../stations/portfolio.js'
@@ -19,6 +22,7 @@ export function disposeScene(scene) {
     if (node.geometry) geometries.add(node.geometry)
     // DirectionalLight mantém um render target próprio após o primeiro frame.
     node.shadow?.dispose()
+    if(node.isInstancedMesh)node.dispose()
     for (const mat of Array.isArray(node.material) ? node.material : [node.material]) {
       if (!mat) continue
       materials.add(mat)
@@ -30,11 +34,13 @@ export function disposeScene(scene) {
   for (const geometry of geometries) geometry.dispose()
   scene.clear()
 }
-export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onSelect = () => {}, onArrival = () => {}, onDeparture = () => {}, onModule = () => {}, onIntroChange = () => {} } = {}) {
+export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onSelect = () => {}, onArrival = () => {}, onDeparture = () => {}, onModule = () => {}, onIntroChange = () => {}, onMetrics = () => {} } = {}) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 90)
-  let renderer, observer, raf = 0, disposed = false, failed = false
-  let setEnvironmentTheme = () => {}
+  let renderer, observer, loop, disposed = false, failed = false
+  let setEnvironmentTheme = () => {}, setShadowSize = () => {}
+  let quality='auto', settings=null, metricsEnabled=false, shadowDirty=true
+  const sampler=createMetricsSampler(), bufferSize=new THREE.Vector2()
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const scans = new Map(), flows = new Map(), previousStates = new Map()
   const navigation = createCameraController(camera, { onArrival: id => {scans.get(id)?.trigger();onArrival(id)}, onIntroChange })
@@ -44,7 +50,8 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
   function dispose() {
     if (disposed) return
     disposed = true
-    cancelAnimationFrame(raf)
+    loop?.stop()
+    document.removeEventListener('visibilitychange',visibilityChanged)
     observer?.disconnect()
     unbindPicking()
     window.removeEventListener('resize', resize)
@@ -62,12 +69,26 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
     dispose()
     onFailure(error)
   }
+  function visibilityChanged(){
+    sampler.reset()
+    if(disposed||!loop)return
+    if(document.hidden){loop.stop();if(metricsEnabled)onMetrics(null)}
+    else loop.start()
+  }
   function resize() {
     if (disposed) return
     try {
       const width = Math.max(1, host.clientWidth), height = Math.max(1, host.clientHeight)
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
+      const gl=renderer.getContext()
+      const next=renderSettings(quality,{width,height,dpr:window.devicePixelRatio||1,memory:navigator.deviceMemory,maxDimension:gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),maxTexture:renderer.capabilities.maxTextureSize})
+      if(!settings||settings.shadow!==next.shadow){
+        renderer.shadowMap.enabled=next.shadow>0
+        setShadowSize(next.shadow);shadowDirty=true
+      }
+      if(!settings||settings.ratio!==next.ratio)renderer.setPixelRatio(next.ratio)
+      settings=next
       renderer.setSize(width, height, false)
+      sampler.reset()
       camera.aspect = width / height
       navigation.resize(camera.aspect)
       camera.updateProjectionMatrix()
@@ -79,12 +100,15 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.03
     renderer.shadowMap.enabled = true
+    // Reutilizar a shadow map enquanto luzes e objetos físicos não se movem.
+    renderer.shadowMap.autoUpdate = false
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     renderer.domElement.setAttribute('aria-hidden', 'true')
     renderer.domElement.addEventListener('webglcontextlost', onContextLost)
     host.appendChild(renderer.domElement)
     const env = createLabEnvironment(scene)
     setEnvironmentTheme = env.setTheme
+    setShadowSize = env.setShadowSize
     setEnvironmentTheme(theme)
     const builders = [createPhotoOrganizer, createGias, createPortfolio]
     STATIONS.forEach((station, i) => {
@@ -122,12 +146,10 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
       onModule(module);return true
     } })
     // O tempo de navegação não depende do FPS. A pausa afeta apenas a sinalização decorativa.
-    let last = null, elapsed = 0
-    function frame(now) {
+    let elapsed = 0
+    function frame(now,dt) {
       if (disposed) return
       try {
-        const dt = last === null ? 0 : Math.max(0, (now - last) / 1000)
-        last = now
         if (!paused) elapsed += Math.min(dt, 0.1)
         navigation.update(dt, reduceMotion.matches, paused)
         indicators.forEach((mat, i) => {
@@ -140,24 +162,41 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
           outlines[i].bar.color.setHex(active ? 0xffffff : STATIONS[i].accent)
         })
         // O estado vem de React; apenas posições/cores mudam por fotograma.
+        if(demos.get('photo-organizer')?.moving&&(!paused||reduceMotion.matches))shadowDirty=true
         for(const demo of demos.values())demo.update?.(Math.min(dt,0.1),{paused,reduced:reduceMotion.matches})
         const featured=navigation.presenting?STATIONS[Math.min(2,Math.floor(navigation.introProgress*3))].projectId:null
         for(const [id,scan] of scans)scan.update(Math.min(dt,0.1),{active:featured===id||(!navigation.moving&&navigation.selected===id),paused,reduced:reduceMotion.matches})
         for(const [id,flow] of flows)flow.update(Math.min(dt,0.1),{active:navigation.selected===id,paused,reduced:reduceMotion.matches})
+        const refreshShadow=settings.shadow>0&&shadowDirty
+        if(refreshShadow){renderer.shadowMap.needsUpdate=true;shadowDirty=false}
+        const before=metricsEnabled?performance.now():0
         renderer.render(scene, camera)
-        raf = requestAnimationFrame(frame)
+        if(metricsEnabled){
+          const cpu=performance.now()-before
+          renderer.getDrawingBufferSize(bufferSize)
+          const snapshot=sampler.record(now,cpu,refreshShadow,{
+            quality:settings.level,dpr:settings.ratio,shadow:settings.shadow,width:bufferSize.x,height:bufferSize.y,
+            calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
+            geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,
+          })
+          if(snapshot)onMetrics(snapshot)
+        }
       } catch (error) { fail(error) }
     }
     resize()
     if (!disposed) {
       if (typeof ResizeObserver !== 'undefined') { observer = new ResizeObserver(resize); observer.observe(host) }
       window.addEventListener('resize', resize)
-      raf = requestAnimationFrame(frame)
+      loop=createFrameLoop({request:callback=>requestAnimationFrame(callback),cancel:id=>cancelAnimationFrame(id),onFrame:frame})
+      document.addEventListener('visibilitychange',visibilityChanged)
+      visibilityChanged()
     }
   } catch (error) { dispose(); throw error }
   return {
     dispose,
-    setTheme(next) { if (!disposed) setEnvironmentTheme(next) },
+    setTheme(next) { if (!disposed) {setEnvironmentTheme(next);shadowDirty=true} },
+    setQuality(next){if(!disposed&&quality!==next){quality=next;resize();if(metricsEnabled)onMetrics(null)}},
+    setMetricsEnabled(value){metricsEnabled=Boolean(value);sampler.reset();if(!metricsEnabled)onMetrics(null)},
     select(id) {
       if (disposed || (navigation.selected === id&&!navigation.presenting)) return false
       onDeparture()
@@ -170,6 +209,7 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
       if(disposed)return
       try{
         demos.get(id)?.setState(state)
+        shadowDirty=true
         const paths=getFlowPaths(id,previousStates.get(id),state)
         previousStates.set(id,state)
         if(paths.length&&!reduceMotion.matches&&navigation.selected===id)flows.get(id)?.trigger(paths)

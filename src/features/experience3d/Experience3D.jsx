@@ -4,6 +4,8 @@ import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { resolveStation, STATIONS } from './data/stations.js'
 import ExperienceHUD from './components/ExperienceHUD.jsx'
 import DemoPanel from './components/DemoPanel.jsx'
+import PerformancePanel from './components/PerformancePanel.jsx'
+import { QUALITY } from './performance/quality.js'
 import { initialPhoto, photoReducer } from './demos/photoModel.js'
 import { initialStock, stockReducer } from './demos/stockModel.js'
 import { initialPortfolio, portfolioReducer } from './demos/portfolioModel.js'
@@ -19,6 +21,9 @@ export default function Experience3D() {
   const selected = station?.projectId ?? null
   const [arrived, setArrived] = useState(null)
   const [paused, setPaused] = useState(false)
+  const [quality,setQuality]=useState('auto')
+  const [diagnostics,setDiagnostics]=useState(false)
+  const [metrics,setMetrics]=useState(null)
   const [presenting,setPresenting]=useState(false)
   const [introMessage,setIntroMessage]=useState('')
   const [error, setError] = useState(null)
@@ -53,6 +58,7 @@ export default function Experience3D() {
         onDeparture: () => arrival('moving'),
         onModule: id => portfolioDispatch({type:'select',id}),
         onIntroChange: value=>queueMicrotask(()=>{if(active)setPresenting(value)}),
+        onMetrics: value=>queueMicrotask(()=>{if(active)setMetrics(value)}),
       })
       // O tema continua a pertencer ao modo clássico.
       themeObserver = new MutationObserver(() => controller.current?.setTheme(root.dataset.theme))
@@ -70,6 +76,8 @@ export default function Experience3D() {
     controller.current?.select(selected)
   }, [selected])
   useEffect(() => { controller.current?.setPaused(paused) }, [paused])
+  useEffect(()=>{controller.current?.setQuality(quality)},[quality])
+  useEffect(()=>{controller.current?.setMetricsEnabled(diagnostics)},[diagnostics])
   // Um efeito por estado: não há setState React no ciclo de rendering.
   useEffect(()=>{controller.current?.setDemoState('photo-organizer',photo)},[photo])
   useEffect(()=>{controller.current?.setDemoState('gias',stock)},[stock])
@@ -89,7 +97,7 @@ export default function Experience3D() {
           {STATIONS.map(item=><button type="button" key={item.projectId} className={styles.control} aria-pressed={selected===item.projectId} onClick={()=>selectStation(item.projectId)}>{item.label.replace(' / ',' · ')}</button>)}
         </div>
         <div className={styles.effectControls}>
-          <button type="button" className={styles.control} disabled={Boolean(error)||selected!==null||moving||paused} onClick={()=>{
+          <button type="button" className={styles.control} disabled={Boolean(error)||selected!==null||moving||(paused&&!presenting)} onClick={()=>{
             if(presenting){controller.current?.stopIntro();setIntroMessage('');return}
             const started=controller.current?.startIntro()
             setIntroMessage(started?'':'Apresentação indisponível com movimento reduzido ou durante a navegação.')
@@ -97,6 +105,7 @@ export default function Experience3D() {
           <button type="button" className={styles.control} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? 'Retomar animações' : 'Pausar animações'}</button>
         </div>
       </nav>
+      <div className={styles.qualityControls}><label>Qualidade gráfica <select className={styles.control} value={quality} onChange={event=>setQuality(event.target.value)}><option value="auto">Automática</option>{Object.entries(QUALITY).map(([id,preset])=><option key={id} value={id}>{preset.label}</option>)}</select></label><button type="button" className={styles.control} disabled={Boolean(error)} aria-pressed={diagnostics} onClick={()=>setDiagnostics(value=>!value)}>{diagnostics?'Ocultar métricas':'Mostrar métricas'}</button></div>
       {introMessage&&<p className={styles.introMessage} role="status">{introMessage}</p>}
       <div className={styles.stageFrame}>
       <section className={styles.viewport} aria-label="Bancada tridimensional interativa">
@@ -107,9 +116,10 @@ export default function Experience3D() {
       </section>
       <div className={styles.stageFooter}><span>{selected?'ESTAÇÃO '+String(activeIndex+1).padStart(2,'0')+' / 03':'VISTA GERAL / 03 ESTAÇÕES'}</span><span>3D EM TEMPO REAL · WEBGL</span><div className={styles.stepControls}><button type="button" className={styles.control} disabled={activeIndex<0} onClick={()=>selectStation(STATIONS[activeIndex-1]?.projectId??null)}>← Anterior</button><button type="button" className={styles.control} disabled={activeIndex===2} onClick={()=>selectStation(STATIONS[activeIndex+1]?.projectId??null)}>Seguinte →</button></div></div>
       </div>
+      {diagnostics&&!error&&<PerformancePanel metrics={metrics}/>}
       <DemoPanel selected={selected} photo={photo} photoDispatch={photoDispatch} stock={stock} stockDispatch={stockDispatch} portfolio={portfolio} portfolioDispatch={portfolioDispatch} paused={paused}/>
       <ExperienceHUD selected={selected} onSelect={selectStation} moving={moving && !error}/>
-      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 05</footer>
+      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 06</footer>
     </main>
   )
 }
