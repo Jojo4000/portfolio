@@ -17,6 +17,9 @@ function photograph(parent, photo) {
   box(card, 0.57, 0.46, 0.045, 0, 0, 0, border)
   const face = new THREE.Mesh(new THREE.PlaneGeometry(0.49, 0.35), new THREE.MeshBasicMaterial({ map: texture }))
   face.position.set(0, 0.018, 0.025); card.add(face)
+  // Pequeno ID legível no rebordo, sem alterar a regra de organização.
+  const caption=dynamicLabel(card,photo.id,0,-0.195,0.026,0.36,0.065,'#343c4a')
+  caption.mesh.userData.ignorePicking=true
   return { card, border }
 }
 const initialPose = index => ({
@@ -42,7 +45,8 @@ export function createPhotoOrganizer(parent) {
     const panel = box(parent, 0.54, 0.61, 0.10, x, 0.38, -0.30, base)
     box(parent, 0.23, 0.12, 0.10, x-0.10, 0.73, -0.30, i===2 ? base : tabs)
     box(parent, 0.54, 0.10, 1.18, x, 0.12, 0.20, tray)
-    const title = dynamicLabel(parent, '', x, 0.21, 0.80, 0.53, 0.14)
+    box(parent,0.53,0.19,0.045,x,0.21,0.78,tray)
+    const title = dynamicLabel(parent, '', x, 0.21, 0.805, 0.50, 0.13)
     folders.push({ x, panel, title })
   }
   let state

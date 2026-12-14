@@ -4,6 +4,7 @@ import { createCameraController } from '../navigation/cameraController.js'
 import { createPicking } from '../interactions/picking.js'
 import { box, group, material, label } from './primitives.js'
 import { createLabEnvironment } from '../environment/createLabEnvironment.js'
+import { configureLabShadows } from '../environment/configureLabShadows.js'
 import { createPhotoOrganizer } from '../stations/photoOrganizer.js'
 import { createGias } from '../stations/gias.js'
 import { createPortfolio } from '../stations/portfolio.js'
@@ -13,6 +14,8 @@ export function disposeScene(scene) {
   const geometries = new Set(), materials = new Set(), textures = new Set()
   scene.traverse(node => {
     if (node.geometry) geometries.add(node.geometry)
+    // DirectionalLight mantém um render target próprio após o primeiro frame.
+    node.shadow?.dispose()
     for (const mat of Array.isArray(node.material) ? node.material : [node.material]) {
       if (!mat) continue
       materials.add(mat)
@@ -70,7 +73,9 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' })
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.08
+    renderer.toneMappingExposure = 1.03
+    renderer.shadowMap.enabled = true
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap
     renderer.domElement.setAttribute('aria-hidden', 'true')
     renderer.domElement.addEventListener('webglcontextlost', onContextLost)
     host.appendChild(renderer.domElement)
@@ -83,7 +88,13 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
       const root = group(scene, station.x, 1.26, 0)
       root.name = station.projectId
       roots.push(root)
-      box(root, 3.77, 0.12, 2.87, 0, 0.06, 0, material(0x273342, 0.75))
+      box(root, 3.77, 0.12, 2.87, 0, 0.06, 0, material(0x273342, 0.66, 0.18))
+      const rail=material(0x4c596b,0.48,0.25)
+      for(const x of [-1.86,1.86])box(root,0.055,0.045,2.78,x,0.11,0,rail)
+      for(const x of [-1.7,1.7])for(const z of [-1.23,1.23]){
+        const screw=new THREE.Mesh(new THREE.CylinderGeometry(0.048,0.048,0.025,10),rail)
+        screw.position.set(x,0.135,z);root.add(screw)
+      }
       const bar = new THREE.MeshBasicMaterial({ color: station.accent })
       box(root, 3.55, 0.06, 0.07, 0, 0.09, 1.40, bar)
       // Contorno 3D de foco/seleção sobre a plataforma; não é alvo de raycasting.
@@ -91,12 +102,14 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
       const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(corners.map(p => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({ color: station.accent }))
       outline.visible = false; root.add(outline); outlines.push({ outline, bar })
       box(root, 3.47, 0.36, 0.13, 0, 0.24, 1.33, material(0x242b3d))
-      label(root, station.label.toUpperCase(), 0, 0.24, 1.402, 3.35, 0.30)
+      label(root, station.label.toUpperCase(), 0, 0.29, 1.402, 3.25, 0.19)
+      label(root, ['PHOTO ORGANIZER','GI&AS / INVENTORY','PORTFOLIO / REACT'][i], 0, 0.16, 1.402, 3.12, 0.105, '#c3cddb')
       const objects = group(root, 0, 0.12, -0.05)
       demos.set(station.projectId,builders[i](objects))
       const light = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), bar.clone())
       light.position.set(1.59, 0.45, 1.30); root.add(light); indicators.push(light.material)
     })
+    configureLabShadows(scene)
     scene.updateMatrixWorld(true)
     unbindPicking = createPicking(renderer.domElement, camera, roots, { onSelect, onHover: id => { hovered = id }, onModule: (station,module) => {
       if(navigation.selected!==station||navigation.moving)return false

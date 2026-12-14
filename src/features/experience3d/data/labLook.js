@@ -1,0 +1,8 @@
+// Parâmetros de acabamento, não resultados de benchmarking.
+// A identidade usa grafite, metal acetinado, âmbar e violeta.
+export const LAB_LOOK = Object.freeze({
+  dark: Object.freeze({ background:0x111722, floor:0x202938, top:0x667488, metal:0x394353, trim:0x141b28, grid:0x45536a, gridOpacity:0.31, hemisphere:1.55, key:3.0, fill:1.15 }),
+  light: Object.freeze({ background:0xd9e1eb, floor:0xbac6d5, top:0xd0d8e2, metal:0x65768b, trim:0x3c495c, grid:0x7d8fa7, gridOpacity:0.30, hemisphere:1.85, key:2.65, fill:0.95 }),
+})
+export const SHADOW = Object.freeze({ size:2048, left:-10, right:10, top:8, bottom:-8, near:0.5, far:32, bias:-0.00015, normalBias:0.035 })
+export const getLabLook = theme => LAB_LOOK[theme === 'light' ? 'light' : 'dark']

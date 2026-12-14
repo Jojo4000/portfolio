@@ -29,3 +29,9 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - Portfolio: grafo de três módulos e duas relações conceptuais, seleção em 3D ou HTML e informação complementar.
 - Estado React separado das representações Three.js; recursos reutilizados, pausa e movimento reduzido respeitados. Sem dependências novas. Ajustámos as pastas da estação Photo e o indicador de stock para tornar as demonstrações legíveis.
 - Acrescentados oito testes Node, incluindo construção de geometrias com Canvas2D simulado. Resultados a confirmar na CI; inspeção real WebGL, vídeo e medições pendentes. ChatGPT assistiu na implementação, documentação e testes.
+
+## 14/12/2026 — Fase 4: identidade e acabamento
+- CI da Fase 3 confirmada após correção de variável não utilizada (run 49194618458): npm ci, lint, build e 16 testes aprovados.
+- Iluminação quente/fria, shadow map de 2048, temas coerentes, bancada detalhada, etiquetas e arestas 3D. Interface compacta com seleção de estações e anterior/seguinte. Sem mudanças nos modelos de estado ou dependências.
+- Três testes novos de aparência estrutural. Inspeção WebGL e medições pendentes; sombras têm custo a medir. npm ci da Fase 3 reportou 10 vulnerabilidades, incluindo uma crítica; auditoria pendente antes de publicação.
+- ChatGPT assistiu na implementação, comentários e testes. Escolhas estéticas e parâmetros devem ser revistos pelo autor.

@@ -12,8 +12,9 @@ export default function ExperienceHUD({ selected, onSelect, moving }) {
           const project = projects.find(item => item.id === station.projectId)
           const active = selected === station.projectId
           return (
-            <article className={styles.station} data-selected={active} key={station.projectId}>
+            <article className={styles.station} data-station={station.projectId} data-selected={active} key={station.projectId}>
               <span className={styles.stationLabel}>{station.label}</span>
+              <div className={styles.stationIndex} aria-hidden="true">{station.label.slice(0,2)}</div>
               <h2>{project?.shortTitle ?? station.projectId}</h2>
               {project && <p>{project.summary}</p>}
               <button type="button" className={styles.control} aria-pressed={active} onClick={() => onSelect(station.projectId)}>{active ? 'Estação selecionada' : 'Explorar estação'}</button>

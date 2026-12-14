@@ -7,8 +7,10 @@ export function createPortfolio(parent) {
   box(parent, 0.19, 0.48, 0.19, -0.42, 0.37, -0.18, frame)
   box(parent, 1.95, 1.19, 0.18, -0.42, 1.14, -0.18, frame)
   box(parent, 1.77, 1.00, 0.02, -0.42, 1.14, -0.078, screen)
+  label(parent,'DEVELOPER / LAB',-0.42,1.55,-0.060,1.55,0.10,'#c9b8ff')
+  box(parent,0.045,0.045,0.014,0.43,0.66,-0.065,blue)
   for (const [i, length] of [0.61,0.42,0.55,0.28,0.53].entries()) {
-    box(parent, length, 0.035, 0.012, -1.12 + length / 2, 1.47 - i * 0.13, -0.06, i % 2 ? blue : violet)
+    box(parent, length, 0.035, 0.012, -1.12 + length / 2, 1.36 - i * 0.13, -0.06, i % 2 ? blue : violet)
   }
   // Teclado inclinado, em radianos no eixo X, e teclas simplificadas.
   const keyboard = group(parent, -0.42, 0.15, 0.79); keyboard.rotation.x = -0.08
@@ -25,7 +27,12 @@ export function createPortfolio(parent) {
   })
   const edges=EDGES.map(([a,b])=>{
     const points=[a,b].map(id=>new THREE.Vector3(...positions[MODULES.findIndex(module=>module.id===id)]))
-    const edge=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:0x9ca5fc}))
+    // Cilindro entre dois vetores: espessura em unidades do mundo, não em píxeis.
+    const delta=points[1].clone().sub(points[0])
+    const edge=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,delta.length(),8),new THREE.MeshBasicMaterial({color:0x9ca5fc}))
+    edge.position.copy(points[0]).addScaledVector(delta,0.5)
+    edge.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize())
+    edge.userData.ignorePicking=true
     parent.add(edge)
     return {a,b,edge}
   })

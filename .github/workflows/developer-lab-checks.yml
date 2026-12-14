@@ -28,3 +28,6 @@ jobs:
 
       - name: Demonstration tests
         run: node --test tests/developer-lab-demos.test.mjs
+
+      - name: Visual configuration tests
+        run: node --test tests/developer-lab-look.test.mjs

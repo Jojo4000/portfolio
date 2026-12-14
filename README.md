@@ -211,3 +211,7 @@ Navigate the lab by clicking/tapping the 3D objects or using accessible station 
 ## Developer Lab — Phase 3
 
 Three conceptual demonstrations are now available: photo dry-run and organization, stock movements, and an interactive architecture graph. Synthetic data only. See [demo notes](docs/FASE3_DEMONSTRACOES.md). Run both test suites with `node --test tests/developer-lab-*.test.mjs` (or specify both files explicitly on shells without glob expansion).
+
+## Developer Lab — Phase 4
+
+Refined lighting, shadows, procedural details and station navigation. See [visual design notes](docs/FASE4_ACABAMENTO.md). The classic portfolio and all demonstration logic remain unchanged.
