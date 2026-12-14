@@ -8,8 +8,8 @@ import {pathToFileURL} from 'node:url'
 const {chromium}=await import(pathToFileURL(join(process.env.PLAYWRIGHT_DIR,'node_modules/playwright/index.mjs')).href)
 const out='lab-comparison-results'
 await mkdir(out,{recursive:true})
-const versions=[{name:'phase8',dir:process.env.BASELINE_DIR,port:4175},{name:'phase9-1',dir:process.cwd(),port:4176}]
-const report={viewport:{width:1280,height:800},deviceScaleFactor:1,profile:'high',renderer:'Chromium headless / SwiftShader requested',samples:[],errors:[]}
+const versions=[{name:'phase9-1',dir:process.env.BASELINE_DIR,port:4175},{name:'phase9-2',dir:process.cwd(),port:4176}]
+const report={viewport:{width:1280,height:800},deviceScaleFactor:1,profiles:['high','low'],renderer:'Chromium headless / SwiftShader requested',samples:[],errors:[]}
 const servers=[]
 let browser
 try{
@@ -41,6 +41,18 @@ try{
    console.log('COMPARE_METRIC '+JSON.stringify(report.samples.at(-1)))
   }
   await page.locator('canvas').screenshot({path:join(out,v.name+'-overview.png')})
+  await page.getByLabel('Qualidade gráfica').selectOption('low')
+  await page.waitForFunction(()=>{const n=document.querySelector('[data-testid="graphics-metrics"]');return n&&JSON.parse(n.dataset.sample).quality==='low'},null,{timeout:30000})
+  await page.waitForTimeout(3000)
+  for(let i=0;i<3;i++){
+   await page.waitForTimeout(1200)
+   const sample=JSON.parse(await metrics.getAttribute('data-sample'))
+   assert.equal(sample.quality,'low')
+   report.samples.push({version:v.name,view:'overview',sample:i+1,...sample})
+   console.log('COMPARE_METRIC '+JSON.stringify(report.samples.at(-1)))
+  }
+  await page.locator('canvas').screenshot({path:join(out,v.name+'-low.png')})
+  await page.getByLabel('Qualidade gráfica').selectOption('high')
   for(const [name,button] of [['photo','01 · Organizar'],['stock','02 · Controlar'],['portfolio','03 · Apresentar']]){
    await page.getByRole('button',{name:button,exact:true}).click()
    await page.getByText('ESTAÇÃO PRONTA',{exact:false}).waitFor()
@@ -55,8 +67,8 @@ try{
   await context.close()
  }
  assert.deepEqual(report.errors,[])
- const old=report.samples.filter(s=>s.version==='phase8'),next=report.samples.filter(s=>s.version==='phase9-1')
- assert.ok(old.length===3&&next.length===3)
+ const old=report.samples.filter(s=>s.version==='phase9-1'),next=report.samples.filter(s=>s.version==='phase9-2')
+ assert.ok(old.length===6&&next.length===6)
  assert.ok([...old,...next].every(s=>s.width===old[0].width&&s.height===old[0].height&&s.dpr===old[0].dpr))
  report.budget={calls:185,triangles:6000,withinBudget:next.every(s=>s.calls<=185&&s.triangles<=6000)}
  console.log('COMPARE_BUDGET '+JSON.stringify(report.budget))

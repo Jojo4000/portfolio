@@ -38,7 +38,7 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 90)
   let renderer, observer, loop, disposed = false, failed = false
-  let setEnvironmentTheme = () => {}, setShadowSize = () => {}
+  let setEnvironmentTheme = () => {}, setShadowSize = () => {}, setEnvironmentQuality = () => {}
   let quality='auto', settings=null, metricsEnabled=false, shadowDirty=true
   const sampler=createMetricsSampler(), bufferSize=new THREE.Vector2()
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -85,6 +85,7 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
         renderer.shadowMap.enabled=next.shadow>0
         setShadowSize(next.shadow);shadowDirty=true
       }
+      if(!settings||settings.level!==next.level)setEnvironmentQuality(next.level)
       if(!settings||settings.ratio!==next.ratio)renderer.setPixelRatio(next.ratio)
       settings=next
       renderer.setSize(width, height, false)
@@ -109,6 +110,7 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
     const env = createLabEnvironment(scene)
     setEnvironmentTheme = env.setTheme
     setShadowSize = env.setShadowSize
+    setEnvironmentQuality = env.setQuality
     setEnvironmentTheme(theme)
     const builders = [createPhotoOrganizer, createGias, createPortfolio]
     STATIONS.forEach((station, i) => {

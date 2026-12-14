@@ -49,3 +49,7 @@ Branch de trabalho: feature/interactive-3d-portfolio. A main não foi alterada. 
 ## Branch experimental — Fase 9.1
 
 Esta versão explora a arquitetura imersiva posterior e pavimento técnico. A entrega académica validada permanece na branch feature/interactive-3d-portfolio (commit 67f129704422b6847e985e23052956558bbf7c29). Nesta branch, npm test inclui cinco testes de arquitetura adicionais; CI compara as poses com a Fase 8. Ver [notas da Fase 9](docs/FASE9_AMBIENTE_IMERSIVO.md).
+
+### Fase 9.2 experimental
+
+Iluminação localizada por estação, luminárias traseiras, paletas claro/escuro e luzes de apoio ajustadas à qualidade. O fundo usa Lambert para controlar o custo; a bancada permanece PBR. Ver notas da Fase 9. Testes e comparação em CI.

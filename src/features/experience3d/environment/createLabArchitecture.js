@@ -1,14 +1,17 @@
-import {box,group,material,instancedBoxes} from '../scene/primitives.js'
+import * as THREE from 'three'
+import {box,group,instancedBoxes} from '../scene/primitives.js'
 import {LAB_DIMENSIONS as D} from '../data/labDimensions.js'
 
 // Só arquitetura estática posterior; não pertence às raízes selecionáveis.
 export function createLabArchitecture(scene){
   const root=group(scene)
   root.name='lab-architecture'
-  const wallMat=material(0x283241,0.84,0.06)
-  const panelMat=material(0x394659,0.72,0.12)
-  const frameMat=material(0x536176,0.64,0.26)
-  const insetMat=material(0x1e2735,0.80,0.08)
+  // Lambert no fundo reduz a complexidade por fragmento. A bancada e as peças
+  // mantêm MeshStandardMaterial; a decoração não necessita de reflexos PBR.
+  const wallMat=new THREE.MeshLambertMaterial({color:0x283241})
+  const panelMat=new THREE.MeshLambertMaterial({color:0x394659})
+  const frameMat=new THREE.MeshLambertMaterial({color:0x536176})
+  const insetMat=new THREE.MeshLambertMaterial({color:0x1e2735})
   const w=D.wall,s=D.side,p=D.panel
   box(root,w.width,w.height,w.depth,0,w.height/2,w.z,wallMat)
   instancedBoxes(root,[-s.x,s.x].map(x=>[s.width,s.height,s.depth,x,s.height/2,s.z]),wallMat)

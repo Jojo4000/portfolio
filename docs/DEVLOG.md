@@ -61,3 +61,7 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - Fase 8 confirmada: run 49311132156, todos os jobs aprovados, ZIP 2 079 029 bytes e vídeo 74,92 s. Preservada a entrega.
 - Autor escolheu ambiente imersivo. Criada branch feature/immersive-lab-environment a partir da Fase 8; arquitetura modular posterior, pavimento, temas, instancing. Sem alteração de câmara, demos ou iluminação; próximos blocos 9.2–9.5.
 - Cinco testes novos e comparação real no mesmo runner com a Fase 8; resultados a verificar no CI. ChatGPT assistiu na implementação e documentação.
+
+## 14/12/2026 — Fase 9.2: iluminação imersiva
+- CI 9.1 aprovada (run 49368312138), 36 testes, WebGL/regressão, auditoria zero e comparação. 168 chamadas/3234 triângulos; mediana 10,15 FPS contra 14,76 F8 em software, sem generalização. Custo motivou contenção de luzes e Lambert no fundo.
+- Iluminação por zona, recorte, luminárias procedurais e perfis com 0/1/3 luzes de apoio, uma única sombra direcional. Câmara e demos preservadas. Cinco novos testes e comparação 9.1/9.2 em dois perfis; resultados a verificar. Assistência ChatGPT declarada.

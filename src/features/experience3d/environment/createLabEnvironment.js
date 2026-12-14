@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { box, material, instancedBoxes } from '../scene/primitives.js'
-import { getLabLook, SHADOW } from '../data/labLook.js'
+import { getLabLook } from '../data/labLook.js'
+import { createLabLighting } from './createLabLighting.js'
 import { LAB_DIMENSIONS as D } from '../data/labDimensions.js'
 import { createLabArchitecture } from './createLabArchitecture.js'
 import { createLabFloor } from './createLabFloor.js'
@@ -33,19 +34,7 @@ export function createLabEnvironment(scene) {
   }
   // Marcas de escala no chão: orientação discreta, não uma ligação de dados.
   instancedBoxes(scene,Array.from({length:13},(_,i)=>[0.035,0.018,i%4===0?0.25:0.12,-6+i,0.011,3.35]),track)
-  const hemi = new THREE.HemisphereLight(0xe4eaff, 0x77717f, 2.0)
-  const key = new THREE.DirectionalLight(0xffe6c6, 3.1)
-  key.position.set(-5, 9, 6)
-  // Shadow map ortográfica: apenas a luz principal projeta sombras.
-  key.castShadow = true
-  key.shadow.mapSize.set(SHADOW.size,SHADOW.size)
-  Object.assign(key.shadow.camera,{left:SHADOW.left,right:SHADOW.right,top:SHADOW.top,bottom:SHADOW.bottom,near:SHADOW.near,far:SHADOW.far})
-  key.shadow.camera.updateProjectionMatrix()
-  key.shadow.bias=SHADOW.bias
-  key.shadow.normalBias=SHADOW.normalBias
-  const fill = new THREE.DirectionalLight(0x9fafff, 1.45)
-  fill.position.set(6, 5, -4)
-  scene.add(hemi, key, fill)
+  const lighting=createLabLighting(scene)
   function setTheme(theme) {
     const look=getLabLook(theme)
     scene.background = new THREE.Color(look.background)
@@ -55,21 +44,7 @@ export function createLabEnvironment(scene) {
     top.color.setHex(look.top)
     metal.color.setHex(look.metal)
     trim.color.setHex(look.trim)
-    hemi.intensity=look.hemisphere
-    key.intensity=look.key
-    fill.intensity=look.fill
+    lighting.setTheme(look)
   }
-  function setShadowSize(size){
-    key.castShadow=size>0
-    if(size>0&&key.shadow.mapSize.x!==size){
-      key.shadow.map?.dispose()
-      key.shadow.map=null
-      key.shadow.mapSize.set(size,size)
-    }else if(!size&&key.shadow.map){
-      key.shadow.map.dispose()
-      key.shadow.map=null
-    }
-    key.shadow.needsUpdate=true
-  }
-  return { setTheme, setShadowSize }
+  return { setTheme, setShadowSize:lighting.setShadowSize, setQuality:lighting.setQuality }
 }

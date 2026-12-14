@@ -40,6 +40,8 @@ jobs:
         run: node --test tests/developer-lab-performance.test.mjs
       - name: Architecture geometry and clearance tests
         run: node --test tests/developer-lab-architecture.test.mjs
+      - name: Immersive lighting tests
+        run: node --test tests/developer-lab-lighting.test.mjs
 
   browser:
     runs-on: ubuntu-24.04
@@ -157,20 +159,20 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Build exact phase 8 baseline and current version
+      - name: Build exact phase 9.1 baseline and current version
         run: |
-          git fetch --depth=1 origin 67f129704422b6847e985e23052956558bbf7c29
-          mkdir -p "$RUNNER_TEMP/phase8"
-          git archive 67f129704422b6847e985e23052956558bbf7c29 | tar -xf - -C "$RUNNER_TEMP/phase8"
+          git fetch --depth=1 origin e5c645965379bf8f5733fff836981c73f5c202a8
+          mkdir -p "$RUNNER_TEMP/phase9-1"
+          git archive e5c645965379bf8f5733fff836981c73f5c202a8 | tar -xf - -C "$RUNNER_TEMP/phase9-1"
           npm ci
           npm run build
-          (cd "$RUNNER_TEMP/phase8" && npm ci && npm run build)
+          (cd "$RUNNER_TEMP/phase9-1" && npm ci && npm run build)
       - name: Install isolated browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/lab-browser" --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2
           node "$RUNNER_TEMP/lab-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Compare same poses and record screenshots
-        run: BASELINE_DIR="$RUNNER_TEMP/phase8" PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" node tests/developer-lab-compare.mjs
+        run: BASELINE_DIR="$RUNNER_TEMP/phase9-1" PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" node tests/developer-lab-compare.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
