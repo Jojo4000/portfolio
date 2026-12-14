@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { box,group,material,instancedBoxes } from '../scene/primitives.js'
+import { group,material,instancedBoxes } from '../scene/primitives.js'
 import { SHADOW,getLabLook } from '../data/labLook.js'
 import { STATIONS } from '../data/stations.js'
 import { QUALITY } from '../performance/quality.js'
