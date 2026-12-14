@@ -43,3 +43,6 @@ O relatório de licenças do ZIP (THIRD_PARTY_NOTICES.md) é gerado a partir dos
 - Referências do briefing (bruno-simon.com, itomdev.com, paodao.fr): referências propostas pelo professor; não se afirma copiar código ou ativos destes sites nem ter realizado uma análise que não foi comprovada.
 
 A declaração enumera ferramentas utilizadas e fontes de licenças; não constitui parecer jurídico. O autor deve rever, completar as contribuições anteriores e confirmar o conteúdo antes de submeter.
+
+## Extensão experimental Developer Lab 2.0 — 14/12/2026
+O autor escolheu a direção ambiente imersivo e autorizou as subfases 9.1–9.5. ChatGPT implementou e testou arquitetura modular, luzes por qualidade, acabamentos procedurais, atlas de glifos 5×7 e sinalética, racks, composição de câmara, interface e preparação do novo pacote. Não foram importados ativos externos nem adicionadas dependências de runtime. A sinalética decorativa é texto/bitmap criado por código, não fonte de terceiros. O autor deve rever o resultado, declarar a assistência e confirmar papéis/datas anteriores.

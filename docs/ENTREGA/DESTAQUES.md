@@ -30,3 +30,8 @@ A proposta parte da metáfora de uma bancada de fluxos: organizar informação, 
 **Iteração e medidas:** antes havia objetos repetidos e atualização contínua das sombras; a Fase 6 agrupou e invalidou sob pedido. Run 49271191303 em Chromium headless: vista geral elevada 26,25 FPS, 160 chamadas, 2934 triângulos; reduzida 15,74 FPS, mesmos contadores; GI&AS 38,36 FPS; Portfolio 60. Janelas curtas, estados e carga diferentes, SwiftShader solicitado. Resultado contraintuitivo (reduzida inferior) impede concluir ganho de FPS; não houve benchmark A/B controlado da Fase 5. Sete testes cobrem limites, instancing, RAF, métricas e descarte de mapas. Ciclos SPA confirmam um canvas e recuperação de contexto, não ausência absoluta de fugas de memória.
 
 As referências exatas, logs e limitações encontram-se em EVIDENCIA.md e nas notas de cada fase.
+
+## Atualização experimental 2.0 (complemento aos mesmos três destaques)
+1. Câmara: novas poses na Fase 9.5 e alvo com subida suave na intro; parâmetros FOV e duração mantidos. A vista ampla aumenta a resolução; compacta preserva as dimensões anteriores. Ver data/stations.js.
+2. Identidade e shader: o shader de ativação mantém-se; arquitetura modular, três zonas de iluminação sem sombras adicionais e sinalética em atlas procedural 512×128 reforçam narrativa. Não há rede real nem novos dados dos projetos.
+3. Otimização: instancing da bancada reduz 172→153 chamadas na comparação 9.2/9.3; 9.4 chegou a 163 chamadas/4082 triângulos high. Perfis controlam luzes, mapas procedurais e detalhe de fundo. Comparação F8/9.5 e capturas na CI, sem alegar ganho de FPS antes do resultado. O aumento do palco pode ter custo. Consultar docs/FASE9_AMBIENTE_IMERSIVO.md.

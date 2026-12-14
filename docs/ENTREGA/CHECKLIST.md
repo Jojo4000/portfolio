@@ -13,3 +13,7 @@ Prazo do briefing modelo: 14/12/2026 às 23:59. Confirmar na plataforma oficial 
 - [ ] Verificar confirmação de receção na plataforma.
 
 Não se trata de uma declaração assinada nem de uma submissão automática. A main permanece intacta. O GitHub Actions disponibiliza o pacote para revisão; o autor decide a entrega.
+
+## Versão experimental 2.0
+- [ ] Se escolheres esta versão, descarregar o ZIP interno Efolio_B_Developer_Lab_2_0.zip e rever a gravação desta versão, não misturar com vídeo da Fase 8.
+- [ ] Comparar visualmente ambas as versões, confirmar legibilidade, desempenho no equipamento e preencher autoria. A Fase 8 validada mantém-se como alternativa.

@@ -88,9 +88,11 @@ export function createCameraController(camera, { aspect = 1, onArrival = () => {
       // sin²(pi*t) garante partida e chegada sem deslocamento ou velocidade abrupta.
       const envelope=Math.sin(Math.PI*t)**2
       const pose={position:intro.base.position.clone(),target:intro.base.target.clone()}
-      pose.position.x+=2.2*envelope*Math.sin(2*Math.PI*t)
-      pose.position.z+=0.85*envelope
-      pose.position.y+=0.45*envelope
+      pose.position.x+=1.85*envelope*Math.sin(2*Math.PI*t)
+      pose.position.z+=1.0*envelope
+      pose.position.y+=0.3*envelope
+      // A ligeira subida do alvo revela a sinalética posterior, mantendo o percurso fechado.
+      pose.target.y+=0.22*envelope
       apply(pose);return
     }
     if (!transition) return

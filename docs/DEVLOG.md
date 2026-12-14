@@ -74,3 +74,6 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 ## 14/12/2026 — Fase 9.4: fundo e narrativa
 - Fase 9.3 aprovada (run 49371529988): 46 testes, Chromium, segurança e comparação; 172→153 chamadas, 3378→3414 triângulos. Medianas high 8,85→8,70, low 21,29→22,00 em software.
 - Sinalética 3D procedural partilhada, racks e diagramas passivos, detalhe conforme perfil e cores por tema. Sem novas dependências/luzes ou alteração de navegação/demos. Cinco testes novos, comparação e capturas 9.3/9.4 em CI; confirmação pendente. ChatGPT assistiu na implementação e testes.
+
+## 14/12/2026 — Fase 9.5: polimento e preparação 2.0
+- 9.4 validada (run 49372885327), 51 testes, segurança zero, Chromium e comparação aprovados; 163 chamadas/4082 triângulos high. Câmara ajustada, palco amplo/compacto, tema persistente e interface revista. Três testes novos e regressão UI; comparação F8/9.5, orçamento gráfico e capturas. Documentação académica complementada e entrega 2.0 condicionada aos checks. Revisão/autoria pelo autor ainda necessárias. ChatGPT assistiu na implementação e testes.

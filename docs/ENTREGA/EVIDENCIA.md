@@ -26,3 +26,6 @@ Buffer 1211×440, DPR 1 em todas. Janelas aproximadamente 1 s; Chromium headless
 
 ## Fase 8
 O workflow verifica novamente lint/build/test, browser e auditoria e gera uma gravação real automatizada, o ZIP e relatórios. Consultar o resultado efetivo da execução referente ao commit da entrega. Os ficheiros gerados, se presentes no ZIP, são evidência da respetiva execução; não são capturas imaginadas. A revisão visual humana, autoria individual e aceitação final são responsabilidade do autor.
+
+## Extensão imersiva 2.0
+F9.1 run 49368312138; F9.2 run 49370585313; F9.3 run 49371529988; F9.4 run 49372885327. Todos verify/browser/security/compare aprovados; 36/41/46/51 testes. F9.4: 163 chamadas e 4082 triângulos high; 159/3494 low. Consulte docs/FASE9_AMBIENTE_IMERSIVO.md para amostras e limitações. F9.5 revalida com 54 testes, comparação F8 e captura de vista ampla; resultados efetivos no run associado ao commit do ZIP. Não comparar FPS absolutos entre runners.

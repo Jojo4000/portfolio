@@ -125,3 +125,28 @@
 .metricGrid div { background:var(--lab-bg); border:1px solid var(--lab-line); border-radius:6px; padding:8px; }
 .metricGrid dt { color:var(--lab-muted); font-size:.72rem; }
 .metricGrid dd { margin:3px 0 0; color:var(--lab-text); font:600 .94rem/1.3 ui-monospace,monospace; }
+
+/* Fase 9.5: palco mais alto, mantendo controlos HTML e alternativa WebGL.
+   O modo compacto repõe exatamente a altura anterior para comparar o custo. */
+.header { gap:12px; margin-bottom:12px; padding-bottom:12px; }
+.header h1 { font-size:clamp(27px,3.8vw,48px); }
+.headerActions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.headerActions .back { display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box; }
+.controls { margin-bottom:8px; }
+.qualityControls { margin-bottom:8px; }
+.stageFrame { border-radius:12px; }
+.stageRail { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding:8px 12px; border-bottom:1px solid var(--lab-line); color:var(--lab-muted); font:600 .68rem/1.5 ui-monospace,monospace; letter-spacing:.06em; }
+.stageRail span:first-child { color:var(--station-accent); }
+.viewport { height:clamp(360px,68vh,740px); }
+.lab[data-compact='true'] .viewport { height:clamp(330px,55vh,620px); }
+.status { max-width:calc(100% - 24px); box-sizing:border-box; }
+.stageFooter .stepControls { flex-wrap:wrap; }
+@media(max-width:760px) {
+  .viewport { height:clamp(280px,52vh,460px); }
+  .lab[data-compact='true'] .viewport { height:clamp(280px,48vh,420px); }
+  .headerActions { width:100%; }
+  .headerActions .back { flex:1; justify-content:center; text-align:center; }
+  .stageRail { font-size:.62rem; }
+  .stageRail span:nth-child(2) { font-size:.59rem; }
+  .effectControls,.qualityControls { gap:6px; }
+}
