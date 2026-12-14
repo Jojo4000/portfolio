@@ -62,3 +62,34 @@ jobs:
           path: lab-browser-results/
           if-no-files-found: warn
           retention-days: 7
+
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit
+      - name: Audit full tree and production separately
+        run: |
+          mkdir -p lab-security-results
+          npm audit --json > lab-security-results/full.json || true
+          npm audit --omit=dev --json > lab-security-results/production.json || true
+          node --input-type=module -e 'import fs from "node:fs"; for(const f of ["full","production"]){const a=JSON.parse(fs.readFileSync("lab-security-results/"+f+".json")); console.log("AUDIT "+f+" "+JSON.stringify({error:a.error,metadata:a.metadata,vulnerabilities:a.vulnerabilities})); if(a.error||!a.metadata)process.exitCode=1}'
+      - name: Try compatible lockfile fixes without force (isolated runner)
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts --no-fund --json > lab-security-results/fix.json || true
+          git diff -- package.json package-lock.json > lab-security-results/compatible.patch
+          npm audit --json > lab-security-results/after.json || true
+          node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync("lab-security-results/after.json")); console.log("AFTER "+JSON.stringify({error:a.error,metadata:a.metadata,vulnerabilities:a.vulnerabilities}));if(a.error||!a.metadata)process.exitCode=1'
+          git diff --stat
+          git diff -- package.json package-lock.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: developer-lab-security
+          path: lab-security-results/
+          retention-days: 7
