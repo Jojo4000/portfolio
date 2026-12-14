@@ -67,7 +67,7 @@ test('bench dimensions and shadows preserved while structural batches reduce mes
  const top=scene.getObjectByName('lab-worktop')
  assert.equal(top.geometry.parameters.width,D.bench.width)
  assert.equal(top.geometry.parameters.depth,D.bench.depth)
- assert.equal(top.position.y+top.geometry.parameters.height/2,1.26)
+ assert.ok(Math.abs(top.position.y+top.geometry.parameters.height/2-1.26)<1e-9)
  for(const [name,count] of [['lab-bench-feet',6],['lab-bench-frame',10],['lab-bench-edging',4]]){
   const mesh=scene.getObjectByName(name)
   assert.equal(mesh.isInstancedMesh,true)
