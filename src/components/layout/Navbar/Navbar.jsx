@@ -259,6 +259,7 @@ function Navbar() {
           >
             Contact
           </Link>
+          <Link className={styles.sectionLink} to="/experience" onClick={closeNavigation}>3D Lab</Link>
           <div className={styles.themeControl}>
             <ThemeToggle />
           </div>
