@@ -1,0 +1,16 @@
+# DEVLOG — Developer Lab
+
+## 13/12/2026 — Fase 0
+Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, lint e build relatados como aprovados, cinco verificações auxiliares. Conceitos A/B/C e plantas; proposta de rota independente e Three.js direto. Estes resultados são históricos.
+
+## 14/12/2026 — Fase 1: base gráfica
+- O autor escolheu a opção B (Bancada de fluxos) e aprovou visualmente o ambiente da prévia autónoma.
+- Cena Three.js com Photo Organizer, GIAS e Portfolio; geometria procedural, texturas Canvas2D, bancada, iluminação, indicadores animados e ponte de tema.
+- FOV 42 graus, DPR limitado a 1,5; movimento reduzido desativa pulsação. Valores iniciais, não resultados de medições.
+- Rota lazy /experience fora do MainLayout; entrada na homepage, regresso e detalhes clássicos via catálogo por ID.
+- Primeira tentativa de escrita remota bloqueada com 403. Após autorização e alteração das permissões pelo autor, criação da branch feature/interactive-3d-portfolio confirmada.
+- Three.js 0.180.0 (MIT), igual à prévia. Manifesto e lockfile atualizados mantendo as versões existentes; entrada do lockfile verificada em lockfiles públicos, não gerada por npm neste ambiente.
+- Testes estruturais do pacote de prévia repetidos: 5/5. Clone e acesso ao npm registry continuam bloqueados por DNS; Node local 22.16.0, o projeto exige 24.x. npm ci, lint/build da aplicação completa e WebGL integrado pendentes até validação real.
+- Não houve merge para main nem publicação em produção autorizada. A eventual prévia automática depende da configuração Vercel existente.
+- A Fase 1 não cumpre ainda a navegação gráfica interativa mínima do e-fólio; Fase 2 tratará raycasting, câmara, teclado/toque e vista geral. Fase 3 tratará demonstrações.
+- Assistência de ChatGPT declarada na auditoria, arquitetura, código, documentação e testes. O autor escolheu o conceito e aprovou a prévia; papel individual nos restantes projetos e compreensão técnica a confirmar.

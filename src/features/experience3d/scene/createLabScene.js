@@ -1,0 +1,117 @@
+import * as THREE from 'three'
+import { FOV, OVERVIEW, STATIONS, overviewDistanceFactor } from '../data/stations.js'
+import { box, group, material, label } from './primitives.js'
+import { createLabEnvironment } from '../environment/createLabEnvironment.js'
+import { createPhotoOrganizer } from '../stations/photoOrganizer.js'
+import { createGias } from '../stations/gias.js'
+import { createPortfolio } from '../stations/portfolio.js'
+
+// Liberta recursos únicos que pertencem à cena; materiais partilhados são libertados uma vez.
+export function disposeScene(scene) {
+  const geometries = new Set(), materials = new Set(), textures = new Set()
+  scene.traverse(node => {
+    if (node.geometry) geometries.add(node.geometry)
+    for (const mat of Array.isArray(node.material) ? node.material : [node.material]) {
+      if (!mat) continue
+      materials.add(mat)
+      for (const value of Object.values(mat)) if (value?.isTexture) textures.add(value)
+    }
+  })
+  for (const texture of textures) texture.dispose()
+  for (const mat of materials) mat.dispose()
+  for (const geometry of geometries) geometry.dispose()
+  scene.clear()
+}
+export function createLabScene(host, { theme = 'dark', onFailure = () => {} } = {}) {
+  const scene = new THREE.Scene()
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 90)
+  let renderer, observer, raf = 0, disposed = false, failed = false
+  let setEnvironmentTheme = () => {}
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const target = new THREE.Vector3(...OVERVIEW.target)
+  const offset = new THREE.Vector3(...OVERVIEW.position).sub(target)
+  const indicators = []
+  const onContextLost = event => { event.preventDefault(); fail(new Error('O contexto WebGL foi perdido. Recarrega a página ou regressa ao clássico.')) }
+  function dispose() {
+    if (disposed) return
+    disposed = true
+    cancelAnimationFrame(raf)
+    observer?.disconnect()
+    window.removeEventListener('resize', resize)
+    renderer?.domElement.removeEventListener('webglcontextlost', onContextLost)
+    disposeScene(scene)
+    if (renderer) {
+      renderer.dispose()
+      renderer.forceContextLoss()
+      renderer.domElement.remove()
+    }
+  }
+  function fail(error) {
+    if (failed || disposed) return
+    failed = true
+    dispose()
+    onFailure(error)
+  }
+  function resize() {
+    if (disposed) return
+    try {
+      const width = Math.max(1, host.clientWidth), height = Math.max(1, host.clientHeight)
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
+      renderer.setSize(width, height, false)
+      camera.aspect = width / height
+      camera.position.copy(target).addScaledVector(offset, overviewDistanceFactor(camera.aspect))
+      camera.lookAt(target)
+      camera.updateProjectionMatrix()
+    } catch (error) { fail(error) }
+  }
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' })
+    renderer.outputColorSpace = THREE.SRGBColorSpace
+    renderer.toneMapping = THREE.ACESFilmicToneMapping
+    renderer.toneMappingExposure = 1.08
+    renderer.domElement.setAttribute('aria-hidden', 'true')
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost)
+    host.appendChild(renderer.domElement)
+    const env = createLabEnvironment(scene)
+    setEnvironmentTheme = env.setTheme
+    setEnvironmentTheme(theme)
+    const builders = [createPhotoOrganizer, createGias, createPortfolio]
+    STATIONS.forEach((station, i) => {
+      // A transformação do grupo move toda a estação, incluindo os filhos.
+      const root = group(scene, station.x, 1.26, 0)
+      root.name = station.projectId
+      box(root, 3.77, 0.12, 2.87, 0, 0.06, 0, material(0x273342, 0.75))
+      const bar = new THREE.MeshBasicMaterial({ color: station.accent })
+      box(root, 3.55, 0.06, 0.07, 0, 0.09, 1.40, bar)
+      box(root, 3.47, 0.36, 0.13, 0, 0.24, 1.33, material(0x242b3d))
+      label(root, station.label.toUpperCase(), 0, 0.24, 1.402, 3.35, 0.30)
+      const objects = group(root, 0, 0.12, -0.05)
+      builders[i](objects)
+      const light = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), bar.clone())
+      light.position.set(1.59, 0.45, 1.30); root.add(light); indicators.push(light.material)
+    })
+    // Uma animação decorativa discreta de sinalização, baseada em tempo real.
+    // Não implementa seleção ou movimento de câmara (Fase 2).
+    let last = null, elapsed = 0
+    function frame(now) {
+      if (disposed) return
+      try {
+        const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.1)
+        last = now; elapsed += dt
+        indicators.forEach((mat, i) => {
+          const strength = reduceMotion.matches ? 1 : 0.78 + 0.22 * Math.sin(elapsed * 1.4 - i * 0.75)
+          mat.color.setHex(STATIONS[i].accent).multiplyScalar(strength)
+        })
+        renderer.render(scene, camera)
+        raf = requestAnimationFrame(frame)
+      } catch (error) { fail(error) }
+    }
+    resize()
+    if (!disposed) {
+      if (typeof ResizeObserver !== 'undefined') { observer = new ResizeObserver(resize); observer.observe(host) }
+      window.addEventListener('resize', resize)
+      raf = requestAnimationFrame(frame)
+    }
+  } catch (error) { dispose(); throw error }
+  return { dispose, setTheme(next) { if (!disposed) setEnvironmentTheme(next) } }
+}

@@ -1,0 +1,14 @@
+// Convenção espacial: X = esquerda/direita; Y = altura; Z positivo = frente.
+// A posição de cada estação é relativa ao chão; as poses estão em coordenadas do mundo.
+export const OVERVIEW = Object.freeze({ position: [2.4, 6.7, 14.6], target: [0, 1.65, 0] })
+export const STATIONS = Object.freeze([
+  { projectId: 'photo-organizer', label: '01 / Organizar', x: -4.25, accent: 0xf0ac66, pose: { position: [-4.25, 4.1, 6.5], target: [-4.25, 1.8, 0] } },
+  { projectId: 'gias', label: '02 / Controlar', x: 0, accent: 0x9ca5fc, pose: { position: [0, 4.1, 6.5], target: [0, 1.8, 0] } },
+  { projectId: 'portfolio', label: '03 / Apresentar', x: 4.25, accent: 0xbca3ff, pose: { position: [4.25, 4.1, 6.5], target: [4.25, 1.8, 0] } },
+])
+export const FOV = 42 // Campo de visão vertical em graus, não radianos.
+// Mantém a bancada enquadrada em ecrãs estreitos aumentando a distância ao alvo.
+// Em ecrãs largos aproximamos a câmara até ao limite de 64% da distância de referência.
+export function overviewDistanceFactor(aspect) {
+  return Math.max(0.64, 1.48 / Math.max(0.4, aspect))
+}

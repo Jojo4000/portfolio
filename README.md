@@ -198,3 +198,7 @@ Porto, Portugal
 
 - GitHub: `Jojo4000`
 - Focus: Data, Python, Data Analytics and Software Development
+
+## Developer Lab — Phase 1
+
+An experimental Three.js (0.180.0, MIT) scene accessible at `/experience` or from the home page. Requires Node.js 24.x and a WebGL 2 browser. Run `npm ci` once, then `npm run dev`. The classic portfolio remains available. See [Phase 1 notes](docs/README_FASE1.md) and [DEVLOG](docs/DEVLOG.md). Navigation and project demonstrations are planned for later phases; this is not the final academic submission.
