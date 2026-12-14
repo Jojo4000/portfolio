@@ -77,3 +77,6 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 
 ## 14/12/2026 — Fase 9.5: polimento e preparação 2.0
 - 9.4 validada (run 49372885327), 51 testes, segurança zero, Chromium e comparação aprovados; 163 chamadas/4082 triângulos high. Câmara ajustada, palco amplo/compacto, tema persistente e interface revista. Três testes novos e regressão UI; comparação F8/9.5, orçamento gráfico e capturas. Documentação académica complementada e entrega 2.0 condicionada aos checks. Revisão/autoria pelo autor ainda necessárias. ChatGPT assistiu na implementação e testes.
+
+## 14/12/2026 — Fase 9.6: placas premium
+- 9.5 validada, pacote 2.0 e vídeo 80,625 s preservados. Utilizador pediu melhoria da qualidade das placas. Implementadas faces procedurais de alta resolução e geometria chanfrada inclinada, parafusos instanciados, shader reposicionado. Referência visual gerada por IA usada apenas para inspiração. Quatro testes, comparação e pacote 2.1 condicionados à CI. ChatGPT assistiu na implementação.

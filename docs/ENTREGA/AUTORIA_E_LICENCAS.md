@@ -46,3 +46,6 @@ A declaração enumera ferramentas utilizadas e fontes de licenças; não consti
 
 ## Extensão experimental Developer Lab 2.0 — 14/12/2026
 O autor escolheu a direção ambiente imersivo e autorizou as subfases 9.1–9.5. ChatGPT implementou e testou arquitetura modular, luzes por qualidade, acabamentos procedurais, atlas de glifos 5×7 e sinalética, racks, composição de câmara, interface e preparação do novo pacote. Não foram importados ativos externos nem adicionadas dependências de runtime. A sinalética decorativa é texto/bitmap criado por código, não fonte de terceiros. O autor deve rever o resultado, declarar a assistência e confirmar papéis/datas anteriores.
+
+## Placas 2.1
+Referência visual gerada pelo ChatGPT/ImageGen a pedido de melhoria das placas; não integrada como imagem/textura no código. ChatGPT implementou geometria e tipografia procedurais com fontes do sistema e testes. Sem ativos externos novos.

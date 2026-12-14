@@ -92,7 +92,7 @@ export default function Experience3D() {
   return (
     <main lang="pt-PT" className={styles.lab} data-station={selected??'overview'} data-compact={compact}>
       <header className={styles.header}>
-        <div><p className={styles.eyebrow}>DEVELOPER LAB <span className={styles.edition}>/ ENGINEERING PORTFOLIO · 2.0</span></p><h1>Do dado à interface.</h1><p>Três projetos, três fluxos de trabalho. Explora a bancada interativa.</p></div>
+        <div><p className={styles.eyebrow}>DEVELOPER LAB <span className={styles.edition}>/ ENGINEERING PORTFOLIO · 2.1</span></p><h1>Do dado à interface.</h1><p>Três projetos, três fluxos de trabalho. Explora a bancada interativa.</p></div>
         <div className={styles.headerActions}><button type="button" className={styles.control} aria-pressed={theme==='light'} onClick={toggleTheme}>Tema claro</button><Link className={styles.back} to="/">← Portefólio clássico</Link></div>
       </header>
       <nav className={styles.controls} aria-label="Navegação 3D">
@@ -112,7 +112,7 @@ export default function Experience3D() {
       <div className={styles.qualityControls}><label>Qualidade gráfica <select className={styles.control} value={quality} onChange={event=>setQuality(event.target.value)}><option value="auto">Automática</option>{Object.entries(QUALITY).map(([id,preset])=><option key={id} value={id}>{preset.label}</option>)}</select></label><button type="button" className={styles.control} disabled={Boolean(error)} aria-pressed={diagnostics} onClick={()=>setDiagnostics(value=>!value)}>{diagnostics?'Ocultar métricas':'Mostrar métricas'}</button><button type="button" className={styles.control} aria-pressed={compact} onClick={()=>setCompact(v=>!v)}>Vista compacta</button></div>
       {introMessage&&<p className={styles.introMessage} role="status">{introMessage}</p>}
       <div className={styles.stageFrame}>
-      <div className={styles.stageRail}><span>DEVELOPER LAB / 2.0</span><span>{selected?'EXPLORAÇÃO DE ESTAÇÃO':'ORGANIZAR / CONTROLAR / APRESENTAR'}</span></div>
+      <div className={styles.stageRail}><span>DEVELOPER LAB / 2.1</span><span>{selected?'EXPLORAÇÃO DE ESTAÇÃO':'ORGANIZAR / CONTROLAR / APRESENTAR'}</span></div>
       <section className={styles.viewport} data-testid="lab-viewport" aria-label="Bancada tridimensional interativa">
         <div className={styles.canvas} ref={host}/>
         <div className={styles.status} role="status" aria-live="polite">● {error ? 'WEBGL INDISPONÍVEL' : station?.label.toUpperCase() ?? 'VISTA GERAL'} <span>/ {error ? 'MODO ALTERNATIVO' : presenting ? 'APRESENTAÇÃO' : moving ? 'EM MOVIMENTO' : 'ESTAÇÃO PRONTA'}</span></div>
@@ -124,7 +124,7 @@ export default function Experience3D() {
       {diagnostics&&!error&&<PerformancePanel metrics={metrics}/>}
       <DemoPanel selected={selected} photo={photo} photoDispatch={photoDispatch} stock={stock} stockDispatch={stockDispatch} portfolio={portfolio} portfolioDispatch={portfolioDispatch} paused={paused}/>
       <ExperienceHUD selected={selected} onSelect={selectStation} moving={moving && !error}/>
-      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 9.5</footer>
+      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 9.6</footer>
     </main>
   )
 }

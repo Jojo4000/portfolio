@@ -29,7 +29,7 @@ void main() {
   #include <colorspace_fragment>
 }
 `
-export function createStationScan(root, color) {
+export function createStationScan(root, color, placement={width:3.24,height:.07,position:[0,.397,1.409]}) {
   const uniforms = {
     uColor: { value: new THREE.Color(color) },
     uProgress: { value: 1 },
@@ -40,8 +40,8 @@ export function createStationScan(root, color) {
     transparent: true, depthWrite: false, toneMapped: true,
   })
   // Faixa fina acima da placa, em coordenadas locais da estação.
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(3.24, 0.07), material)
-  mesh.position.set(0, 0.397, 1.409)
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(placement.width,placement.height), material)
+  mesh.position.set(...placement.position)
   mesh.userData.ignorePicking = true
   mesh.visible = false
   root.add(mesh)

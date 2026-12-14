@@ -48,6 +48,8 @@ jobs:
         run: node --test tests/developer-lab-background.test.mjs
       - name: Final camera composition tests
         run: node --test tests/developer-lab-polish.test.mjs
+      - name: Station panel geometry and texture tests
+        run: node --test tests/developer-lab-panels.test.mjs
 
   browser:
     runs-on: ubuntu-24.04
@@ -136,15 +138,15 @@ jobs:
           cp "$RUNNER_TEMP/media/video-timeline.json" docs/ENTREGA/
           rm -rf node_modules dist
           rm -rf .github
-          zip -q -r "$GITHUB_WORKSPACE/delivery-output/Efolio_B_Developer_Lab_2_0.zip" .
-          unzip -tq "$GITHUB_WORKSPACE/delivery-output/Efolio_B_Developer_Lab_2_0.zip"
+          zip -q -r "$GITHUB_WORKSPACE/delivery-output/Efolio_B_Developer_Lab_2_1.zip" .
+          unzip -tq "$GITHUB_WORKSPACE/delivery-output/Efolio_B_Developer_Lab_2_1.zip"
           cd "$GITHUB_WORKSPACE/delivery-output"
-          sha256sum Efolio_B_Developer_Lab_2_0.zip > SHA256.txt
-          du -h Efolio_B_Developer_Lab_2_0.zip
-          echo "DELIVERY_BYTES $(stat -c%s Efolio_B_Developer_Lab_2_0.zip)"
+          sha256sum Efolio_B_Developer_Lab_2_1.zip > SHA256.txt
+          du -h Efolio_B_Developer_Lab_2_1.zip
+          echo "DELIVERY_BYTES $(stat -c%s Efolio_B_Developer_Lab_2_1.zip)"
       - uses: actions/upload-artifact@v4
         with:
-          name: Efolio_B_Developer_Lab_2_0
+          name: Efolio_B_Developer_Lab_2_1
           path: delivery-output/
           if-no-files-found: error
           retention-days: 30
@@ -166,20 +168,20 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Build exact phase 8 baseline and current version
+      - name: Build exact phase 9.5 baseline and current version
         run: |
-          git fetch --depth=1 origin 67f129704422b6847e985e23052956558bbf7c29
-          mkdir -p "$RUNNER_TEMP/phase8"
-          git archive 67f129704422b6847e985e23052956558bbf7c29 | tar -xf - -C "$RUNNER_TEMP/phase8"
+          git fetch --depth=1 origin cf32f1195eb8fca3951d3dc921ea1b2d71bd97ba
+          mkdir -p "$RUNNER_TEMP/phase9-5"
+          git archive cf32f1195eb8fca3951d3dc921ea1b2d71bd97ba | tar -xf - -C "$RUNNER_TEMP/phase9-5"
           npm ci
           npm run build
-          (cd "$RUNNER_TEMP/phase8" && npm ci && npm run build)
+          (cd "$RUNNER_TEMP/phase9-5" && npm ci && npm run build)
       - name: Install isolated browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/lab-browser" --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2
           node "$RUNNER_TEMP/lab-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Compare same poses and record screenshots
-        run: BASELINE_DIR="$RUNNER_TEMP/phase8" PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" node tests/developer-lab-compare.mjs
+        run: BASELINE_DIR="$RUNNER_TEMP/phase9-5" PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" node tests/developer-lab-compare.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -2,7 +2,8 @@ import * as THREE from 'three'
 import { FOV, STATIONS } from '../data/stations.js'
 import { createCameraController } from '../navigation/cameraController.js'
 import { createPicking } from '../interactions/picking.js'
-import { box, group, material, label } from './primitives.js'
+import { box, group, material } from './primitives.js'
+import { createStationPanel } from './createStationPanel.js'
 import { createLabEnvironment } from '../environment/createLabEnvironment.js'
 import { configureLabShadows } from '../environment/configureLabShadows.js'
 import { createStationScan } from '../effects/stationScan.js'
@@ -132,12 +133,10 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
       const corners = [[-1.83,0.135,-1.38],[1.83,0.135,-1.38],[1.83,0.135,1.38],[-1.83,0.135,1.38]]
       const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(corners.map(p => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({ color: station.accent }))
       outline.visible = false; root.add(outline); outlines.push({ outline, bar })
-      box(root, 3.47, 0.36, 0.13, 0, 0.24, 1.33, material(0x242b3d))
-      label(root, station.label.toUpperCase(), 0, 0.29, 1.402, 3.25, 0.19)
-      label(root, ['PHOTO ORGANIZER','GI&AS / INVENTORY','PORTFOLIO / REACT'][i], 0, 0.16, 1.402, 3.12, 0.105, '#c3cddb')
+      const panel=createStationPanel(root,station,{anisotropy:renderer.capabilities.getMaxAnisotropy()})
       const objects = group(root, 0, 0.12, -0.05)
       demos.set(station.projectId,builders[i](objects))
-      scans.set(station.projectId,createStationScan(root,station.accent))
+      scans.set(station.projectId,createStationScan(panel.root,station.accent,panel.scanPlacement))
       flows.set(station.projectId,createDataFlow(objects))
       const light = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), bar.clone())
       light.position.set(1.59, 0.45, 1.30); root.add(light); indicators.push(light.material)

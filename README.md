@@ -1,4 +1,4 @@
-# Developer Lab 2.0 — Do dado à interface
+# Developer Lab 2.1 — Do dado à interface
 
 **João Fernandes Carvalho · Computação Gráfica · Universidade Aberta · segunda avaliação, 2026/27**
 
@@ -32,7 +32,7 @@ Depois da primeira instalação, npm run dev é suficiente. Se o browser não su
 
 - src/features/experience3d/: cena e ambiente, navegação, picking, estações, modelos de dados, GLSL/partículas e desempenho.
 - src/data/projects.js: catálogo original; a UI clássica e o laboratório partilham os identificadores.
-- npm run lint; npm run build; npm test (54 testes Node). npm run preview permite servir a compilação, após build.
+- npm run lint; npm run build; npm test (58 testes Node). npm run preview permite servir a compilação, após build.
 - CI em Node 24, Chromium headless com WebGL 2, testes de regressão e npm audit. Ver [validação](docs/FASE7_VALIDACAO.md) e [evidência](docs/ENTREGA/EVIDENCIA.md).
 - Sem backend próprio. React controla o estado; Three.js atualiza os objetos por tempo decorrido e chama renderer.render(scene,camera). As métricas são do browser real, não FPS garantidos.
 
@@ -65,3 +65,7 @@ Sinalética integrada em 3D (atlas procedural), racks passivos e diagramas de fu
 ### Fase 9.5 — acabamento final
 
 A vista ampla é predefinida; Vista compacta repõe a altura anterior. Tema claro usa a mesma preferência persistente do portefólio clássico. Câmara ajustada à arquitetura e sinalética; FOV 42°, navegação 1,2 s e apresentação 4,2 s mantidos. CI compara F8 e F9.5 em resolução igual, guarda capturas e métricas, e só após aprovação de verify/browser/security/compare gera o novo ZIP Efolio_B_Developer_Lab_2_0.zip com vídeo real. O pacote anterior continua disponível. Não substituir nem submeter automaticamente. Rever vídeo e completar declaração de autoria antes de entrega.
+
+### Fase 9.6 — placas premium
+
+Placas tridimensionais chanfradas e inclinadas com tipografia procedural de alta resolução, faixa cromática e fixações. A entrega 2.1 será gerada após validação; a 2.0 e a Fase 8 permanecem disponíveis.
