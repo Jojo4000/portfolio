@@ -55,6 +55,8 @@ jobs:
           node "$RUNNER_TEMP/lab-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Browser WebGL smoke and metrics
         run: PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" node tests/developer-lab-browser.mjs
+      - name: Classic, accessibility and fallback regression
+        run: PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" node tests/developer-lab-validation.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -73,20 +75,12 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --no-audit
-      - name: Audit full tree and production separately
+      - name: Audit production and full dependency tree
         run: |
           mkdir -p lab-security-results
           npm audit --json > lab-security-results/full.json || true
           npm audit --omit=dev --json > lab-security-results/production.json || true
-          node --input-type=module -e 'import fs from "node:fs"; for(const f of ["full","production"]){const a=JSON.parse(fs.readFileSync("lab-security-results/"+f+".json")); console.log("AUDIT "+f+" "+JSON.stringify({error:a.error,metadata:a.metadata,vulnerabilities:a.vulnerabilities})); if(a.error||!a.metadata)process.exitCode=1}'
-      - name: Try compatible lockfile fixes without force (isolated runner)
-        run: |
-          npm audit fix --package-lock-only --ignore-scripts --no-fund --json > lab-security-results/fix.json || true
-          git diff -- package.json package-lock.json > lab-security-results/compatible.patch
-          npm audit --json > lab-security-results/after.json || true
-          node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync("lab-security-results/after.json")); console.log("AFTER "+JSON.stringify({error:a.error,metadata:a.metadata,vulnerabilities:a.vulnerabilities}));if(a.error||!a.metadata)process.exitCode=1'
-          git diff --stat
-          git diff -- package.json package-lock.json
+          node --input-type=module -e 'import fs from "node:fs"; for(const f of ["full","production"]){const a=JSON.parse(fs.readFileSync("lab-security-results/"+f+".json")); console.log("AUDIT "+f+" "+JSON.stringify({error:a.error,metadata:a.metadata,vulnerabilities:a.vulnerabilities})); if(a.error||!a.metadata||a.metadata.vulnerabilities.total!==0)process.exitCode=1}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

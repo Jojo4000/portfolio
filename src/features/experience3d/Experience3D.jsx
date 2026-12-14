@@ -27,6 +27,7 @@ export default function Experience3D() {
   const [presenting,setPresenting]=useState(false)
   const [introMessage,setIntroMessage]=useState('')
   const [error, setError] = useState(null)
+  const [attempt,setAttempt]=useState(0)
   const [photo,photoDispatch]=useReducer(photoReducer,undefined,initialPhoto)
   const [stock,stockDispatch]=useReducer(stockReducer,undefined,initialStock)
   const [portfolio,portfolioDispatch]=useReducer(portfolioReducer,undefined,initialPortfolio)
@@ -70,23 +71,23 @@ export default function Experience3D() {
       controller.current?.dispose()
       controller.current = null
     }
-  }, [])
+  }, [attempt])
 
   useEffect(() => {
     controller.current?.select(selected)
-  }, [selected])
-  useEffect(() => { controller.current?.setPaused(paused) }, [paused])
-  useEffect(()=>{controller.current?.setQuality(quality)},[quality])
-  useEffect(()=>{controller.current?.setMetricsEnabled(diagnostics)},[diagnostics])
+  }, [selected,attempt])
+  useEffect(() => { controller.current?.setPaused(paused) }, [paused,attempt])
+  useEffect(()=>{controller.current?.setQuality(quality)},[quality,attempt])
+  useEffect(()=>{controller.current?.setMetricsEnabled(diagnostics)},[diagnostics,attempt])
   // Um efeito por estado: não há setState React no ciclo de rendering.
-  useEffect(()=>{controller.current?.setDemoState('photo-organizer',photo)},[photo])
-  useEffect(()=>{controller.current?.setDemoState('gias',stock)},[stock])
-  useEffect(()=>{controller.current?.setDemoState('portfolio',portfolio)},[portfolio])
+  useEffect(()=>{controller.current?.setDemoState('photo-organizer',photo)},[photo,attempt])
+  useEffect(()=>{controller.current?.setDemoState('gias',stock)},[stock,attempt])
+  useEffect(()=>{controller.current?.setDemoState('portfolio',portfolio)},[portfolio,attempt])
 
   const moving = arrived !== selected
   const activeIndex=STATIONS.findIndex(item=>item.projectId===selected)
   return (
-    <main className={styles.lab} data-station={selected??'overview'}>
+    <main lang="pt-PT" className={styles.lab} data-station={selected??'overview'}>
       <header className={styles.header}>
         <div><p className={styles.eyebrow}>DEVELOPER LAB <span className={styles.edition}>/ ENGINEERING PORTFOLIO</span></p><h1>Do dado à interface.</h1><p>Três projetos, três fluxos de trabalho. Explora a bancada interativa.</p></div>
         <Link className={styles.back} to="/">← Portefólio clássico</Link>
@@ -111,7 +112,7 @@ export default function Experience3D() {
       <section className={styles.viewport} aria-label="Bancada tridimensional interativa">
         <div className={styles.canvas} ref={host}/>
         <div className={styles.status} role="status" aria-live="polite">● {error ? 'WEBGL INDISPONÍVEL' : station?.label.toUpperCase() ?? 'VISTA GERAL'} <span>/ {error ? 'MODO ALTERNATIVO' : presenting ? 'APRESENTAÇÃO' : moving ? 'EM MOVIMENTO' : 'ESTAÇÃO PRONTA'}</span></div>
-        {error && <div className={styles.fallback} role="alert"><h2>Não foi possível iniciar a experiência 3D.</h2><p>{error}</p><p>Podes continuar a consultar os projetos através dos cartões abaixo ou regressar ao modo clássico.</p><Link to="/">Regressar ao portefólio</Link></div>}
+        {error && <div className={styles.fallback} role="alert"><h2>Não foi possível iniciar a experiência 3D.</h2><p>{error}</p><p>Podes continuar a consultar os projetos através dos cartões abaixo ou regressar ao modo clássico.</p><button type="button" className={styles.control} onClick={()=>{setError(null);setPresenting(false);setArrived(null);setMetrics(null);setAttempt(n=>n+1)}}>Tentar novamente</button><Link to="/">Regressar ao portefólio</Link></div>}
         <p className={styles.viewportNote}>Explora por clique, toque ou teclado.</p>
       </section>
       <div className={styles.stageFooter}><span>{selected?'ESTAÇÃO '+String(activeIndex+1).padStart(2,'0')+' / 03':'VISTA GERAL / 03 ESTAÇÕES'}</span><span>3D EM TEMPO REAL · WEBGL</span><div className={styles.stepControls}><button type="button" className={styles.control} disabled={activeIndex<0} onClick={()=>selectStation(STATIONS[activeIndex-1]?.projectId??null)}>← Anterior</button><button type="button" className={styles.control} disabled={activeIndex===2} onClick={()=>selectStation(STATIONS[activeIndex+1]?.projectId??null)}>Seguinte →</button></div></div>
@@ -119,7 +120,7 @@ export default function Experience3D() {
       {diagnostics&&!error&&<PerformancePanel metrics={metrics}/>}
       <DemoPanel selected={selected} photo={photo} photoDispatch={photoDispatch} stock={stock} stockDispatch={stockDispatch} portfolio={portfolio} portfolioDispatch={portfolioDispatch} paused={paused}/>
       <ExperienceHUD selected={selected} onSelect={selectStation} moving={moving && !error}/>
-      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 06</footer>
+      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 07</footer>
     </main>
   )
 }

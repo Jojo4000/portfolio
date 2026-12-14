@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Link, Route, Routes } from 'react-router'
 
+import LabErrorBoundary from '../features/experience3d/components/LabErrorBoundary.jsx'
 import MainLayout from '../layouts/MainLayout/MainLayout'
 import HomePage from '../pages/HomePage/HomePage'
 import ProjectsPage from '../pages/ProjectsPage/ProjectsPage'
@@ -13,9 +14,9 @@ function AppRouter() {
   return (
     <Routes>
       <Route path="/experience" element={
-        <Suspense fallback={<main role="status" style={{ padding: 32 }}>A carregar Developer Lab… <Link to="/">Voltar ao clássico</Link></main>}>
+        <LabErrorBoundary><Suspense fallback={<main role="status" style={{ padding: 32 }}>A carregar Developer Lab… <Link to="/">Voltar ao clássico</Link></main>}>
           <Experience3D />
-        </Suspense>
+        </Suspense></LabErrorBoundary>
       } />
       <Route element={<MainLayout />}>
         <Route

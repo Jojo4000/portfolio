@@ -223,3 +223,7 @@ Custom GLSL station activation, state-driven information particles and optional 
 ## Developer Lab — Phase 6
 
 Select automatic, low, balanced or high graphics quality, and enable live diagnostic metrics. The scene uses instancing, conditional shadow updates and visibility-aware rendering. See [performance notes](docs/FASE6_DESEMPENHO.md). CI browser smoke tests use isolated Playwright and publish screenshots/metrics as an Actions artifact.
+
+## Developer Lab — Phase 7
+
+Validation and compatible dependency updates; WebGL recovery, lazy route error boundary, classic navigation entry, browser regression and security audits. See [validation notes](docs/FASE7_VALIDACAO.md). Final academic deliverables are prepared separately.

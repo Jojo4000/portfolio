@@ -45,3 +45,8 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - CI da Fase 5 aprovada (run 49268298217): npm ci, lint, build e 24 testes.
 - Qualidade automática/manual, orçamento de píxeis, instancing, sombras invalidadas sob pedido, suspensão do RAF e diagnóstico medido. Sem alterações às dependências de runtime.
 - Sete testes novos e job de browser Chromium com screenshots/JSON; ferramenta Playwright isolada no runner. Resultados a confirmar na execução. Auditoria de vulnerabilidades ainda pendente. ChatGPT assistiu na implementação e testes.
+
+## 14/12/2026 — Fase 7: validação e segurança
+- Fase 6: run 49271191303 aprovou 31 testes e Chromium WebGL2; métricas reais e capturas no artifact.
+- Auditoria 49297463094: 10 entradas totais, 1 na produção. Fix compatível isolado produziu 0; lockfile atualizado a partir do diff do npm, sem force. Revalidação a confirmar.
+- Entrada de navegação, error boundary e recuperação WebGL, lang pt-PT; regressão do clássico, API, CV, teclado, deep links, temas, larguras e ciclos SPA. Ver docs/FASE7_VALIDACAO.md. ChatGPT assistiu na implementação e testes. Fase 8 trata da entrega e confirmação de autoria.
