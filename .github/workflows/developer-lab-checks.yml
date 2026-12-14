@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/interactive-3d-portfolio
+      - feature/immersive-lab-environment
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,6 +38,8 @@ jobs:
 
       - name: Performance logic tests
         run: node --test tests/developer-lab-performance.test.mjs
+      - name: Architecture geometry and clearance tests
+        run: node --test tests/developer-lab-architecture.test.mjs
 
   browser:
     runs-on: ubuntu-24.04
@@ -89,6 +92,7 @@ jobs:
           retention-days: 7
 
   delivery:
+    if: github.ref == 'refs/heads/feature/interactive-3d-portfolio'
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
@@ -140,5 +144,37 @@ jobs:
         with:
           name: delivery-diagnostic
           path: ${{ runner.temp }}/media/
+          if-no-files-found: warn
+          retention-days: 7
+
+  compare:
+    if: github.ref == 'refs/heads/feature/immersive-lab-environment'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build exact phase 8 baseline and current version
+        run: |
+          git fetch --depth=1 origin 67f129704422b6847e985e23052956558bbf7c29
+          mkdir -p "$RUNNER_TEMP/phase8"
+          git archive 67f129704422b6847e985e23052956558bbf7c29 | tar -xf - -C "$RUNNER_TEMP/phase8"
+          npm ci
+          npm run build
+          (cd "$RUNNER_TEMP/phase8" && npm ci && npm run build)
+      - name: Install isolated browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lab-browser" --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2
+          node "$RUNNER_TEMP/lab-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Compare same poses and record screenshots
+        run: BASELINE_DIR="$RUNNER_TEMP/phase8" PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" node tests/developer-lab-compare.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: immersive-lab-comparison
+          path: lab-comparison-results/
           if-no-files-found: warn
           retention-days: 7

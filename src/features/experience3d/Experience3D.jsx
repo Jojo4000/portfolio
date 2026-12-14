@@ -120,7 +120,7 @@ export default function Experience3D() {
       {diagnostics&&!error&&<PerformancePanel metrics={metrics}/>}
       <DemoPanel selected={selected} photo={photo} photoDispatch={photoDispatch} stock={stock} stockDispatch={stockDispatch} portfolio={portfolio} portfolioDispatch={portfolioDispatch} paused={paused}/>
       <ExperienceHUD selected={selected} onSelect={selectStation} moving={moving && !error}/>
-      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 07</footer>
+      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 9.1</footer>
     </main>
   )
 }

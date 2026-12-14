@@ -56,3 +56,8 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - README consolidado e comando npm start para instalação bloqueada e execução; três destaques, evidência, autoria/IA/licenças, guião, defesa e checklist. Papel individual e data de projetos anteriores ainda a confirmar pelo autor; não inventados.
 - Workflow prepara cópia limpa do commit, grava a aplicação WebGL real em Chromium, valida duração 60–90 s, recolhe avisos de licenças, executa lint/build/test/audit e cria ZIP sem node_modules/.git. Resultado depende da execução; não declarar vídeo/ZIP produzidos antes de confirmar. Gravação automatizada sem narração, revisão humana pendente.
 - ChatGPT assistiu substancialmente na preparação. Sem merge para main e sem submissão na plataforma académica.
+
+## 14/12/2026 — Fase 9.1 (branch experimental)
+- Fase 8 confirmada: run 49311132156, todos os jobs aprovados, ZIP 2 079 029 bytes e vídeo 74,92 s. Preservada a entrega.
+- Autor escolheu ambiente imersivo. Criada branch feature/immersive-lab-environment a partir da Fase 8; arquitetura modular posterior, pavimento, temas, instancing. Sem alteração de câmara, demos ou iluminação; próximos blocos 9.2–9.5.
+- Cinco testes novos e comparação real no mesmo runner com a Fase 8; resultados a verificar no CI. ChatGPT assistiu na implementação e documentação.

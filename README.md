@@ -45,3 +45,7 @@ Depois da primeira instalação, npm run dev é suficiente. Se o browser não su
 - O ZIP preparado pelo workflow inclui VIDEO_APRESENTACAO.mp4, avisos de licenças extraídos das dependências, manifestos e relatórios. A gravação é uma demonstração automatizada da aplicação real, sem voz, não um vídeo gerado por IA nem uma filmagem de interação humana. Rever antes de submeter.
 
 Branch de trabalho: feature/interactive-3d-portfolio. A main não foi alterada. [README do portefólio anterior](docs/README_PORTFOLIO_ORIGINAL.md).
+
+## Branch experimental — Fase 9.1
+
+Esta versão explora a arquitetura imersiva posterior e pavimento técnico. A entrega académica validada permanece na branch feature/interactive-3d-portfolio (commit 67f129704422b6847e985e23052956558bbf7c29). Nesta branch, npm test inclui cinco testes de arquitetura adicionais; CI compara as poses com a Fase 8. Ver [notas da Fase 9](docs/FASE9_AMBIENTE_IMERSIVO.md).
