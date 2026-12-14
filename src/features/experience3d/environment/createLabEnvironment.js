@@ -6,6 +6,8 @@ import { LAB_DIMENSIONS as D } from '../data/labDimensions.js'
 import { createLabArchitecture } from './createLabArchitecture.js'
 import { createLabFloor } from './createLabFloor.js'
 import { createLabMaterials } from './createLabMaterials.js'
+import { createLabBackground } from './createLabBackground.js'
+import { createLabSignage } from './createLabSignage.js'
 
 export function createLabEnvironment(scene) {
   const finishes=createLabMaterials()
@@ -13,6 +15,8 @@ export function createLabEnvironment(scene) {
   const accent = new THREE.MeshBasicMaterial({ color: 0xb49bfa })
   const floor=createLabFloor(scene)
   const architecture=createLabArchitecture(scene)
+  const background=createLabBackground(scene)
+  const signage=createLabSignage(scene)
   // Bancada contínua: comprimento X, altura Y, profundidade Z.
   const worktop=box(scene, D.bench.width, D.bench.height, D.bench.depth, 0, D.bench.y, 0, top)
   worktop.name='lab-worktop'
@@ -56,9 +60,11 @@ export function createLabEnvironment(scene) {
     scene.fog = new THREE.Fog(look.background, 22, 48)
     floor.setTheme(look)
     architecture.setTheme(look)
+    background.setTheme(look)
+    signage.setTheme(look)
     finishes.setTheme(look)
     lighting.setTheme(look)
   }
-  function setQuality(level){lighting.setQuality(level);finishes.setQuality(level);floor.setQuality(level)}
+  function setQuality(level){lighting.setQuality(level);finishes.setQuality(level);floor.setQuality(level);background.setQuality(level)}
   return { setTheme, setShadowSize:lighting.setShadowSize, setQuality }
 }

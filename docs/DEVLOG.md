@@ -70,3 +70,7 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - Fase 9.2 validada após correção lint, run 49370585313: 41 testes, Chromium, segurança e comparação aprovados. Medianas em software high 6,36→6,18, low 13,55→15,74; 172 chamadas/3378 triângulos.
 - Materiais PBR centralizados, três texturas pequenas procedurais, qualidade controla mapas, descarte inclui mapas desligados. Instancing de bancada/marcadores e frisos finos adicionais sem alterar poses nem iluminação.
 - Cinco testes novos, comparação 9.2/9.3 em CI; resultados a verificar. Sem dependências novas. Assistência ChatGPT declarada.
+
+## 14/12/2026 — Fase 9.4: fundo e narrativa
+- Fase 9.3 aprovada (run 49371529988): 46 testes, Chromium, segurança e comparação; 172→153 chamadas, 3378→3414 triângulos. Medianas high 8,85→8,70, low 21,29→22,00 em software.
+- Sinalética 3D procedural partilhada, racks e diagramas passivos, detalhe conforme perfil e cores por tema. Sem novas dependências/luzes ou alteração de navegação/demos. Cinco testes novos, comparação e capturas 9.3/9.4 em CI; confirmação pendente. ChatGPT assistiu na implementação e testes.

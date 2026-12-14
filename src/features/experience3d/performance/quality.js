@@ -1,9 +1,9 @@
 // Limites de resolução escolhidos para controlar o custo em píxeis.
 // Não são benchmarks nem garantias de FPS; o modo automático usa heurísticas.
 export const QUALITY = Object.freeze({
-  low:Object.freeze({label:'Reduzida',dpr:1,shadow:0,maxPixels:900000,zoneLights:0,surfaceDetail:0}),
-  balanced:Object.freeze({label:'Equilibrada',dpr:1.25,shadow:1024,maxPixels:1600000,zoneLights:1,surfaceDetail:1}),
-  high:Object.freeze({label:'Elevada',dpr:1.5,shadow:2048,maxPixels:2600000,zoneLights:3,surfaceDetail:2}),
+  low:Object.freeze({label:'Reduzida',dpr:1,shadow:0,maxPixels:900000,zoneLights:0,surfaceDetail:0,backgroundDetail:0}),
+  balanced:Object.freeze({label:'Equilibrada',dpr:1.25,shadow:1024,maxPixels:1600000,zoneLights:1,surfaceDetail:1,backgroundDetail:1}),
+  high:Object.freeze({label:'Elevada',dpr:1.5,shadow:2048,maxPixels:2600000,zoneLights:3,surfaceDetail:2,backgroundDetail:2}),
 })
 export function resolveQuality(mode,width,memory){
   if(Object.hasOwn(QUALITY,mode))return mode

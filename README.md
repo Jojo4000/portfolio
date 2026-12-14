@@ -57,3 +57,7 @@ Iluminação localizada por estação, luminárias traseiras, paletas claro/escu
 ### Fase 9.3 experimental
 
 Materiais PBR centralizados, texturas procedurais pequenas controladas por qualidade, frisos e instancing da bancada. O modo reduzido não usa os novos mapas. Ver documentação da Fase 9 e comparação no GitHub Actions.
+
+### Fase 9.4 experimental
+
+Sinalética integrada em 3D (atlas procedural), racks passivos e diagramas de fundo, detalhes ajustáveis ao perfil gráfico. A narrativa INPUT / PROCESS / OUTPUT é conceptual. Sem mudanças nas demos ou luzes. Ver documentação da Fase 9 e comparação no GitHub Actions.

@@ -44,6 +44,8 @@ jobs:
         run: node --test tests/developer-lab-lighting.test.mjs
       - name: Procedural material and instancing tests
         run: node --test tests/developer-lab-materials.test.mjs
+      - name: Environmental signage and background tests
+        run: node --test tests/developer-lab-background.test.mjs
 
   browser:
     runs-on: ubuntu-24.04
@@ -161,20 +163,20 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Build exact phase 9.2 baseline and current version
+      - name: Build exact phase 9.3 baseline and current version
         run: |
-          git fetch --depth=1 origin 7eb6cd9c1e4e1c498d350c01b7816c285e992218
-          mkdir -p "$RUNNER_TEMP/phase9-2"
-          git archive 7eb6cd9c1e4e1c498d350c01b7816c285e992218 | tar -xf - -C "$RUNNER_TEMP/phase9-2"
+          git fetch --depth=1 origin 7ea7e22eed0114df2fcd9cc819b2aa23ea31dc0b
+          mkdir -p "$RUNNER_TEMP/phase9-3"
+          git archive 7ea7e22eed0114df2fcd9cc819b2aa23ea31dc0b | tar -xf - -C "$RUNNER_TEMP/phase9-3"
           npm ci
           npm run build
-          (cd "$RUNNER_TEMP/phase9-2" && npm ci && npm run build)
+          (cd "$RUNNER_TEMP/phase9-3" && npm ci && npm run build)
       - name: Install isolated browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/lab-browser" --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2
           node "$RUNNER_TEMP/lab-browser/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Compare same poses and record screenshots
-        run: BASELINE_DIR="$RUNNER_TEMP/phase9-2" PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" node tests/developer-lab-compare.mjs
+        run: BASELINE_DIR="$RUNNER_TEMP/phase9-3" PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" node tests/developer-lab-compare.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
