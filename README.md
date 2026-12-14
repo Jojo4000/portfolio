@@ -202,3 +202,8 @@ Porto, Portugal
 ## Developer Lab — Phase 1
 
 An experimental Three.js (0.180.0, MIT) scene accessible at `/experience` or from the home page. Requires Node.js 24.x and a WebGL 2 browser. Run `npm ci` once, then `npm run dev`. The classic portfolio remains available. See [Phase 1 notes](docs/README_FASE1.md) and [DEVLOG](docs/DEVLOG.md). Navigation and project demonstrations are planned for later phases; this is not the final academic submission.
+
+
+## Developer Lab — Phase 2
+
+Navigate the lab by clicking/tapping the 3D objects or using accessible station buttons; return via Vista geral. The URL supports station deep links and browser history. Camera motion respects reduced-motion preferences. See [navigation notes](docs/FASE2_NAVEGACAO.md). Run navigation tests with `node --test tests/developer-lab-navigation.test.mjs`.

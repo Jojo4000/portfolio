@@ -14,3 +14,10 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - Não houve merge para main nem publicação em produção autorizada. A eventual prévia automática depende da configuração Vercel existente.
 - A Fase 1 não cumpre ainda a navegação gráfica interativa mínima do e-fólio; Fase 2 tratará raycasting, câmara, teclado/toque e vista geral. Fase 3 tratará demonstrações.
 - Assistência de ChatGPT declarada na auditoria, arquitetura, código, documentação e testes. O autor escolheu o conceito e aprovou a prévia; papel individual nos restantes projetos e compreensão técnica a confirmar.
+
+## 14/12/2026 — Fase 2: navegação cinematográfica
+- CI da Fase 1 confirmado: npm ci, lint e build aprovados (run 49191534983).
+- Seleção por raycasting nos meshes e por botões HTML; URL partilhado como fonte única, contorno 3D, vista geral e painel complementar.
+- Câmara com smoothstep de 1,2 s, posição e alvo interpolados, recuo frontal e redirecionamento a partir da pose atual. Pausa da sinalização e movimento reduzido. Sem novas dependências.
+- Oito testes Node de navegação/raycasting acrescentados à CI; resultados a verificar no GitHub Actions. Teste visual WebGL e interação real ainda não confirmados.
+- Geometrias e materiais das três estações preservados. Demonstrações adiadas para a Fase 3. ChatGPT assistiu na implementação, documentação e testes.

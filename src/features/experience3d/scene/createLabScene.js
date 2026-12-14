@@ -1,5 +1,7 @@
 import * as THREE from 'three'
-import { FOV, OVERVIEW, STATIONS, overviewDistanceFactor } from '../data/stations.js'
+import { FOV, STATIONS } from '../data/stations.js'
+import { createCameraController } from '../navigation/cameraController.js'
+import { createPicking } from '../interactions/picking.js'
 import { box, group, material, label } from './primitives.js'
 import { createLabEnvironment } from '../environment/createLabEnvironment.js'
 import { createPhotoOrganizer } from '../stations/photoOrganizer.js'
@@ -22,21 +24,22 @@ export function disposeScene(scene) {
   for (const geometry of geometries) geometry.dispose()
   scene.clear()
 }
-export function createLabScene(host, { theme = 'dark', onFailure = () => {} } = {}) {
+export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onSelect = () => {}, onArrival = () => {}, onDeparture = () => {} } = {}) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 90)
   let renderer, observer, raf = 0, disposed = false, failed = false
   let setEnvironmentTheme = () => {}
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const target = new THREE.Vector3(...OVERVIEW.target)
-  const offset = new THREE.Vector3(...OVERVIEW.position).sub(target)
-  const indicators = []
+  const navigation = createCameraController(camera, { onArrival })
+  const indicators = [], roots = [], outlines = []
+  let unbindPicking = () => {}, hovered = null, paused = false
   const onContextLost = event => { event.preventDefault(); fail(new Error('O contexto WebGL foi perdido. Recarrega a página ou regressa ao clássico.')) }
   function dispose() {
     if (disposed) return
     disposed = true
     cancelAnimationFrame(raf)
     observer?.disconnect()
+    unbindPicking()
     window.removeEventListener('resize', resize)
     renderer?.domElement.removeEventListener('webglcontextlost', onContextLost)
     disposeScene(scene)
@@ -59,8 +62,7 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {} } = 
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
       renderer.setSize(width, height, false)
       camera.aspect = width / height
-      camera.position.copy(target).addScaledVector(offset, overviewDistanceFactor(camera.aspect))
-      camera.lookAt(target)
+      navigation.resize(camera.aspect)
       camera.updateProjectionMatrix()
     } catch (error) { fail(error) }
   }
@@ -80,9 +82,14 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {} } = 
       // A transformação do grupo move toda a estação, incluindo os filhos.
       const root = group(scene, station.x, 1.26, 0)
       root.name = station.projectId
+      roots.push(root)
       box(root, 3.77, 0.12, 2.87, 0, 0.06, 0, material(0x273342, 0.75))
       const bar = new THREE.MeshBasicMaterial({ color: station.accent })
       box(root, 3.55, 0.06, 0.07, 0, 0.09, 1.40, bar)
+      // Contorno 3D de foco/seleção sobre a plataforma; não é alvo de raycasting.
+      const corners = [[-1.83,0.135,-1.38],[1.83,0.135,-1.38],[1.83,0.135,1.38],[-1.83,0.135,1.38]]
+      const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(corners.map(p => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({ color: station.accent }))
+      outline.visible = false; root.add(outline); outlines.push({ outline, bar })
       box(root, 3.47, 0.36, 0.13, 0, 0.24, 1.33, material(0x242b3d))
       label(root, station.label.toUpperCase(), 0, 0.24, 1.402, 3.35, 0.30)
       const objects = group(root, 0, 0.12, -0.05)
@@ -90,17 +97,25 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {} } = 
       const light = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), bar.clone())
       light.position.set(1.59, 0.45, 1.30); root.add(light); indicators.push(light.material)
     })
-    // Uma animação decorativa discreta de sinalização, baseada em tempo real.
-    // Não implementa seleção ou movimento de câmara (Fase 2).
+    scene.updateMatrixWorld(true)
+    unbindPicking = createPicking(renderer.domElement, camera, roots, { onSelect, onHover: id => { hovered = id } })
+    // O tempo de navegação não depende do FPS. A pausa afeta apenas a sinalização decorativa.
     let last = null, elapsed = 0
     function frame(now) {
       if (disposed) return
       try {
-        const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.1)
-        last = now; elapsed += dt
+        const dt = last === null ? 0 : Math.max(0, (now - last) / 1000)
+        last = now
+        if (!paused) elapsed += Math.min(dt, 0.1)
+        navigation.update(dt, reduceMotion.matches)
         indicators.forEach((mat, i) => {
-          const strength = reduceMotion.matches ? 1 : 0.78 + 0.22 * Math.sin(elapsed * 1.4 - i * 0.75)
+          const id = STATIONS[i].projectId
+          const active = navigation.selected === id, focus = hovered === id
+          const strength = active || focus || paused || reduceMotion.matches ? 1 : 0.78 + 0.22 * Math.sin(elapsed * 1.4 - i * 0.75)
           mat.color.setHex(STATIONS[i].accent).multiplyScalar(strength)
+          outlines[i].outline.visible = active || focus
+          outlines[i].outline.material.color.setHex(active ? 0xffffff : STATIONS[i].accent)
+          outlines[i].bar.color.setHex(active ? 0xffffff : STATIONS[i].accent)
         })
         renderer.render(scene, camera)
         raf = requestAnimationFrame(frame)
@@ -113,5 +128,14 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {} } = 
       raf = requestAnimationFrame(frame)
     }
   } catch (error) { dispose(); throw error }
-  return { dispose, setTheme(next) { if (!disposed) setEnvironmentTheme(next) } }
+  return {
+    dispose,
+    setTheme(next) { if (!disposed) setEnvironmentTheme(next) },
+    select(id) {
+      if (disposed || navigation.selected === id) return false
+      onDeparture()
+      return navigation.select(id, { immediate: reduceMotion.matches })
+    },
+    setPaused(value) { paused = Boolean(value) },
+  }
 }

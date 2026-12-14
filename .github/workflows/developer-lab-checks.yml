@@ -22,3 +22,6 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+
+      - name: Navigation and raycasting tests
+        run: node --test tests/developer-lab-navigation.test.mjs

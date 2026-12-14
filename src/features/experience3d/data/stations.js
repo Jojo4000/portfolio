@@ -12,3 +12,8 @@ export const FOV = 42 // Campo de visão vertical em graus, não radianos.
 export function overviewDistanceFactor(aspect) {
   return Math.max(0.64, 1.48 / Math.max(0.4, aspect))
 }
+
+// null representa a vista geral. IDs desconhecidos nunca produzem uma pose inválida.
+export function resolveStation(id) {
+  return STATIONS.find(station => station.projectId === id) ?? null
+}
