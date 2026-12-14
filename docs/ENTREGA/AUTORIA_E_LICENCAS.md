@@ -1,0 +1,45 @@
+# Declaração de autoria, ferramentas e recursos — a rever pelo autor
+
+## Autoria e papel
+**Autor do portefólio submetido:** João Fernandes Carvalho. O portefólio clássico já existia antes desta avaliação. A experiência Developer Lab foi desenvolvida incrementalmente em dezembro de 2026 para Computação Gráfica, a partir do portefólio anterior.
+
+Participação confirmada pela conversa: seleção da opção B (bancada de fluxos), aprovação da prévia inicial, definição do âmbito das três peças, pedido de comentários explicativos, autorização das alterações à branch, decisões de prosseguir fase a fase. O ChatGPT prestou assistência substancial, incluindo implementação do código gráfico e React, testes, CI, documentação e preparação da gravação/ZIP. Não declarar que todo o código foi escrito manualmente. A validação e explicação pessoal das decisões e do código são necessárias.
+
+| Projeto anterior | Informação verificável | Papel e data a completar pelo autor antes da entrega |
+|---|---|---|
+| Photo Organizer CLI | Repositório Organizer; README identifica AF3–AF7 de Programação por Objetos. | Indicar ano/semestre, módulos e testes concretamente realizados, se individual ou equipa. |
+| GI&AS | Catálogo original descreve C#/.NET, MVC, movimentos de stock e inventário. | Indicar ano/semestre, composição da equipa se aplicável e responsabilidade individual concreta. |
+| Personal Developer Portfolio | Portefólio pessoal React/Vite, repositório de João, existente antes de 14/12/2026. | Indicar data de desenvolvimento anterior e assistência utilizada nessa versão. |
+
+Não foram inferidos papéis individuais pelo facto de um repositório estar na conta do autor. Não assinar esta declaração como completa sem preencher os pontos acima. A maquete 3D não incorpora os programas Python/C# nem bibliotecas dessas aplicações; liga às páginas do catálogo e aos projetos reais.
+
+## IA
+ChatGPT (OpenAI), 13–14/12/2026: apoio à auditoria, conceito, arquitetura, implementação incremental de Three.js/GLSL e React, comentários, testes, integração GitHub, correção de dependências, notas técnicas, guião e automatização da gravação. Decisões do utilizador e limitações estão no DEVLOG. Não se declara utilização de outras ferramentas de IA sem confirmação. O vídeo automatizado, quando gerado, grava a aplicação real com Playwright/Chromium, sem voz sintética.
+
+## Dependências diretas (versões do lockfile)
+| Biblioteca | Versão bloqueada | Licença declarada no pacote | Uso |
+|---|---|---|---|
+| react | 19.2.8 | MIT | Runtime |
+| react-dom | 19.2.8 | MIT | Runtime |
+| react-router | 8.5.4 | MIT | Runtime |
+| three | 0.180.0 | MIT | Runtime |
+| @eslint/js | 10.0.1 | MIT | Desenvolvimento |
+| @types/react | 19.2.18 | MIT | Desenvolvimento |
+| @types/react-dom | 19.2.4 | MIT | Desenvolvimento |
+| @vitejs/plugin-react | 6.0.5 | MIT | Desenvolvimento |
+| eslint | 10.17.0 | MIT | Desenvolvimento |
+| eslint-plugin-react-hooks | 7.1.1 | MIT | Desenvolvimento |
+| eslint-plugin-react-refresh | 0.5.3 | MIT | Desenvolvimento |
+| globals | 17.9.0 | MIT | Desenvolvimento |
+| vite | 8.4.3 | MIT | Desenvolvimento |
+
+O relatório de licenças do ZIP (THIRD_PARTY_NOTICES.md) é gerado a partir dos pacotes instalados com npm ci e inclui avisos LICENSE/COPYING/NOTICE disponíveis. As dependências transitivas são inventariadas a partir do lockfile; pacotes opcionais de outras plataformas podem não estar instalados e são assinalados. Não se atribui uma licença nova ao código pessoal sem autorização.
+
+## Ferramentas e recursos
+- Node.js (MIT, com componentes de terceiros), npm CLI (Artistic-2.0), Git (GPL-2.0), GitHub e GitHub Actions (serviços sujeitos aos respetivos termos), Vercel (serviço de deployment), VS Code (produto Microsoft; Code - OSS MIT, binário sob termos Microsoft). Não distribuímos estes executáveis.
+- Playwright 1.58.2 (Apache-2.0), Chromium (BSD-3-Clause e várias licenças de terceiros), FFmpeg (licença dependente da configuração da build, LGPL/GPL; libx264 pode implicar GPL), Python 3 (PSF), zip (Info-ZIP) usados no runner para testes/empacotamento; executáveis não distribuídos.
+- Geometrias da bancada e demonstrações geradas por código; cartões/imagens sintéticos Canvas2D, etiquetas CanvasTexture e shader GLSL do projeto assistido por IA. Não foram importados modelos, texturas fotográficas, áudio ou fontes externas para a experiência 3D. Fontes de sistema; nenhuma fonte do sistema é redistribuída.
+- Portefólio clássico conserva favicon e CVs existentes. Confirmar autoria/permissões dos recursos anteriores, incluindo qualquer conteúdo pessoal dos CVs, antes da submissão. Os PDFs são materiais do portefólio, não novos recursos gráficos.
+- Referências do briefing (bruno-simon.com, itomdev.com, paodao.fr): referências propostas pelo professor; não se afirma copiar código ou ativos destes sites nem ter realizado uma análise que não foi comprovada.
+
+A declaração enumera ferramentas utilizadas e fontes de licenças; não constitui parecer jurídico. O autor deve rever, completar as contribuições anteriores e confirmar o conteúdo antes de submeter.

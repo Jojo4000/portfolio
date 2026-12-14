@@ -1,229 +1,47 @@
-# João Fernandes Carvalho — Portfolio
+# Developer Lab — Do dado à interface
 
-Personal software development portfolio built with React and Vite.
+**João Fernandes Carvalho · Computação Gráfica · Universidade Aberta · segunda avaliação, 2026/27**
 
-The website presents my projects, technical skills, education and professional profile, with a current focus on **Data, Python and Data Analytics**, alongside backend development and full-stack foundations.
+Portefólio de engenharia informática em tempo real: uma bancada contínua com três estações — Organizar (Photo Organizer), Controlar (GI&AS) e Apresentar (Portfolio). A navegação é parte da peça gráfica: a seleção de objetos ou de botões desloca e orienta uma câmara perspetiva em Three.js/WebGL. As três demonstrações são maquetes conceptuais com dados sintéticos; não executam Python/C# nem transferem ficheiros reais.
 
-## Features
+## Executar a entrega
 
-- Responsive single-page portfolio
-- Dark and light themes
-- Persistent theme preference
-- Responsive desktop and mobile navigation
-- Dynamic project pages with React Router
-- Project filtering
-- GitHub REST API integration
-- Live repository metadata
-- API loading and error handling
-- Browser-side API caching
-- Scroll progress indicator
-- Back-to-top navigation
-- Reveal animations
-- Reduced-motion accessibility support
-- Downloadable English and Portuguese CVs
-- Responsive design for desktop, tablet and mobile
+**Requisitos:** Node.js 24.x com npm, ligação à Internet para a instalação inicial das dependências e browser atual com WebGL 2 e aceleração gráfica disponível. Não são necessárias chaves API, credenciais, Python, .NET nem o Git instalado. O acesso aos metadados GitHub é opcional.
 
-## Featured Projects
-
-### Photo Organizer CLI
-
-Python command-line application for safely organizing photographs using metadata and duplicate detection.
-
-Main areas:
-
-- Python
-- EXIF metadata
-- Duplicate detection
-- Safe file operations
-- Testing
-
-### GIAS — Inventory and Stock Management
-
-Inventory management application developed in C# for managing products, stock movements and inventory analysis.
-
-Main areas:
-
-- C#
-- .NET
-- MVC architecture
-- Inventory management
-- Data persistence
-
-### Personal Developer Portfolio
-
-Responsive React application created to present my projects, technical skills, education and professional profile.
-
-Main areas:
-
-- React
-- JavaScript
-- CSS Modules
-- React Router
-- Vite
-- GitHub REST API
-- Responsive design
-- Dark and light themes
-- Vercel deployment
-
-## Tech Stack
-
-### Frontend
-
-- React
-- JavaScript
-- HTML
-- CSS
-- CSS Modules
-- React Router
-- Vite
-
-### Data & Backend
-
-- Python
-- SQL
-- SQLite
-- JSON
-- C#
-- .NET
-- Java
-
-### Tools
-
-- Git
-- GitHub
-- Visual Studio
-- Visual Studio Code
-
-## GitHub API Integration
-
-The portfolio consumes the GitHub REST API to enrich curated project information with live repository metadata such as:
-
-- Primary language
-- Stars
-- Forks
-- Last push date
-- Repository URL
-
-The application includes loading states, error handling, caching and fallback data so that portfolio content remains available even when live GitHub metadata cannot be loaded.
-
-## Project Architecture
-
-The application follows a modular component-based frontend architecture with lightweight layered separation.
-
-```text
-src/
-├── app/
-├── components/
-├── config/
-├── data/
-├── hooks/
-├── layouts/
-├── pages/
-├── sections/
-├── services/
-└── styles/
-```
-
-Portfolio content is separated from external API data:
-
-```text
-projects.js
-    +
-GitHub REST API
-    ↓
-React UI
-```
-
-## Running Locally
-
-Clone the repository:
+1. Extrair o ZIP para uma pasta e abrir um terminal nessa pasta (a que contém package.json).
+2. Executar este único comando, que instala as versões bloqueadas e inicia o servidor:
 
 ```bash
-git clone https://github.com/Jojo4000/portfolio.git
+npm start
 ```
 
-Enter the project:
+3. Abrir **http://127.0.0.1:5173/experience**. A página inicial clássica está em http://127.0.0.1:5173/. Se a porta 5173 estiver ocupada, fechar o outro servidor ou executar npm ci e npm run dev -- --port 5174. Manter o terminal aberto; Ctrl+C termina o servidor.
 
-```bash
-cd portfolio
-```
+Depois da primeira instalação, npm run dev é suficiente. Se o browser não suportar WebGL, permanece disponível a alternativa HTML e o portefólio clássico. Internet não é necessária para as demonstrações após instalar as dependências; a API GitHub pode falhar sem impedir a consulta dos projetos.
 
-Install dependencies:
+## Explorar
 
-```bash
-npm install
-```
+- /experience: vista geral. Clicar/tocar numa estação 3D ou usar os botões (Tab/Enter). Apresentar bancada é opcional; Vista geral regressa ao enquadramento inicial.
+- /experience?station=photo-organizer: escolher Ano/Local, Pré-visualizar, Executar organização, Reiniciar. Seis cartões, cinco originais e um duplicado.
+- /experience?station=gias: adicionar/retirar caixas, observar quantidade, alerta e histórico. Capacidade de seis.
+- /experience?station=portfolio: selecionar um nó 3D ou um botão; relações entre dados locais, metadados e UI.
+- Escolher qualidade automática/reduzida/equilibrada/elevada; Mostrar métricas ativa diagnóstico. Pausar animações e preferência de movimento reduzido limitam efeitos; a seleção explícita continua disponível.
+- Portefólio clássico preserva projetos, filtros, temas persistentes, metadados com cache/fallback e CVs. Não confundir a ligação de produção na main com a versão desta entrega.
 
-Start the development server:
+## Estrutura e verificação
 
-```bash
-npm run dev
-```
+- src/features/experience3d/: cena e ambiente, navegação, picking, estações, modelos de dados, GLSL/partículas e desempenho.
+- src/data/projects.js: catálogo original; a UI clássica e o laboratório partilham os identificadores.
+- npm run lint; npm run build; npm test (31 testes Node). npm run preview permite servir a compilação, após build.
+- CI em Node 24, Chromium headless com WebGL 2, testes de regressão e npm audit. Ver [validação](docs/FASE7_VALIDACAO.md) e [evidência](docs/ENTREGA/EVIDENCIA.md).
+- Sem backend próprio. React controla o estado; Three.js atualiza os objetos por tempo decorrido e chama renderer.render(scene,camera). As métricas são do browser real, não FPS garantidos.
 
-## Production Build
+## Entrega e leitura
 
-Create a production build:
+- [Três destaques técnicos](docs/ENTREGA/DESTAQUES.md): navegação, shader/fluxos, otimização.
+- [Registo do processo](docs/DEVLOG.md) e [evidência de testes](docs/ENTREGA/EVIDENCIA.md).
+- [Autoria, IA, recursos e licenças](docs/ENTREGA/AUTORIA_E_LICENCAS.md). A contribuição individual e data dos projetos anteriores requerem confirmação do autor antes da submissão.
+- [Guião de vídeo](docs/ENTREGA/GUIAO_VIDEO.md), [preparação oral](docs/ENTREGA/DEFESA_ORAL.md) e [checklist](docs/ENTREGA/CHECKLIST.md).
+- O ZIP preparado pelo workflow inclui VIDEO_APRESENTACAO.mp4, avisos de licenças extraídos das dependências, manifestos e relatórios. A gravação é uma demonstração automatizada da aplicação real, sem voz, não um vídeo gerado por IA nem uma filmagem de interação humana. Rever antes de submeter.
 
-```bash
-npm run build
-```
-
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## Quality Checks
-
-Run ESLint:
-
-```bash
-npm run lint
-```
-
-## Deployment
-
-The portfolio is deployed with Vercel and connected to the GitHub repository for automatic production deployments from the `main` branch.
-
-Live website:
-
-https://portfolio-tau-virid-09t9khf8hz.vercel.app/
-
-## Author
-
-**João Fernandes Carvalho**
-
-Porto, Portugal
-
-- GitHub: `Jojo4000`
-- Focus: Data, Python, Data Analytics and Software Development
-
-## Developer Lab — Phase 1
-
-An experimental Three.js (0.180.0, MIT) scene accessible at `/experience` or from the home page. Requires Node.js 24.x and a WebGL 2 browser. Run `npm ci` once, then `npm run dev`. The classic portfolio remains available. See [Phase 1 notes](docs/README_FASE1.md) and [DEVLOG](docs/DEVLOG.md). Navigation and project demonstrations are planned for later phases; this is not the final academic submission.
-
-
-## Developer Lab — Phase 2
-
-Navigate the lab by clicking/tapping the 3D objects or using accessible station buttons; return via Vista geral. The URL supports station deep links and browser history. Camera motion respects reduced-motion preferences. See [navigation notes](docs/FASE2_NAVEGACAO.md). Run navigation tests with `node --test tests/developer-lab-navigation.test.mjs`.
-
-## Developer Lab — Phase 3
-
-Three conceptual demonstrations are now available: photo dry-run and organization, stock movements, and an interactive architecture graph. Synthetic data only. See [demo notes](docs/FASE3_DEMONSTRACOES.md). Run both test suites with `node --test tests/developer-lab-*.test.mjs` (or specify both files explicitly on shells without glob expansion).
-
-## Developer Lab — Phase 4
-
-Refined lighting, shadows, procedural details and station navigation. See [visual design notes](docs/FASE4_ACABAMENTO.md). The classic portfolio and all demonstration logic remain unchanged.
-
-## Developer Lab — Phase 5
-
-Custom GLSL station activation, state-driven information particles and optional cinematic overview. See [effects notes](docs/FASE5_EFEITOS.md). Reduced-motion and pause controls apply to these effects; classic pages remain unchanged.
-
-## Developer Lab — Phase 6
-
-Select automatic, low, balanced or high graphics quality, and enable live diagnostic metrics. The scene uses instancing, conditional shadow updates and visibility-aware rendering. See [performance notes](docs/FASE6_DESEMPENHO.md). CI browser smoke tests use isolated Playwright and publish screenshots/metrics as an Actions artifact.
-
-## Developer Lab — Phase 7
-
-Validation and compatible dependency updates; WebGL recovery, lazy route error boundary, classic navigation entry, browser regression and security audits. See [validation notes](docs/FASE7_VALIDACAO.md). Final academic deliverables are prepared separately.
+Branch de trabalho: feature/interactive-3d-portfolio. A main não foi alterada. [README do portefólio anterior](docs/README_PORTFOLIO_ORIGINAL.md).

@@ -50,3 +50,9 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - Fase 6: run 49271191303 aprovou 31 testes e Chromium WebGL2; métricas reais e capturas no artifact.
 - Auditoria 49297463094: 10 entradas totais, 1 na produção. Fix compatível isolado produziu 0; lockfile atualizado a partir do diff do npm, sem force. Revalidação a confirmar.
 - Entrada de navegação, error boundary e recuperação WebGL, lang pt-PT; regressão do clássico, API, CV, teclado, deep links, temas, larguras e ciclos SPA. Ver docs/FASE7_VALIDACAO.md. ChatGPT assistiu na implementação e testes. Fase 8 trata da entrega e confirmação de autoria.
+
+## 14/12/2026 — Fase 8: preparação académica
+- Fase 7 confirmada: run 49297930670, verify/browser/security concluídos com sucesso; 31 testes, regressão e auditoria zero conhecida.
+- README consolidado e comando npm start para instalação bloqueada e execução; três destaques, evidência, autoria/IA/licenças, guião, defesa e checklist. Papel individual e data de projetos anteriores ainda a confirmar pelo autor; não inventados.
+- Workflow prepara cópia limpa do commit, grava a aplicação WebGL real em Chromium, valida duração 60–90 s, recolhe avisos de licenças, executa lint/build/test/audit e cria ZIP sem node_modules/.git. Resultado depende da execução; não declarar vídeo/ZIP produzidos antes de confirmar. Gravação automatizada sem narração, revisão humana pendente.
+- ChatGPT assistiu substancialmente na preparação. Sem merge para main e sem submissão na plataforma académica.

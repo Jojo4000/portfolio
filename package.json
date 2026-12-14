@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "npm ci && npm run dev -- --host 127.0.0.1 --port 5173 --strictPort",
+    "test": "node --test tests/developer-lab-navigation.test.mjs tests/developer-lab-demos.test.mjs tests/developer-lab-look.test.mjs tests/developer-lab-effects.test.mjs tests/developer-lab-performance.test.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",

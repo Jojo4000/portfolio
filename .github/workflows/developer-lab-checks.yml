@@ -87,3 +87,58 @@ jobs:
           name: developer-lab-security
           path: lab-security-results/
           retention-days: 7
+
+  delivery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Extract exact tracked source into clean delivery directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/entrega" "$RUNNER_TEMP/media" delivery-output
+          git archive --format=tar HEAD | tar -xf - -C "$RUNNER_TEMP/entrega"
+          git rev-parse HEAD > "$RUNNER_TEMP/entrega/COMMIT.txt"
+      - name: Install isolated recording tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lab-browser" --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2
+          node "$RUNNER_TEMP/lab-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Record actual application using documented npm start
+        run: |
+          cd "$RUNNER_TEMP/entrega"
+          PLAYWRIGHT_DIR="$RUNNER_TEMP/lab-browser" DELIVERY_MEDIA_DIR="$RUNNER_TEMP/media" node scripts/record-delivery.mjs
+      - name: Validate clean copy, collect notices and package
+        run: |
+          cd "$RUNNER_TEMP/entrega"
+          npm run lint
+          npm run build
+          npm test
+          npm audit --json > docs/ENTREGA/npm-audit.json
+          node scripts/collect-notices.mjs
+          cp "$RUNNER_TEMP/media/VIDEO_APRESENTACAO.mp4" .
+          cp "$RUNNER_TEMP/media/video-timeline.json" docs/ENTREGA/
+          rm -rf node_modules dist
+          rm -rf .github
+          zip -q -r "$GITHUB_WORKSPACE/delivery-output/Efolio_B_Developer_Lab.zip" .
+          unzip -tq "$GITHUB_WORKSPACE/delivery-output/Efolio_B_Developer_Lab.zip"
+          cd "$GITHUB_WORKSPACE/delivery-output"
+          sha256sum Efolio_B_Developer_Lab.zip > SHA256.txt
+          du -h Efolio_B_Developer_Lab.zip
+          echo "DELIVERY_BYTES $(stat -c%s Efolio_B_Developer_Lab.zip)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Efolio_B_Developer_Lab
+          path: delivery-output/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: delivery-diagnostic
+          path: ${{ runner.temp }}/media/
+          if-no-files-found: warn
+          retention-days: 7
