@@ -6,7 +6,7 @@ A peça avaliada é a experiência Developer Lab em `/experience`, desenvolvida 
 ## Autoria e papel
 **Autor do portefólio submetido:** João Fernandes Carvalho. O portefólio clássico já existia antes desta avaliação. A experiência Developer Lab foi desenvolvida incrementalmente em dezembro de 2026 para Computação Gráfica, a partir do portefólio anterior.
 
-Participação confirmada pela conversa: seleção da opção B (bancada de fluxos), aprovação da prévia inicial, definição do âmbito das três peças, pedido de comentários explicativos, autorização das alterações à branch, decisões de prosseguir fase a fase. O ChatGPT prestou assistência substancial, incluindo implementação do código gráfico e React, testes, CI, documentação e preparação da gravação/ZIP. Não declarar que todo o código foi escrito manualmente. A validação e explicação pessoal das decisões e do código são necessárias.
+Ao longo do desenvolvimento, recorri ao ChatGPT para explorar diferentes hipóteses, avaliar soluções e apoiar substancialmente a implementação do código, a realização de testes e a identificação e resolução de erros. A ferramenta apoiou também a automatização e a documentação do projeto. A escolha do conceito, a definição dos objetivos e a aprovação das sucessivas versões ficaram a meu cargo.
 
 | Projeto anterior | Informação verificável | Papel e data a completar pelo autor antes da entrega |
 |---|---|---|
