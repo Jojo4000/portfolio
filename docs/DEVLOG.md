@@ -65,3 +65,8 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 ## 14/12/2026 — Fase 9.2: iluminação imersiva
 - CI 9.1 aprovada (run 49368312138), 36 testes, WebGL/regressão, auditoria zero e comparação. 168 chamadas/3234 triângulos; mediana 10,15 FPS contra 14,76 F8 em software, sem generalização. Custo motivou contenção de luzes e Lambert no fundo.
 - Iluminação por zona, recorte, luminárias procedurais e perfis com 0/1/3 luzes de apoio, uma única sombra direcional. Câmara e demos preservadas. Cinco novos testes e comparação 9.1/9.2 em dois perfis; resultados a verificar. Assistência ChatGPT declarada.
+
+## 14/12/2026 — Fase 9.3: materiais e superfícies
+- Fase 9.2 validada após correção lint, run 49370585313: 41 testes, Chromium, segurança e comparação aprovados. Medianas em software high 6,36→6,18, low 13,55→15,74; 172 chamadas/3378 triângulos.
+- Materiais PBR centralizados, três texturas pequenas procedurais, qualidade controla mapas, descarte inclui mapas desligados. Instancing de bancada/marcadores e frisos finos adicionais sem alterar poses nem iluminação.
+- Cinco testes novos, comparação 9.2/9.3 em CI; resultados a verificar. Sem dependências novas. Assistência ChatGPT declarada.

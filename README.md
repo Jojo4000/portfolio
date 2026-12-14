@@ -53,3 +53,7 @@ Esta versão explora a arquitetura imersiva posterior e pavimento técnico. A en
 ### Fase 9.2 experimental
 
 Iluminação localizada por estação, luminárias traseiras, paletas claro/escuro e luzes de apoio ajustadas à qualidade. O fundo usa Lambert para controlar o custo; a bancada permanece PBR. Ver notas da Fase 9. Testes e comparação em CI.
+
+### Fase 9.3 experimental
+
+Materiais PBR centralizados, texturas procedurais pequenas controladas por qualidade, frisos e instancing da bancada. O modo reduzido não usa os novos mapas. Ver documentação da Fase 9 e comparação no GitHub Actions.

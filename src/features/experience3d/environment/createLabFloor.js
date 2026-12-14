@@ -1,12 +1,14 @@
 import * as THREE from 'three'
-import {box,material} from '../scene/primitives.js'
+import {box} from '../scene/primitives.js'
+import {createFloorFinish} from './createLabMaterials.js'
 import {LAB_DIMENSIONS as D} from '../data/labDimensions.js'
 
 // Pavimento plano com juntas desenhadas num único LineSegments.
 // Evita centenas de caixas/triângulos. O chão continua a receber sombras.
 export function createLabFloor(scene){
   const f=D.floor,halfX=f.width/2,halfZ=f.depth/2
-  const ground=box(scene,f.width,f.height,f.depth,0,f.y,0,material(0x1b2331,0.95))
+  const finish=createFloorFinish()
+  const ground=box(scene,f.width,f.height,f.depth,0,f.y,0,finish.material)
   ground.name='lab-floor'
   ground.receiveShadow=true
   ground.userData.noCastShadow=true
@@ -32,9 +34,9 @@ export function createLabFloor(scene){
   ]),new THREE.LineBasicMaterial({color:0x637084,transparent:true,opacity:.58,depthWrite:false}))
   border.name='lab-floor-boundary';border.userData.ignorePicking=true;scene.add(border)
   function setTheme(look){
-    ground.material.color.setHex(look.floor)
+    finish.setTheme(look)
     seams.material.color.setHex(look.grid);seams.material.opacity=look.gridOpacity
     border.material.color.setHex(look.floorBorder)
   }
-  return {ground,seams,border,setTheme}
+  return {ground,seams,border,setTheme,setQuality:finish.setQuality}
 }

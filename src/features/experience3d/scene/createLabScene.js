@@ -27,6 +27,7 @@ export function disposeScene(scene) {
       if (!mat) continue
       materials.add(mat)
       for (const value of Object.values(mat)) if (value?.isTexture) textures.add(value)
+      for(const texture of mat.userData?.ownedTextures??[])if(texture?.isTexture)textures.add(texture)
     }
   })
   for (const texture of textures) texture.dispose()

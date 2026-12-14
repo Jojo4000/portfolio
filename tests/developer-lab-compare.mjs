@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url'
 const {chromium}=await import(pathToFileURL(join(process.env.PLAYWRIGHT_DIR,'node_modules/playwright/index.mjs')).href)
 const out='lab-comparison-results'
 await mkdir(out,{recursive:true})
-const versions=[{name:'phase9-1',dir:process.env.BASELINE_DIR,port:4175},{name:'phase9-2',dir:process.cwd(),port:4176}]
+const versions=[{name:'phase9-2',dir:process.env.BASELINE_DIR,port:4175},{name:'phase9-3',dir:process.cwd(),port:4176}]
 const report={viewport:{width:1280,height:800},deviceScaleFactor:1,profiles:['high','low'],renderer:'Chromium headless / SwiftShader requested',samples:[],errors:[]}
 const servers=[]
 let browser
@@ -67,7 +67,7 @@ try{
   await context.close()
  }
  assert.deepEqual(report.errors,[])
- const old=report.samples.filter(s=>s.version==='phase9-1'),next=report.samples.filter(s=>s.version==='phase9-2')
+ const old=report.samples.filter(s=>s.version==='phase9-2'),next=report.samples.filter(s=>s.version==='phase9-3')
  assert.ok(old.length===6&&next.length===6)
  assert.ok([...old,...next].every(s=>s.width===old[0].width&&s.height===old[0].height&&s.dpr===old[0].dpr))
  report.budget={calls:185,triangles:6000,withinBudget:next.every(s=>s.calls<=185&&s.triangles<=6000)}
