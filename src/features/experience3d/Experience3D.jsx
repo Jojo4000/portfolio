@@ -19,6 +19,8 @@ export default function Experience3D() {
   const selected = station?.projectId ?? null
   const [arrived, setArrived] = useState(null)
   const [paused, setPaused] = useState(false)
+  const [presenting,setPresenting]=useState(false)
+  const [introMessage,setIntroMessage]=useState('')
   const [error, setError] = useState(null)
   const [photo,photoDispatch]=useReducer(photoReducer,undefined,initialPhoto)
   const [stock,stockDispatch]=useReducer(stockReducer,undefined,initialStock)
@@ -28,6 +30,7 @@ export default function Experience3D() {
   // O URL é a fonte única da seleção: botões, raycasting, reload e voltar/avançar.
   const selectStation = useCallback(id => {
     const nextId = resolveStation(id)?.projectId ?? null
+    if(nextId===null)controller.current?.stopIntro()
     const next = new URLSearchParams(search)
     if (nextId) next.set('station', nextId)
     else next.delete('station')
@@ -49,6 +52,7 @@ export default function Experience3D() {
         onArrival: arrival,
         onDeparture: () => arrival('moving'),
         onModule: id => portfolioDispatch({type:'select',id}),
+        onIntroChange: value=>queueMicrotask(()=>{if(active)setPresenting(value)}),
       })
       // O tema continua a pertencer ao modo clássico.
       themeObserver = new MutationObserver(() => controller.current?.setTheme(root.dataset.theme))
@@ -84,12 +88,20 @@ export default function Experience3D() {
           <button type="button" className={styles.control} aria-pressed={selected===null} onClick={()=>selectStation(null)}>00 · Vista geral</button>
           {STATIONS.map(item=><button type="button" key={item.projectId} className={styles.control} aria-pressed={selected===item.projectId} onClick={()=>selectStation(item.projectId)}>{item.label.replace(' / ',' · ')}</button>)}
         </div>
-        <button type="button" className={styles.control} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? 'Retomar animações' : 'Pausar animações'}</button>
+        <div className={styles.effectControls}>
+          <button type="button" className={styles.control} disabled={Boolean(error)||selected!==null||moving||paused} onClick={()=>{
+            if(presenting){controller.current?.stopIntro();setIntroMessage('');return}
+            const started=controller.current?.startIntro()
+            setIntroMessage(started?'':'Apresentação indisponível com movimento reduzido ou durante a navegação.')
+          }}>{presenting?'Terminar apresentação':'Apresentar bancada'}</button>
+          <button type="button" className={styles.control} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? 'Retomar animações' : 'Pausar animações'}</button>
+        </div>
       </nav>
+      {introMessage&&<p className={styles.introMessage} role="status">{introMessage}</p>}
       <div className={styles.stageFrame}>
       <section className={styles.viewport} aria-label="Bancada tridimensional interativa">
         <div className={styles.canvas} ref={host}/>
-        <div className={styles.status} role="status" aria-live="polite">● {error ? 'WEBGL INDISPONÍVEL' : station?.label.toUpperCase() ?? 'VISTA GERAL'} <span>/ {error ? 'MODO ALTERNATIVO' : moving ? 'EM MOVIMENTO' : 'ESTAÇÃO PRONTA'}</span></div>
+        <div className={styles.status} role="status" aria-live="polite">● {error ? 'WEBGL INDISPONÍVEL' : station?.label.toUpperCase() ?? 'VISTA GERAL'} <span>/ {error ? 'MODO ALTERNATIVO' : presenting ? 'APRESENTAÇÃO' : moving ? 'EM MOVIMENTO' : 'ESTAÇÃO PRONTA'}</span></div>
         {error && <div className={styles.fallback} role="alert"><h2>Não foi possível iniciar a experiência 3D.</h2><p>{error}</p><p>Podes continuar a consultar os projetos através dos cartões abaixo ou regressar ao modo clássico.</p><Link to="/">Regressar ao portefólio</Link></div>}
         <p className={styles.viewportNote}>Explora por clique, toque ou teclado.</p>
       </section>
@@ -97,7 +109,7 @@ export default function Experience3D() {
       </div>
       <DemoPanel selected={selected} photo={photo} photoDispatch={photoDispatch} stock={stock} stockDispatch={stockDispatch} portfolio={portfolio} portfolioDispatch={portfolioDispatch} paused={paused}/>
       <ExperienceHUD selected={selected} onSelect={selectStation} moving={moving && !error}/>
-      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 04</footer>
+      <footer className={styles.footer}>Geometria procedural · Three.js / WebGL · João Fernandes Carvalho · Fase 05</footer>
     </main>
   )
 }

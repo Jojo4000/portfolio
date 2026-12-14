@@ -35,3 +35,8 @@ Registo da auditoria anterior: commit 29e2f39105a1946c7b08bb5ed593d99f5748a735, 
 - Iluminação quente/fria, shadow map de 2048, temas coerentes, bancada detalhada, etiquetas e arestas 3D. Interface compacta com seleção de estações e anterior/seguinte. Sem mudanças nos modelos de estado ou dependências.
 - Três testes novos de aparência estrutural. Inspeção WebGL e medições pendentes; sombras têm custo a medir. npm ci da Fase 3 reportou 10 vulnerabilidades, incluindo uma crítica; auditoria pendente antes de publicação.
 - ChatGPT assistiu na implementação, comentários e testes. Escolhas estéticas e parâmetros devem ser revistos pelo autor.
+
+## 14/12/2026 — Fase 5: efeitos gráficos
+- CI da Fase 4 aprovada (run 49245051602): npm ci, lint, build e 19 testes.
+- Shader GLSL próprio para a faixa de ativação, partículas pré-alocadas derivadas dos estados e apresentação cinematográfica opcional. Respeitam pausa e movimento reduzido; não simulam integrações reais.
+- Cinco testes novos, sem dependências adicionais. Validação GPU/GLSL e inspeção visual ainda pendentes; auditoria das dependências continua pendente. ChatGPT assistiu na implementação, comentários e testes.

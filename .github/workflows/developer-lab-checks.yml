@@ -31,3 +31,6 @@ jobs:
 
       - name: Visual configuration tests
         run: node --test tests/developer-lab-look.test.mjs
+
+      - name: Shader and effects logic tests
+        run: node --test tests/developer-lab-effects.test.mjs

@@ -5,6 +5,9 @@ import { createPicking } from '../interactions/picking.js'
 import { box, group, material, label } from './primitives.js'
 import { createLabEnvironment } from '../environment/createLabEnvironment.js'
 import { configureLabShadows } from '../environment/configureLabShadows.js'
+import { createStationScan } from '../effects/stationScan.js'
+import { createDataFlow } from '../effects/dataFlow.js'
+import { getFlowPaths } from '../effects/flowModel.js'
 import { createPhotoOrganizer } from '../stations/photoOrganizer.js'
 import { createGias } from '../stations/gias.js'
 import { createPortfolio } from '../stations/portfolio.js'
@@ -27,13 +30,14 @@ export function disposeScene(scene) {
   for (const geometry of geometries) geometry.dispose()
   scene.clear()
 }
-export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onSelect = () => {}, onArrival = () => {}, onDeparture = () => {}, onModule = () => {} } = {}) {
+export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onSelect = () => {}, onArrival = () => {}, onDeparture = () => {}, onModule = () => {}, onIntroChange = () => {} } = {}) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 90)
   let renderer, observer, raf = 0, disposed = false, failed = false
   let setEnvironmentTheme = () => {}
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const navigation = createCameraController(camera, { onArrival })
+  const scans = new Map(), flows = new Map(), previousStates = new Map()
+  const navigation = createCameraController(camera, { onArrival: id => {scans.get(id)?.trigger();onArrival(id)}, onIntroChange })
   const indicators = [], roots = [], outlines = [], demos = new Map()
   let unbindPicking = () => {}, hovered = null, paused = false
   const onContextLost = event => { event.preventDefault(); fail(new Error('O contexto WebGL foi perdido. Recarrega a página ou regressa ao clássico.')) }
@@ -106,6 +110,8 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
       label(root, ['PHOTO ORGANIZER','GI&AS / INVENTORY','PORTFOLIO / REACT'][i], 0, 0.16, 1.402, 3.12, 0.105, '#c3cddb')
       const objects = group(root, 0, 0.12, -0.05)
       demos.set(station.projectId,builders[i](objects))
+      scans.set(station.projectId,createStationScan(root,station.accent))
+      flows.set(station.projectId,createDataFlow(objects))
       const light = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), bar.clone())
       light.position.set(1.59, 0.45, 1.30); root.add(light); indicators.push(light.material)
     })
@@ -123,7 +129,7 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
         const dt = last === null ? 0 : Math.max(0, (now - last) / 1000)
         last = now
         if (!paused) elapsed += Math.min(dt, 0.1)
-        navigation.update(dt, reduceMotion.matches)
+        navigation.update(dt, reduceMotion.matches, paused)
         indicators.forEach((mat, i) => {
           const id = STATIONS[i].projectId
           const active = navigation.selected === id, focus = hovered === id
@@ -135,6 +141,9 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
         })
         // O estado vem de React; apenas posições/cores mudam por fotograma.
         for(const demo of demos.values())demo.update?.(Math.min(dt,0.1),{paused,reduced:reduceMotion.matches})
+        const featured=navigation.presenting?STATIONS[Math.min(2,Math.floor(navigation.introProgress*3))].projectId:null
+        for(const [id,scan] of scans)scan.update(Math.min(dt,0.1),{active:featured===id||(!navigation.moving&&navigation.selected===id),paused,reduced:reduceMotion.matches})
+        for(const [id,flow] of flows)flow.update(Math.min(dt,0.1),{active:navigation.selected===id,paused,reduced:reduceMotion.matches})
         renderer.render(scene, camera)
         raf = requestAnimationFrame(frame)
       } catch (error) { fail(error) }
@@ -150,14 +159,22 @@ export function createLabScene(host, { theme = 'dark', onFailure = () => {}, onS
     dispose,
     setTheme(next) { if (!disposed) setEnvironmentTheme(next) },
     select(id) {
-      if (disposed || navigation.selected === id) return false
+      if (disposed || (navigation.selected === id&&!navigation.presenting)) return false
       onDeparture()
       return navigation.select(id, { immediate: reduceMotion.matches })
     },
     setPaused(value) { paused = Boolean(value) },
+    startIntro() {return !disposed&&!paused&&!reduceMotion.matches&&navigation.startIntro()},
+    stopIntro() {if(!disposed&&navigation.presenting){onDeparture();navigation.select(null,{immediate:reduceMotion.matches})}},
     setDemoState(id,state) {
       if(disposed)return
-      try{demos.get(id)?.setState(state)}catch(error){fail(error)}
+      try{
+        demos.get(id)?.setState(state)
+        const paths=getFlowPaths(id,previousStates.get(id),state)
+        previousStates.set(id,state)
+        if(paths.length&&!reduceMotion.matches&&navigation.selected===id)flows.get(id)?.trigger(paths)
+        else if(!paths.length)flows.get(id)?.clear()
+      }catch(error){fail(error)}
     },
   }
 }

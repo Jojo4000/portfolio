@@ -112,3 +112,6 @@
   .control,.station { transition:border-color 150ms ease,background-color 150ms ease; }
   .control:not(:disabled):hover { border-color:var(--station-accent); }
 }
+
+.effectControls { display:flex; flex-wrap:wrap; gap:6px; }
+.introMessage { max-width:1440px; margin:0 auto 10px; font-size:.8rem; color:var(--lab-muted); }

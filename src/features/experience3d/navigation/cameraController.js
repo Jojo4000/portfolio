@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { OVERVIEW, overviewDistanceFactor, resolveStation } from '../data/stations.js'
 
 export const TRANSITION_SECONDS = 1.2
+export const INTRO_SECONDS = 4.2
 
 // A interpolação smoothstep dá uma aceleração/desaceleração gradual.
 // u é a fração de tempo (0..1), não uma coordenada espacial.
@@ -24,8 +25,8 @@ export function getFramedPose(id, aspect) {
   return { position, target }
 }
 
-export function createCameraController(camera, { aspect = 1, onArrival = () => {} } = {}) {
-  let selected = null, transition = null, currentAspect = aspect
+export function createCameraController(camera, { aspect = 1, onArrival = () => {}, onIntroChange = () => {} } = {}) {
+  let selected = null, transition = null, currentAspect = aspect, intro = null
   const target = new THREE.Vector3()
   function apply(pose) {
     camera.position.copy(pose.position)
@@ -52,6 +53,7 @@ export function createCameraController(camera, { aspect = 1, onArrival = () => {
   }
   function select(id, { immediate = false } = {}) {
     const next = resolveStation(id)?.projectId ?? null
+    if(intro){intro=null;onIntroChange(false);if(next===selected){begin(getFramedPose(selected,currentAspect));if(immediate)finish();return true}}
     if (next === selected) {
       if (immediate) finish()
       return false
@@ -67,10 +69,30 @@ export function createCameraController(camera, { aspect = 1, onArrival = () => {
     const destination = getFramedPose(selected, currentAspect)
     // Se estamos em viagem, o novo enquadramento começa na pose atual.
     // Em repouso o reenquadramento é imediato, não é uma nova seleção.
-    if (transition) begin(destination)
+    if(intro){intro=null;onIntroChange(false);begin(destination)}
+    else if (transition) begin(destination)
     else apply(destination)
   }
-  function update(seconds, reducedMotion = false) {
+  function startIntro(){
+    if(selected!==null||transition||intro)return false
+    intro={elapsed:0,base:getFramedPose(null,currentAspect)}
+    onIntroChange(true)
+    return true
+  }
+  function update(seconds, reducedMotion = false, paused = false) {
+    if(intro){
+      if(!paused)intro.elapsed+=Math.max(0,Number.isFinite(seconds)?seconds:0)
+      const t=reducedMotion?1:Math.min(1,intro.elapsed/INTRO_SECONDS)
+      if(t>=1){const pose=intro.base;intro=null;apply(pose);onIntroChange(false);return}
+      // Percurso fechado: deslocamento lateral em X e pequeno recuo em Z.
+      // sin²(pi*t) garante partida e chegada sem deslocamento ou velocidade abrupta.
+      const envelope=Math.sin(Math.PI*t)**2
+      const pose={position:intro.base.position.clone(),target:intro.base.target.clone()}
+      pose.position.x+=2.2*envelope*Math.sin(2*Math.PI*t)
+      pose.position.z+=0.85*envelope
+      pose.position.y+=0.45*envelope
+      apply(pose);return
+    }
     if (!transition) return
     if (reducedMotion) { finish(); return }
     transition.elapsed += Math.max(0, Number.isFinite(seconds) ? seconds : 0)
@@ -88,5 +110,5 @@ export function createCameraController(camera, { aspect = 1, onArrival = () => {
     camera.lookAt(target)
     camera.updateMatrixWorld()
   }
-  return { select, resize, update, get selected() { return selected }, get moving() { return transition !== null } }
+  return { select, resize, update, startIntro, get presenting() { return intro!==null }, get introProgress() { return intro?Math.min(1,intro.elapsed/INTRO_SECONDS):0 }, get selected() { return selected }, get moving() { return transition !== null } }
 }

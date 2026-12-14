@@ -215,3 +215,7 @@ Three conceptual demonstrations are now available: photo dry-run and organizatio
 ## Developer Lab — Phase 4
 
 Refined lighting, shadows, procedural details and station navigation. See [visual design notes](docs/FASE4_ACABAMENTO.md). The classic portfolio and all demonstration logic remain unchanged.
+
+## Developer Lab — Phase 5
+
+Custom GLSL station activation, state-driven information particles and optional cinematic overview. See [effects notes](docs/FASE5_EFEITOS.md). Reduced-motion and pause controls apply to these effects; classic pages remain unchanged.
