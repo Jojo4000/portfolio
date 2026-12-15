@@ -59,9 +59,9 @@ npm test
 
 ## Entrega académica e documentação
 
-- [Três destaques técnicos](docs/ENTREGA/DESTAQUES.md), [registo de desenvolvimento](docs/DEVLOG.md), [evidência](docs/ENTREGA/EVIDENCIA.md) e [evolução imersiva](docs/FASE9_AMBIENTE_IMERSIVO.md).
+- [Três destaques técnicos](docs/ENTREGA/DESTAQUES.md), [registo de desenvolvimento](docs/DEVLOG.md) e [evidência](docs/ENTREGA/EVIDENCIA.md).
 - [Autoria, IA e licenças](docs/ENTREGA/AUTORIA_E_LICENCAS.md) e [notas técnicas detalhadas](docs/ENTREGA/DESTAQUES_NOTAS_PROCESSO.md).
-- [Último ZIP validado na main antes desta revisão documental](https://github.com/Jojo4000/portfolio/actions/runs/49421210423/artifacts/16823068471), commit 6beff4ab2a14cf0b7e030c42db43f37dedfd0a9b, vídeo automatizado de 74,875 s, 2 582 013 bytes. Para descarregar o pacote que inclui as últimas alterações à documentação, consultar a [execução mais recente na main](https://github.com/Jojo4000/portfolio/actions/workflows/developer-lab-checks.yml?query=branch%3Amain) e o respetivo artifact Efolio_B_Developer_Lab_2_1. Os artifacts têm retenção limitada; conservar cópia local.
+- [Último ZIP validado na main antes desta revisão documental](https://github.com/Jojo4000/portfolio/actions/runs/49426267229/artifacts/16826483383), commit 65ed89bbcda37c9aede5fc6087f8bfedeed7a94e, vídeo automatizado de 74,875 s, 2 603 891 bytes. Para descarregar o pacote que inclui as últimas alterações à documentação, consultar a [execução mais recente na main](https://github.com/Jojo4000/portfolio/actions/workflows/developer-lab-checks.yml?query=branch%3Amain) e o respetivo artifact Efolio_B_Developer_Lab_2_1. Os artifacts têm retenção limitada; conservar cópia local.
 - O ZIP inclui código, documentação, vídeo real automatizado sem narração, avisos de licenças, relatório de auditoria e identificação do commit. A autoria individual e as datas dos trabalhos anteriores precisam de confirmação pelo autor. Rever o vídeo e o conteúdo dos CVs antes de submeter. Nenhuma submissão académica é automática.
 
 Histórico preservado: [Developer Lab 2.0](https://github.com/Jojo4000/portfolio/tree/cf32f1195eb8fca3951d3dc921ea1b2d71bd97ba) e [README anterior](docs/README_PORTFOLIO_ORIGINAL.md). [Notas da release](docs/RELEASE_2_1.md).

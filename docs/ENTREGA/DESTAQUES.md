@@ -28,4 +28,4 @@
 
 ---
 
-Evidência complementar: [EVIDENCIA.md](EVIDENCIA.md), [DEVLOG](../DEVLOG.md) e [notas da fase 9](../FASE9_AMBIENTE_IMERSIVO.md). [Notas técnicas completas dos mesmos três destaques — funcionamento, parâmetros e medições](DESTAQUES_NOTAS_PROCESSO.md). As notas devem ser revistas e compreendidas pelo autor; não são garantia de classificação.
+Evidência complementar: [EVIDENCIA.md](EVIDENCIA.md) e [DEVLOG](../DEVLOG.md). [Notas técnicas completas dos mesmos três destaques — funcionamento, parâmetros e medições](DESTAQUES_NOTAS_PROCESSO.md). As notas devem ser revistas e compreendidas pelo autor; não são garantia de classificação.
