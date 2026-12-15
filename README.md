@@ -8,15 +8,13 @@ Personal software engineering portfolio built with React, Vite and Three.js. Cla
 
 **A peça submetida para avaliação é o Developer Lab, em `/experience`.** Entrada local direta: [http://127.0.0.1:5173/experience](http://127.0.0.1:5173/experience). Entrada online complementar: [Developer Lab](https://portfolio-tau-virid-09t9khf8hz.vercel.app/experience). Para executar o ZIP, seguir as instruções abaixo e usar `npm start`.
 
-**Trabalho anterior:** o portefólio pessoal clássico em React/Vite, incluindo apresentação, catálogo de projetos, competências, formação, CVs e contactos, já existia antes desta avaliação. Também os projetos apresentados são trabalhos anteriores; as respetivas datas e contribuições individuais devem ser completadas pelo autor na declaração de autoria. O [commit de referência anterior à experiência 3D](https://github.com/Jojo4000/portfolio/tree/29e2f39105a1946c7b08bb5ed593d99f5748a735) permite comparar o ponto de partida com o desenvolvimento posterior.
+**Trabalho anterior:** o portefólio pessoal clássico em React/Vite, incluindo apresentação, catálogo de projetos, competências, formação, CVs e contactos, já existia antes desta avaliação.
 
-**Trabalho realizado no âmbito desta avaliação:** conceção e desenvolvimento incremental da experiência gráfica Developer Lab, com assistência substancial do ChatGPT na implementação, testes e documentação. Inclui a rota independente, a cena tridimensional, navegação e interação, demonstrações conceptuais, iluminação, materiais, shaders, animações, otimização e integração no portefólio anterior. O autor decidiu a metáfora e o âmbito, aprovou e orientou as iterações, solicitou melhorias e autorizou a integração. Não se apresenta o código anterior nem todo o código assistido por IA como trabalho manual novo do autor.
+**Trabalho realizado no âmbito desta avaliação:** conceção e desenvolvimento incremental da experiência gráfica Developer Lab, com assistência do ChatGPT na implementação, testes e documentação. Inclui a rota independente, a cena tridimensional, navegação e interação, demonstrações conceptuais, iluminação, materiais, shaders, animações, otimização e integração no portefólio anterior.
 
 **A navegação é computação gráfica em tempo real, não um fundo decorativo.** O visitante escolhe uma das três estações clicando na própria geometria 3D (raycasting) ou através dos controlos acessíveis. Essa escolha modifica a posição e a orientação da câmara, desloca-a pelo espaço e revela o projeto correspondente. As demonstrações alteram a posição, visibilidade e aparência dos objetos segundo as ações do visitante. O rendering é efetuado com `THREE.WebGLRenderer` e `renderer.render(scene, camera)` no ciclo de animação. Não é um vídeo nem um construtor de sites. Os controlos HTML e o fallback não substituem a experiência gráfica quando WebGL está disponível.
 
 O portefólio clássico permanece como complemento profissional e alternativa acessível; não é a peça de navegação gráfica submetida. A escolha de manter as duas versões é intencional.
-
-**Percurso recomendado ao avaliador:** abrir /experience, clicar diretamente nas três estações e regressar à vista geral, experimentar as operações de cada demonstração e alternar a qualidade gráfica. Consultar os [três destaques técnicos](docs/ENTREGA/DESTAQUES.md), o [registo do processo](docs/DEVLOG.md) e a [declaração de autoria, IA e licenças](docs/ENTREGA/AUTORIA_E_LICENCAS.md).
 
 ## Developer Lab — Do dado à interface
 
@@ -62,8 +60,8 @@ npm test
 ## Entrega académica e documentação
 
 - [Três destaques técnicos](docs/ENTREGA/DESTAQUES.md), [registo de desenvolvimento](docs/DEVLOG.md), [evidência](docs/ENTREGA/EVIDENCIA.md) e [evolução imersiva](docs/FASE9_AMBIENTE_IMERSIVO.md).
-- [Autoria, IA e licenças](docs/ENTREGA/AUTORIA_E_LICENCAS.md), [guião do vídeo](docs/ENTREGA/GUIAO_VIDEO.md), [defesa oral](docs/ENTREGA/DEFESA_ORAL.md), [checklist](docs/ENTREGA/CHECKLIST.md).
-- [ZIP da release 2.1.0 validado na main](https://github.com/Jojo4000/portfolio/actions/runs/49409970561/artifacts/16816178465), commit ec7f973d5790bc94b623577746ddeebed693bc1a, vídeo automatizado real de 74,875 s, 2 563 603 bytes. A revisão de documentação posterior não altera a aplicação; o workflow main gera novo pacote para o commit revisto. Os artifacts têm retenção limitada; conservar cópia local.
+- [Autoria, IA e licenças](docs/ENTREGA/AUTORIA_E_LICENCAS.md) e [notas técnicas detalhadas](docs/ENTREGA/DESTAQUES_NOTAS_PROCESSO.md).
+- [Último ZIP validado na main antes desta revisão documental](https://github.com/Jojo4000/portfolio/actions/runs/49421210423/artifacts/16823068471), commit 6beff4ab2a14cf0b7e030c42db43f37dedfd0a9b, vídeo automatizado de 74,875 s, 2 582 013 bytes. Para descarregar o pacote que inclui as últimas alterações à documentação, consultar a [execução mais recente na main](https://github.com/Jojo4000/portfolio/actions/workflows/developer-lab-checks.yml?query=branch%3Amain) e o respetivo artifact Efolio_B_Developer_Lab_2_1. Os artifacts têm retenção limitada; conservar cópia local.
 - O ZIP inclui código, documentação, vídeo real automatizado sem narração, avisos de licenças, relatório de auditoria e identificação do commit. A autoria individual e as datas dos trabalhos anteriores precisam de confirmação pelo autor. Rever o vídeo e o conteúdo dos CVs antes de submeter. Nenhuma submissão académica é automática.
 
-Histórico preservado: [Fase 8](https://github.com/Jojo4000/portfolio/tree/feature/interactive-3d-portfolio), [Developer Lab 2.0](https://github.com/Jojo4000/portfolio/tree/cf32f1195eb8fca3951d3dc921ea1b2d71bd97ba) e [README anterior](docs/README_PORTFOLIO_ORIGINAL.md). [Notas da release](docs/RELEASE_2_1.md).
+Histórico preservado: [Developer Lab 2.0](https://github.com/Jojo4000/portfolio/tree/cf32f1195eb8fca3951d3dc921ea1b2d71bd97ba) e [README anterior](docs/README_PORTFOLIO_ORIGINAL.md). [Notas da release](docs/RELEASE_2_1.md).
